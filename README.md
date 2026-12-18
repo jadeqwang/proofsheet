@@ -1,14 +1,37 @@
 # video-toolkit
 
-The one place to look for reusable music-video tools. **Start here instead of searching
-`1-music-shipped/` or old song folders.** Every tool was copied (unchanged unless noted)
-from the newest/best version across all projects on 2026-12-07. Each folder's README says
-where every file came from (path + mtime), what it depends on, what is hardcoded for its
-original song, and its status: *ready* / *needs generalising* / *pattern only*.
+Tools for making music videos with AI image and video models, from timing a song to checking the
+final cut.
 
-Workflow for a new video: **copy** the tool you need into the new project and adapt it
-there. Improve the toolkit copy when you make a tool more generic, so the next project
-starts from the better version.
+They come out of a series of independent music videos (Chaos Monkey, Moongazing, Hold Fire, Rare Earth,
+Proof, ...) made by one artist working with Claude Code agents. Most shots start as a 3D scene: a guide
+render is painted by an image model, animated by a video model, checked by script, and reviewed in small
+web pages. Every tool here was built for one of those videos and then collected in one place so the next
+video doesn't start from scratch.
+
+**What you'll find**
+
+- **Audio and timing:** beat and section tracking, word-level lyric alignment (English and Mandarin),
+  notes from MIDI, karaoke and subtitle builds.
+- **Generation:** queues for image and video models (Cloudflare AI Gateway, Codex CLI) with a spend
+  cap and a model catalog.
+- **3D guides:** a three.js scene renderer with rigged human bodies, physics checks and a library of
+  credited props, used to keep sets, people and props the same from shot to shot.
+- **Hard shots:** a written method plus automatic checks for what models usually get wrong: hands
+  touching or holding things, bodies in contact, objects that drift between takes, video that moves what
+  should stay still. Start with `hard-shots/PLAYBOOK.md`.
+- **QA, edit and review:** stutter and lip-sync measures, edit assembly and grading, and small HTML pages
+  for reviewing takes, cuts and decisions.
+
+**What it is not:** a polished library. These are working scripts, each with a README that says what it
+depends on, what is still hardcoded for its original video, and whether it is *ready*, *needs
+generalising* or *pattern only*. The usual workflow is to **copy** a tool into your own project and adapt
+it there. It assumes Linux, Python 3.12, Node, ffmpeg and Chrome; a few tools want an NVIDIA GPU, and the
+generation tools need your own accounts and API keys (none are included). Map below; setup in `ENV.md`
+(`./setup_env.sh`, then `hard-shots/setup.sh`).
+
+**For the maintainer:** start here instead of searching old song folders. When you make a copied tool
+more generic, improve the toolkit copy too, so the next project starts from the better version.
 
 ## Map
 
@@ -36,7 +59,6 @@ starts from the better version.
 | Generated-video QA (stutter, still tails), lip-sync measure, tracking | `qa/` |
 | YouTube Shorts / making-of builder | `shorts/` |
 | GPU lock / yield | `helpers/` |
-| Raw inventory notes (what exists where, older versions) | `_inventory/` |
 
 ## Things to know
 
