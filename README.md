@@ -4,7 +4,8 @@ Tools for making music videos with AI image and video models, from timing a song
 final cut.
 
 They come out of a series of independent music videos (Chaos Monkey, Moongazing, Hold Fire, Rare Earth,
-Proof, ...) made by one artist working with Claude Code agents. Most shots start as a 3D scene: a guide
+Proof, ...) by the musician [Jade Q Wang](https://jadewang.me), made working with Claude Code agents.
+You can hear the songs and watch the videos at [jadewang.me](https://jadewang.me). Most shots start as a 3D scene: a guide
 render is painted by an image model, animated by a video model, checked by script, and reviewed in small
 web pages. Every tool here was built for one of those videos and then collected in one place so the next
 video doesn't start from scratch.
