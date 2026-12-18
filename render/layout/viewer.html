@@ -1,0 +1,37 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Set viewer</title>
+<style>
+  html, body { margin: 0; background: #111; overflow: hidden; font: 13px/1.35 "DejaVu Sans", sans-serif; color: #eee; }
+  canvas { display: block; }
+  #ui { position: fixed; top: 8px; left: 8px; width: 300px; max-height: calc(100vh - 16px); overflow: auto; background: rgba(18,18,22,0.88); border-radius: 6px; padding: 10px; }
+  #ui h1 { font-size: 14px; margin: 0 0 6px; }
+  #ui button { margin: 2px 2px 2px 0; padding: 3px 7px; background: #2b2f3a; color: #eee; border: 1px solid #4a5060; border-radius: 4px; cursor: pointer; font: inherit; }
+  #ui button.on { background: #6a4a1a; border-color: #c08a3a; }
+  #ui .row { margin: 6px 0; }
+  #shots button { font-size: 12px; }
+  #tip { position: fixed; pointer-events: none; background: rgba(255,250,235,0.95); color: #111; padding: 3px 7px; border-radius: 4px; display: none; white-space: nowrap; }
+  #pick { margin-top: 6px; color: #f3d9a4; min-height: 2.5em; }
+  #help { color: #aab; font-size: 12px; }
+  #err { color: #f88; white-space: pre-wrap; }
+</style>
+<script type="importmap">{ "imports": { "three": "/three/build/three.module.js", "three/addons/": "/three/examples/jsm/" } }</script>
+</head>
+<body>
+<div id="ui">
+  <h1 id="title">Set viewer</h1>
+  <div class="row"><button id="bMode">colour</button><button id="bPlan">plan view</button><button id="bPeople" class="on">people: shown</button><button id="bCeil" class="on">ceiling: shown</button><button id="bFree">free camera</button></div>
+  <div id="help">Drag: orbit. Right-drag: pan. Wheel: zoom. W A S D: fly, Q / E: down / up (Shift: faster). C: ceiling on/off. Hover: name. Click: pin name + position.</div>
+  <div id="pick"></div>
+  <div class="row"><b>Shot cameras</b> (the figures change with the shot)</div>
+  <div id="shots"></div>
+  <div id="err"></div>
+</div>
+<div id="tip"></div>
+<script type="module">
+  import('./engine/viewer.js').catch((e) => { document.getElementById('err').textContent = String(e && e.stack || e); });
+</script>
+</body>
+</html>

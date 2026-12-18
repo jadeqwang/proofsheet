@@ -1,0 +1,8 @@
+Model: "Chinese Vintage Iron Cup" by tejay21 on Sketchfab
+URL: https://sketchfab.com/3d-models/chinese-vintage-iron-cup-1a722222f69d49f59759293a107822bd
+Licence: CC BY 4.0 (Creative Commons Attribution 4.0 International)
+Licence check: the Sketchfab licence recorded in Objaverse 1.0 metadata (allenai/objaverse, metadata shard 000-052) and the live Sketchfab API (api.sketchfab.com/v3/models/1a722222f69d49f59759293a107822bd: "CC Attribution", isDownloadable true), checked 2026-11-30
+Downloaded from: Objaverse 1.0 mirror on Hugging Face, glbs/000-052/1a722222f69d49f59759293a107822bd.glb (uid 1a722222f69d49f59759293a107822bd)
+Changes (for this film's layout guides): split into two files, the mug body (tea_mug_lidded.glb) and its lid (tea_mug_lidded_lid.glb, same frame: place both at one transform and the lid sits on the rim; lid seat at y 0.0985); scaled to metres (uniform x0.647 so the rim is 8.2 cm across), the body alone then stretched x1.296 in height to 10.0 cm (porcelain office-mug proportions; the lid kept uniform and lifted onto the rim); origin moved to the bottom centre of the cup axis (handle on +x); textures cut to 1024 px JPEG base colour only (the original enamel texture with its printed picture is still in the file; props.json defaults give it a plain white porcelain look). Script: layout/assets/props/_pipeline/teamug_prep.py.
+Real-world size here (x, y up, z): body 0.1082 x 0.1 x 0.082 m (x includes the handle: -0.041..0.0672); lid 0.0812 x 0.0294 x 0.0812 m (y 0.0985..0.1279); closed mug 0.1279 m tall
+Used for: lidded tea mugs.

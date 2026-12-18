@@ -1,0 +1,5 @@
+{"picks": [
+ {"id": "ov_88655720-eca", "file": "886.jpg", "label": "b01_rawpixel_bw_man_palm", "note": "man's palm up, relaxed curled fingers"},
+ {"id": "ov_a24d0c12-c7b", "file": "a24.jpg", "label": "b02_flickr_nenad53_seeds", "note": "outstretched palm up, 3/4 from above"},
+ {"id": "wc_efac183bf9", "file": "efa.png", "label": "b08_commons_female_left", "note": "relaxed palm, female, soft focus"}],
+ "baseline": ["ov_641c6e2c-f4b", "ov_76940dd6-646"]}

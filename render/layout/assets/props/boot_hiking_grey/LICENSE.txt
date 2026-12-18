@@ -1,0 +1,5 @@
+Licence: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+Title: "Hiking boot" by edemaistre on Sketchfab
+Source: https://sketchfab.com/3d-models/f99d89afc12a4d48aaab2752b0bb5645
+Modified: yes, see SOURCE.txt for the changes made (scaling, joining, decimation, texture resizing).

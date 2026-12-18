@@ -1,0 +1,80 @@
+{
+ "shot": "FB_F1",
+ "tag": "ah_market_r1_FB_F1",
+ "objid": "market93/FB_F1",
+ "mover_boxes": [
+  [
+   0,
+   30,
+   42,
+   80
+  ],
+  [
+   85,
+   33,
+   93,
+   50
+  ],
+  [
+   40,
+   15,
+   66,
+   100
+  ]
+ ],
+ "materials": [
+  {
+   "name": "melons and cabbages",
+   "box": [
+    62,
+    42,
+    100,
+    92
+   ],
+   "look": "still piles of melons and cabbages",
+   "not_look": "moving or redrawn produce"
+  },
+  {
+   "name": "stocked back-wall case",
+   "look": "still rows of packaged produce on the back shelves (bags, baskets, cartons)",
+   "not_look": "goods moving, flickering, sliding, or showing through a shopper",
+   "box": [
+    17,
+    40,
+    68,
+    65
+   ]
+  }
+ ],
+ "action": "the girl lifts the artichoke in both hands from her waist to just under her chin and looks at it; far down the aisle the woman in the long charcoal coat and blue-grey trousers walks away from us the whole time, getting smaller; the other shoppers browse in place (the old man turns a jar, the woman at the left shelf reaches); produce, shelves and lights still",
+ "questions": [
+  {
+   "q": "Does the woman in the long charcoal coat in the middle of the aisle vanish, fade or freeze at any point?",
+   "fail_if": "yes"
+  },
+  {
+   "q": "Does the woman in the long charcoal coat walk away down the aisle (getting smaller) across the clip?",
+   "fail_if": "no"
+  },
+  {
+   "q": "Does the girl's face change identity during the clip?",
+   "fail_if": "yes"
+  },
+  {
+   "q": "Is there a visible halo, seam or doubled edge around the girl's outline?",
+   "fail_if": "yes"
+  },
+  {
+   "q": "Does any shopper turn so that a full face looks toward the camera?",
+   "fail_if": "yes"
+  },
+  {
+   "q": "Do any goods on the back shelves move, flicker, or appear drawn on top of a shopper (over a face, hair or coat)?",
+   "fail_if": "yes"
+  },
+  {
+   "q": "Is there a light glow or halo outline around any shopper standing in front of the back shelves?",
+   "fail_if": "yes"
+  }
+ ]
+}

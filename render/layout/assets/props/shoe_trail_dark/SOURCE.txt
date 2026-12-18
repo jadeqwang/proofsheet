@@ -1,0 +1,8 @@
+Model: "PB158 Sneaker Sm" by pbr-scans on Sketchfab
+URL: https://sketchfab.com/3d-models/c9bf211e3bc94ce188484d2bd7c4fed8
+Licence: CC BY 4.0 (Creative Commons Attribution 4.0 International)
+Licence check: the Sketchfab licence recorded in Objaverse 1.0 metadata (allenai/objaverse, metadata shard 000-144), checked 2026-11-30
+Downloaded from: Objaverse 1.0 mirror on Hugging Face, glbs/000-144/c9bf211e3bc94ce188484d2bd7c4fed8.glb (uid c9bf211e3bc94ce188484d2bd7c4fed8)
+Changes (for this film's layout guides): joined into one mesh, decimated to <= 12k triangles, scaled to a real shoe length, origin moved to the bottom centre, textures cut to 512 px JPEG base colour only.
+Real-world size here (x, y up, z): 0.3 x 0.1805 x 0.128 m
+Used for: shoes and boots by a front door.

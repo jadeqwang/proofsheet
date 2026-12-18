@@ -1,0 +1,7 @@
+Texture: "Walnut Veneer" (walnut_veneer) by Jenelle van Heerden on Poly Haven
+URL: https://polyhaven.com/a/walnut_veneer
+Licence: CC0 1.0 (public domain dedication; https://polyhaven.com/license)
+Downloaded: Poly Haven API, diffuse map, 2k JPG, 2026-11-28
+Changes: re-saved as JPEG quality 82. In the layout engine its greys are re-tinted to one canonical colour per material (layout/sets/<set>/wood.js).
+Real-world size of one tile: 1.8 x 1.8 m
+Used for: walnut sliding closet doors and moulding; dark-brown grooved wall paneling (code-drawn grooves over it).

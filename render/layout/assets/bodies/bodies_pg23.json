@@ -1,0 +1,151 @@
+{
+ "_note": "Body specs for make_bodies.py (MPFB2 / MakeHuman CC0 assets). id = role-neutral body id (sex_agegroup_letter or age); h = standing height in metres; age in years; weight / muscle are MPFB macros 0..1 (0.5 = average); race = MakeHuman race-macro blend; face: drawn (eyeballs + brows), blank (eyes and mouth smoothed over, nose kept), none (whole face smoothed, no eyes). hair: hairStyle names (engine) to export. hairBuild: procedural hair from the scalp (make_bodies.py build_hair): trim = cut MakeHuman long hair to chin / shoulders / blades / midback; fringe = parted strands above the brows; cap = close pulled-back hair, knot = a bun ('low' or 'mid'); perm = jaw-length side-parted perm; stepped = the stepped layered cut ('fl'). skirt: also export a skirt garment.",
+ "hairAssets": {
+  "kidbob": "long01",
+  "bob": "bob02",
+  "long": "long01",
+  "short": "short02",
+  "pigtails": "braid01"
+ },
+ "bodies": [
+  {
+   "id": "f_child_4b",
+   "sex": "f",
+   "age": 4,
+   "h": 1.09,
+   "weight": 0.55,
+   "muscle": 0.5,
+   "race": "asian_caucasian",
+   "face": "drawn",
+   "hair": [
+    "pigtails"
+   ],
+   "skirt": true,
+   "targets": {
+    "head-round": 0.3,
+    "l-cheek-volume-incr": 0.4,
+    "r-cheek-volume-incr": 0.4
+   },
+   "hairAssets": {
+    "pigtails": null
+   },
+   "hairBuild": {
+    "pigtails": {
+     "crop": {
+      "side": 0.06,
+      "top": 0.05,
+      "part": "centre",
+      "edge": 0.3
+     },
+     "dutch": {
+      "radius": 0.3
+     }
+    }
+   }
+  },
+  {
+   "id": "m_child_7",
+   "sex": "m",
+   "age": 6.75,
+   "h": 1.32,
+   "weight": 0.42,
+   "muscle": 0.45,
+   "race": "asian_caucasian",
+   "face": "drawn",
+   "hair": [
+    "short"
+   ],
+   "hairAssets": {
+    "short": null
+   },
+   "hairBuild": {
+    "short": {
+     "crop": {
+      "side": 0.07,
+      "top": 0.1,
+      "lift": 0.02,
+      "front": 0.0,
+      "edge": 0.2,
+      "hairline": [
+       [
+        0,
+        1.0
+       ],
+       [
+        40,
+        0.95
+       ],
+       [
+        62,
+        0.45
+       ],
+       [
+        75,
+        0.15
+       ],
+       [
+        95,
+        -0.25
+       ],
+       [
+        110,
+        -0.95
+       ],
+       [
+        130,
+        -1.65
+       ],
+       [
+        180,
+        -1.9
+       ]
+      ]
+     }
+    }
+   },
+   "targets": {
+    "head-scale-vert-incr": 1.15,
+    "head-scale-horiz-incr": 1.1,
+    "head-scale-depth-incr": 1.1,
+    "head-age-decr": 0.6,
+    "head-round": 0.5,
+    "head-fat-incr": 0.25,
+    "l-cheek-volume-incr": 0.7,
+    "r-cheek-volume-incr": 0.7,
+    "chin-bones-decr": 0.5,
+    "chin-height-decr": 0.4,
+    "chin-prominent-decr": 0.3
+   }
+  },
+  {
+   "id": "m_senior_a",
+   "sex": "m",
+   "age": 67,
+   "h": 1.72,
+   "weight": 0.5,
+   "muscle": 0.4,
+   "race": "asian",
+   "face": "drawn",
+   "hair": [
+    "short"
+   ],
+   "hairAssets": {
+    "short": null
+   },
+   "hairBuild": {
+    "short": {
+     "crop": {
+      "side": 0.07,
+      "top": 0.2,
+      "lift": 0.25,
+      "part": "left",
+      "front": 0.0
+     }
+    }
+   },
+   "targets": {
+    "head-fat-incr": 0.3
+   }
+  }
+ ]
+}

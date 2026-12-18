@@ -1,0 +1,10 @@
+# Story-specific data from the owner's private projects: kept locally, never published.
+sets/mv10/
+NOTES.md
+assets/props/carved_black_swan/
+assets/props/ceramic_polar_bear/
+props_pipeline/black_swan_meta.py
+props_pipeline/polar_bear_meta.py
+assets/props/_pipeline/black_swan_meta.py
+assets/props/_pipeline/polar_bear_meta.py
+media/

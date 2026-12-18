@@ -1,0 +1,8 @@
+Model: "Viennese Chair" by romasharf on Sketchfab
+URL: https://sketchfab.com/3d-models/45405e6ec46b46629e7f4a71da5ccd1b
+Licence: CC BY 4.0 (Creative Commons Attribution 4.0 International)
+Licence check: the Sketchfab licence recorded in Objaverse 1.0 metadata (allenai/objaverse, metadata shard), checked 2026-11-27
+Downloaded from: Objaverse 1.0 mirror on Hugging Face, glbs/000-112/45405e6ec46b46629e7f4a71da5ccd1b.glb (uid 45405e6ec46b46629e7f4a71da5ccd1b)
+Changes (for this film's layout guides): joined into one mesh, scaled from centimetres to metres (real size kept: 0.895 m tall, seat top 0.45 m), origin moved to the bottom centre, textures cut to 1024 px JPEG base colour only.
+Real-world size here (x, y up, z): 0.4512 x 0.895 x 0.5171 m
+Used for: bentwood (Thonet-type) dining chair, dark varnish.

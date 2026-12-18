@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attic v6 shots</title>
+<style>
+  :root { --bg:#16140f; --panel:#211e17; --ink:#ece4d2; --dim:#a39a86; --line:#3a3528; --acc:#c8452c; --ok:#d9b45a; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 Georgia, "Times New Roman", serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 28px 16px 60px; }
+  h1 { font-size: 24px; font-weight: normal; margin: 0 0 4px; }
+  p.sub { color: var(--dim); margin: 0 0 22px; }
+  .row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin: 14px 0; }
+  .label { color: var(--dim); min-width: 92px; font-size: 14px; }
+  button { font: inherit; color: var(--ink); background: var(--panel); border:1px solid var(--line); border-radius: 6px; padding: 7px 14px; cursor:pointer; }
+  button:hover { border-color: var(--dim); }
+  button.on { border-color: var(--ok); color: var(--ok); }
+  button.go { background: var(--acc); border-color: var(--acc); color:#fff; }
+  video { width:100%; background:#000; border-radius: 8px; display:block; }
+  .offset { display:flex; align-items:center; gap:12px; flex:1; min-width: 260px; }
+  input[type=range] { flex:1; accent-color: var(--ok); }
+  .val { font-variant-numeric: tabular-nums; min-width: 190px; }
+  .lyric { font-size: 19px; margin: 10px 0 0; }
+  .what { color: var(--dim); font-size: 15px; margin: 4px 0 0; }
+  textarea { width:100%; height: 170px; background: var(--panel); color: var(--ink); border:1px solid var(--line); border-radius: 6px; padding: 10px; font: 14px/1.45 ui-monospace, Menlo, monospace; }
+  .note { color: var(--dim); font-size: 14px; }
+  .take-note { color: var(--dim); font-size: 14px; margin: 4px 0 0 102px; }
+  @media (max-width: 600px) { .take-note { margin-left: 0; } .label { min-width: 0; width: 100%; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Attic shots, preview_v6</h1>
+  <p class="sub">Each shot with the song under it. Compare the v5 version (as in preview_v5) with the v6 one, slide the sound if the mouth sits wrong, record a verdict.</p>
+  <div class="row"><span class="label">Shot</span><span id="shots"></span></div>
+  <video id="v" muted playsinline preload="auto"></video>
+  <p class="lyric" id="lyric"></p>
+  <p class="what" id="what"></p>
+  <div class="row"><span class="label">Version</span><span id="takes"></span></div>
+  <p class="take-note" id="takeNote"></p>
+  <div class="row">
+    <span class="label">Sound</span>
+    <div class="offset">
+      <button id="minus" title="Sound one frame earlier">−1 frame</button>
+      <input id="off" type="range" min="-12" max="12" step="1" value="0">
+      <button id="plus" title="Sound one frame later">+1 frame</button>
+    </div>
+    <span class="val" id="offVal"></span>
+  </div>
+  <div class="row">
+    <span class="label">Playback</span>
+    <button id="play" class="go">Play (loop)</button>
+    <button id="stop">Stop</button>
+    <button class="spd on" data-s="1">Full speed</button>
+    <button class="spd" data-s="0.5">Half speed</button>
+    <button class="src on" data-a="mix">Full mix</button>
+    <button class="src" data-a="vocal">Vocal only</button>
+    <button id="lead" class="on" title="One second of the song before the shot, picture held on the first frame">1 s lead-in</button>
+  </div>
+  <div class="row"><span class="label">This version</span>
+    <button class="verdict" data-v="use">Use it</button>
+    <button class="verdict" data-v="use with this offset">Use with this offset</button>
+    <button class="verdict" data-v="retake">Retake</button>
+    <input id="why" placeholder="note (optional)" style="flex:1;min-width:200px;font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:7px 10px">
+  </div>
+  <div class="row"><span class="label">Your picks</span><button id="copy">Copy everything</button><span class="note" id="copied"></span></div>
+  <textarea id="out" readonly></textarea>
+  <p class="note">+ frames = the sound plays later against the picture; − = earlier. One frame is 41.7 ms. The offset is only applied in your browser; the number you pick is what gets built into the cut.</p>
+</main>
+<script>
+const SHOTS = /*SHOTS*/[];
+const PAD = 1.0, FPS = 24;
+const v = document.getElementById("v"), a = new Audio();
+let shot = 0, take = 0, off = 0, speed = 1, src = "mix", lead = true, playing = false, timer = null, loopT = null;
+const picks = {};
+const $ = id => document.getElementById(id);
+const key = () => SHOTS[shot].id + " " + SHOTS[shot].versions[take].id;
+function fmtOff() {
+  const ms = Math.round(off / FPS * 1000);
+  $("offVal").textContent = (off > 0 ? "+" : "") + off + " frames (" + (ms > 0 ? "+" : "") + ms + " ms)" + (off === 0 ? " as built" : off > 0 ? " sound later" : " sound earlier");
+}
+function loadShot(i) {
+  shot = i;
+  [...$("shots").children].forEach((b, k) => b.classList.toggle("on", k === i));
+  $("lyric").textContent = SHOTS[i].lyric; $("what").textContent = SHOTS[i].what;
+  $("takes").innerHTML = "";
+  SHOTS[i].versions.forEach((t, k) => { const b = document.createElement("button"); b.textContent = t.id; b.style.marginRight = "8px"; b.onclick = () => loadTake(k); $("takes").appendChild(b); });
+  loadTake(SHOTS[i].versions.length - 1);
+}
+function loadTake(i) {
+  take = i; const t = SHOTS[shot].versions[i]; v.src = t.file; v.load();
+  [...$("takes").children].forEach((b, k) => b.classList.toggle("on", k === i));
+  $("takeNote").textContent = t.note;
+  const p = picks[key()]; off = p ? p.offset : 0; $("off").value = off; fmtOff();
+  document.querySelectorAll(".verdict").forEach(b => b.classList.toggle("on", !!p && p.verdict === b.dataset.v));
+  $("why").value = p ? p.note : "";
+  if (playing) start();
+}
+function start() {
+  stopAll(); playing = true;
+  const S = SHOTS[shot], DUR = S.frames / FPS;
+  a.src = S.id + "_" + src + ".m4a"; a.playbackRate = speed; v.playbackRate = speed; a.preservesPitch = true;
+  const pre = lead ? PAD : 0, shift = off / FPS;
+  const run = () => {
+    v.pause(); v.currentTime = 0;
+    let aStart = PAD - shift - pre, vDelay = pre;
+    if (aStart < 0) { vDelay += -aStart; aStart = 0; }
+    a.currentTime = aStart; a.play();
+    timer = setTimeout(() => { v.play(); }, vDelay / speed * 1000);
+    loopT = setTimeout(() => { a.pause(); if (playing) run(); }, (vDelay + DUR + 0.35) / speed * 1000);
+  };
+  a.addEventListener("canplaythrough", run, { once: true }); a.load();
+}
+function stopAll() { playing = false; clearTimeout(timer); clearTimeout(loopT); a.pause(); v.pause(); }
+function record(verdict) {
+  const k = key();
+  picks[k] = { verdict: verdict || (picks[k] && picks[k].verdict) || "", offset: off, note: $("why").value.trim() };
+  const lines = ["ATTIC V6 SHOTS: VERDICTS"];
+  for (const kk of Object.keys(picks)) { const p = picks[kk];
+    lines.push("- " + kk + ": " + (p.verdict || "(no verdict)") + "; sound offset " + (p.offset > 0 ? "+" : "") + p.offset + " frames" + (p.note ? "\n    note: " + p.note : "")); }
+  $("out").value = lines.join("\n");
+}
+SHOTS.forEach((s, i) => { const b = document.createElement("button"); b.textContent = s.id; b.style.marginRight = "8px"; b.onclick = () => loadShot(i); $("shots").appendChild(b); });
+$("off").oninput = e => { off = +e.target.value; fmtOff(); record(); if (playing) start(); };
+$("minus").onclick = () => { off = Math.max(-12, off - 1); $("off").value = off; fmtOff(); record(); if (playing) start(); };
+$("plus").onclick = () => { off = Math.min(12, off + 1); $("off").value = off; fmtOff(); record(); if (playing) start(); };
+$("play").onclick = start; $("stop").onclick = stopAll;
+document.querySelectorAll(".spd").forEach(b => b.onclick = () => { speed = +b.dataset.s; document.querySelectorAll(".spd").forEach(x => x.classList.toggle("on", x === b)); if (playing) start(); });
+document.querySelectorAll(".src").forEach(b => b.onclick = () => { src = b.dataset.a; document.querySelectorAll(".src").forEach(x => x.classList.toggle("on", x === b)); if (playing) start(); });
+$("lead").onclick = () => { lead = !lead; $("lead").classList.toggle("on", lead); if (playing) start(); };
+document.querySelectorAll(".verdict").forEach(b => b.onclick = () => { document.querySelectorAll(".verdict").forEach(x => x.classList.toggle("on", x === b)); record(b.dataset.v); });
+$("why").oninput = () => record();
+$("copy").onclick = () => { navigator.clipboard.writeText($("out").value).then(() => { $("copied").textContent = "copied"; setTimeout(() => $("copied").textContent = "", 1500); }); };
+if (SHOTS.length) loadShot(0);
+</script>
+</body>
+</html>

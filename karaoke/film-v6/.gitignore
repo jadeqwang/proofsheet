@@ -1,0 +1,7 @@
+# the real song's lyrics and placements stay local; *.example.json are the committed samples
+lyrics_v6_timed.json
+lyrics_v6_timed.txt
+shown_lines.json
+baked_lettering.json
+*_karaoke_v6.ass
+*_karaoke_v6_placement.txt

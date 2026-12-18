@@ -1,0 +1,5 @@
+Licence: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+Title: "Shoes loafers" by Root_3D on Sketchfab
+Source: https://sketchfab.com/3d-models/50b7cf68173541c1a16b0dfaf39911af
+Modified: yes, see SOURCE.txt for the changes made (scaling, joining, decimation, texture resizing).

@@ -1,0 +1,8 @@
+Model: "Leather Sandal #AgisoftClothesChallenge" by Sircher on Sketchfab
+URL: https://sketchfab.com/3d-models/673dbc21651f432aabf7788b2d0cb8e3
+Licence: CC BY 4.0 (Creative Commons Attribution 4.0 International)
+Licence check: the Sketchfab licence recorded in Objaverse 1.0 metadata (allenai/objaverse, metadata shard 000-049), checked 2026-11-30
+Downloaded from: Objaverse 1.0 mirror on Hugging Face, glbs/000-049/673dbc21651f432aabf7788b2d0cb8e3.glb (uid 673dbc21651f432aabf7788b2d0cb8e3)
+Changes (for this film's layout guides): joined into one mesh, decimated to <= 12k triangles, scaled to a real shoe length, origin moved to the bottom centre, textures cut to 512 px JPEG base colour only.
+Real-world size here (x, y up, z): 0.1094 x 0.1062 x 0.28 m
+Used for: shoes and boots by a front door.

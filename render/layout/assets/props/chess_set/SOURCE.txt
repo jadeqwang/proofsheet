@@ -1,0 +1,10 @@
+Model: "Chess Set" by Riley Queen, Poly Haven
+URL: https://polyhaven.com/a/chess_set
+Licence: CC0 1.0 (public domain dedication; every Poly Haven asset is CC0), checked on the Poly Haven API (api.polyhaven.com/info/chess_set) 2026-11-28
+Downloaded: the 1k glTF (chess_set_1k.gltf + chess_set.bin) from dl.polyhaven.org
+Changes (layout/assets/props/_pipeline/chess_set_prep.py): kept only the six WHITE piece meshes (king, queen, bishop, knight,
+rook, pawn; no board, no textures, no materials); 32 nodes set out by us in the correct STARTING POSITION on 45 mm squares
+(scaled 45/58: Poly Haven's squares are 58 mm; its own layout has the white king and queen swapped). Frame: x = files a..h
+(a at -x), z = ranks (rank 1 at +z), y up, origin = the board's top surface centre. Node names <frosted|clear>_<piece>_<square>.
+Real-world size here: king 74 mm, queen 70, bishop 67, knight 58, rook 47, pawn 42 mm.
+Used for: glass chess set on a table (furnish.js chessSet).

@@ -1,0 +1,8 @@
+Model: "test knife" by Fellm on Sketchfab
+URL: https://sketchfab.com/3d-models/f93d05bc2db144f7a50374794ef5cf8d
+Licence: CC BY 4.0 (Creative Commons Attribution 4.0 International)
+Licence check: the Sketchfab licence recorded in Objaverse 1.0 metadata (allenai/objaverse, metadata shard), checked 2026-11-26
+Downloaded from: Objaverse 1.0 mirror on Hugging Face, glbs/000-097/f93d05bc2db144f7a50374794ef5cf8d.glb (uid f93d05bc2db144f7a50374794ef5cf8d)
+Changes (for this film's layout guides): joined into one mesh, scaled to metres, origin moved to the bottom centre, textures cut to 1024 px JPEG base colour only.
+Real-world size here (x, y up, z): 0.0438 x 0.0153 x 0.33 m
+Used for: kitchen knife on a cutting board.

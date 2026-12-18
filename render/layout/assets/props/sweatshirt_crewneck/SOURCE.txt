@@ -1,0 +1,8 @@
+Model: "Sweatshirt Raglan Sleeves Colorway 1" by benski77 on Sketchfab
+URL: https://sketchfab.com/3d-models/8843727796bd4d7da801b092179eb1a2
+Licence: CC BY 4.0 (Creative Commons Attribution 4.0 International)
+Licence check: Sketchfab API (license "CC Attribution", "Author must be credited. Commercial use is allowed."), and the Objaverse 1.0 metadata shard 000-059 ("by"), checked 2026-11-28
+Downloaded from: Objaverse 1.0 mirror on Hugging Face, glbs/000-059/8843727796bd4d7da801b092179eb1a2.glb (uid 8843727796bd4d7da801b092179eb1a2)
+Changes (for this film's layout guides): textures dropped (the garment is drawn white); the topstitch strips and the neck label removed; each garment piece (front, back, two raglan sleeves, collar, cuffs, waistband; outer and inner layers) decimated in Blender (layout/assets/props/_pipeline/crewneck_prep.py) and LAID FLAT from its sewing-pattern UVs into the cloth simulation's pattern coordinates (crewneck_flatten.mjs): sleeves folded on their overarm line and placed at the raglan seam, the body pieces' raglan edges pulled onto the sleeves', trims fitted locally. crewneck_flat.json = that flat garment (metres; x = wearer's left, y up from the hem, z = face offset).
+Real-world size here: flat front 0.57 m wide, 0.69 m long (collar to hem), sleeves 0.66 m
+Used for: white crewneck sweatshirt (folded stack and cloth simulation), layout/sets crewneck.js.

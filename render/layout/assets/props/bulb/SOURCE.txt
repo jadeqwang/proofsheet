@@ -1,0 +1,7 @@
+Model: "Lightbulb 01" (lightbulb_01) by Josh Dean on Poly Haven
+URL: https://polyhaven.com/a/lightbulb_01
+Licence: CC0 1.0 (public domain dedication; https://polyhaven.com/license)
+Downloaded: Poly Haven API, glTF 1k, 2026-11-26
+Changes (for this film's layout guides): joined into one mesh, scaled to metres, origin moved to the bottom centre, textures cut to 1024 px JPEG base colour only.
+Real-world size here (x, y up, z): 0.06 x 0.1003 x 0.06 m
+Used for: bare hanging light bulb.

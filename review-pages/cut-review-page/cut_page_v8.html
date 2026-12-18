@@ -1,0 +1,230 @@
+<title>Moongazing Public Cut v8</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+<style>
+/* layout: the screening room of cut v2. The film first; under it her ten notes as a cue sheet, each with the old and the
+   new picture side by side; then the three choices that are hers, answered on the page. One look, the film's own indigo. */
+:root {
+  color-scheme: dark;
+  --night: #0f1326;      /* the film's indigo paper */
+  --panel: #171c36;
+  --rule: #2a3156;
+  --moon: #ece6d6;       /* text */
+  --dim: #9da3c0;
+  --gold: #d6ad55;       /* the film's gold line: marks and the playhead */
+  --ink: #0f1326;
+  --display: "Newsreader", "Songti SC", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+  --body: "IBM Plex Sans", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+body { background: var(--night); color: var(--moon); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-inline: 20px; padding-block: 36px 72px; display: flex; flex-direction: column; gap: 48px; }
+header { display: flex; flex-direction: column; gap: 12px; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
+h1 { font-family: var(--display); font-weight: 400; font-size: clamp(30px, 5vw, 46px); line-height: 1.1; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--display); font-weight: 400; font-size: 26px; line-height: 1.2; margin: 0 0 6px; text-wrap: balance; }
+h3 { font-family: var(--display); font-weight: 400; font-size: 21px; line-height: 1.25; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+.lede, .note { max-width: 64ch; color: var(--dim); }
+.lede b, .note b { color: var(--moon); font-weight: 500; }
+
+.screen { display: flex; flex-direction: column; gap: 10px; }
+.stage { position: relative; background: #000; aspect-ratio: 16 / 9; max-width: 100%; border-radius: 4px; overflow: hidden; cursor: pointer; }
+.stage video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: #000; }
+.stage:fullscreen { border-radius: 0; }
+.bar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 12px; align-items: center; }
+.btn { font: inherit; font-family: var(--mono); font-size: 13px; background: var(--gold); color: var(--ink); border: 0; border-radius: 4px; padding: 10px 16px; min-height: 42px; min-width: 76px; cursor: pointer; }
+.btn.ghost { background: transparent; color: var(--moon); border: 1px solid var(--rule); min-width: 0; }
+.btn:focus-visible, .chip:focus-visible, .jump:focus-visible, #seek:focus-visible, textarea:focus-visible, .opt input:focus-visible { outline: 2px solid var(--moon); outline-offset: 2px; }
+#seek { width: 100%; accent-color: var(--gold); min-width: 0; }
+.time { font-family: var(--mono); font-size: 13px; color: var(--dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.chips .cap { font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); margin-right: 6px; }
+.chip { font: inherit; font-family: var(--mono); font-size: 12px; color: var(--moon); background: transparent; border: 1px solid var(--rule); border-radius: 4px; padding: 6px 9px; min-height: 34px; cursor: pointer; font-variant-numeric: tabular-nums; }
+.chip[aria-current="true"] { border-color: var(--gold); color: var(--gold); }
+
+.sec { border-top: 1px solid var(--rule); padding-top: 22px; display: flex; flex-direction: column; gap: 26px; }
+.jump { font: inherit; font-family: var(--mono); font-size: 13px; color: var(--gold); background: transparent; border: 1px solid var(--rule); border-radius: 4px; padding: 6px 9px; min-height: 34px; cursor: pointer; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* a cue: her note, what was wrong, what changed, and the two cuts side by side in one file so they cannot drift */
+.cue { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 14px 28px; align-items: start; }
+.cue .txt { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.cue .top { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+.cue blockquote { margin: 0; padding-left: 12px; border-left: 2px solid var(--gold); font-family: var(--display); font-style: italic; font-size: 17px; line-height: 1.4; color: var(--moon); }
+.cue .did { color: var(--dim); font-size: 15px; max-width: 60ch; }
+.cue .did b { color: var(--moon); font-weight: 500; }
+.pair { margin: 0; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.pair video { display: block; width: 100%; height: auto; background: #000; border-radius: 4px; }
+.pair figcaption { display: grid; grid-template-columns: 1fr 1fr; font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
+.pair figcaption span:last-child { color: var(--gold); }
+
+/* a choice */
+.card { background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; padding: 22px; display: flex; flex-direction: column; gap: 16px; }
+.card .why { color: var(--dim); max-width: 68ch; }
+.card .why b { color: var(--moon); font-weight: 500; }
+fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+legend { padding: 0; font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); margin-bottom: 8px; }
+.opt { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 12px; padding: 12px 14px; border: 1px solid var(--rule); border-radius: 4px; cursor: pointer; }
+.opt:has(input:checked) { border-color: var(--gold); }
+.opt input { grid-row: span 2; margin: 4px 0 0; accent-color: var(--gold); width: 18px; height: 18px; }
+.opt .t { font-weight: 500; }
+.opt .d { grid-column: 2; color: var(--dim); font-size: 14px; }
+textarea { font: inherit; font-size: 15px; color: var(--moon); background: var(--night); border: 1px solid var(--rule); border-radius: 4px; padding: 10px 12px; min-height: 64px; width: 100%; box-sizing: border-box; resize: vertical; }
+textarea::placeholder { color: var(--dim); }
+.foot { display: flex; justify-content: flex-end; font-family: var(--mono); font-size: 12px; color: var(--dim); min-height: 18px; }
+.warn { border: 1px solid var(--gold); border-radius: 4px; padding: 10px 14px; color: var(--moon); max-width: 68ch; }
+ul.plain { margin: 0; padding-left: 1.1em; max-width: 68ch; display: flex; flex-direction: column; gap: 8px; }
+ul.plain li::marker { color: var(--gold); }
+ul.plain b { font-weight: 500; }
+code { font-family: var(--mono); font-size: 0.9em; color: var(--moon); overflow-wrap: anywhere; }
+@media (max-width: 820px) { .cue { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) {
+  .wrap { padding-inline: 16px; gap: 40px; }
+  .bar { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .bar .time { grid-column: 1 / -1; grid-row: 2; }
+  .card { padding: 16px; }
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">望明月 Moongazing · public cut · eighth render</div>
+    <h1>The eighth cut</h1>
+    <p class="lede">The whole film, {{END}} long. One shot changed from cut v7: the teahouse window at 0:45 now shows the real skyline across West Lake, and the view shifts inside the frame as the camera pulls back. On your machine: <code>review/moongazing_public_v8_1080p.mp4</code>, and a copy under 100 MB at <code>review/moongazing_public_v8_1080p_100mb.mp4</code>.</p>
+    <p class="note"><b>I checked this cut from frames, not by watching it.</b> A join between two parts can hesitate here; the 1080p file has no joins.</p>
+  </header>
+
+  <section class="screen" id="screen">
+    <div class="stage" id="stage">
+      <video id="va" playsinline preload="auto"></video>
+      <video id="vb" playsinline preload="auto" hidden></video>
+    </div>
+    <div class="bar">
+      <button type="button" class="btn" id="play">Play</button>
+      <input type="range" id="seek" min="0" max="1000" value="0" step="1" aria-label="Position in the film">
+      <span class="time" id="time">0:00 / {{END}}</span>
+      <button type="button" class="btn ghost" id="full">Full screen</button>
+    </div>
+    <div class="chips"><span class="cap">Parts</span><!--CHIPS--></div>
+  </section>
+
+  <section class="sec">
+    <div>
+      <h2>The window</h2>
+      <p class="note">Each time is a button: it starts the film two seconds before that moment. In every pair the left half is cut v7 and the right half is this cut, with the sound.</p>
+    </div>
+<!--CUES-->
+  </section>
+
+  <section class="sec" id="choices">
+    <div>
+      <h2>Notes</h2>
+      <p class="note">Saved as you type. I read them before the next render.</p>
+    </div>
+    <p class="warn" id="nosave" hidden>This view cannot save notes. Tell me in the chat instead.</p>
+    <div class="card" id="c-notes">
+      <h3>Anything else, by timestamp</h3>
+      <textarea id="notes-note" placeholder="0:27 …" aria-label="General notes" style="min-height:120px"></textarea>
+      <div class="foot"><span class="status" id="notes-status"></span></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div><h2>What I would still look at</h2></div>
+    <ul class="plain">
+<!--LOOK-->
+    </ul>
+  </section>
+</div>
+
+<!-- local save shim: loads _shared/claude-db-shim.js only when opened locally (file:/localhost) and no artifact runtime; see _shared/README.md -->
+<script data-claude-db-shim>if(!(window.claude&&window.claude.use)&&(location.protocol==="file:"||/^(localhost|127\.0\.0\.1|\[::1\]|.+\.localhost)$/.test(location.hostname)))document.write('<script src="../_shared/claude-db-shim.js"><\/script>')</script>
+<script>
+(function () {
+  var parts = /*PARTS*/;
+  var END = parts[parts.length - 1].t1;
+  var cur = document.getElementById('va'), nxt = document.getElementById('vb');
+  var stage = document.getElementById('stage'), playBtn = document.getElementById('play'), seek = document.getElementById('seek'), timeEl = document.getElementById('time');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var idx = 0, playing = false, dragging = false;
+  function fmt(t) { t = Math.max(0, t); return Math.floor(t / 60) + ':' + ('0' + Math.floor(t % 60)).slice(-2); }
+  function filmTime() { return parts[idx].t0 + (cur.currentTime || 0); }
+  function paint() {
+    var t = Math.min(END, filmTime());
+    if (!dragging) seek.value = Math.round(t / END * 1000);
+    timeEl.textContent = fmt(t) + ' / ' + fmt(END);
+    chips.forEach(function (c, i) { if (i === idx) c.setAttribute('aria-current', 'true'); else c.removeAttribute('aria-current'); });
+    playBtn.textContent = playing ? 'Pause' : 'Play';
+  }
+  function prime(v, i) { if (i < parts.length) { v.setAttribute('src', parts[i].src); v.load(); } else v.removeAttribute('src'); }
+  function go(v) { var p = v.play(); if (p && p.catch) p.catch(function () { playing = false; paint(); }); }
+  function jump(t, play) {
+    t = Math.min(END - 0.05, Math.max(0, t));
+    var i = 0; while (i < parts.length - 1 && t >= parts[i].t1) i++;
+    if (play !== undefined) playing = play;
+    if (i === idx && cur.readyState >= 1) { cur.currentTime = t - parts[i].t0; if (playing) go(cur); else cur.pause(); paint(); return; }
+    cur.pause(); idx = i; cur.setAttribute('src', parts[i].src);
+    cur.addEventListener('loadedmetadata', function once() { cur.removeEventListener('loadedmetadata', once); cur.currentTime = t - parts[i].t0; if (playing) go(cur); paint(); });
+    cur.load(); prime(nxt, i + 1); paint();
+  }
+  function onEnded(e) {
+    if (e.target !== cur) return;
+    if (idx >= parts.length - 1) { playing = false; paint(); return; }
+    var old = cur; cur = nxt; nxt = old; idx++;
+    cur.hidden = false; nxt.hidden = true; cur.currentTime = 0; if (playing) go(cur);
+    prime(nxt, idx + 1); paint();
+  }
+  [cur, nxt].forEach(function (v) {
+    v.addEventListener('ended', onEnded);
+    v.addEventListener('timeupdate', function (e) { if (e.target === cur) paint(); });
+  });
+  function toggle() { playing = !playing; if (playing) { if (filmTime() >= END - 0.1) { jump(0, true); return; } go(cur); } else cur.pause(); paint(); }
+  playBtn.addEventListener('click', toggle);
+  stage.addEventListener('click', toggle);
+  seek.addEventListener('input', function () { dragging = true; timeEl.textContent = fmt(seek.value / 1000 * END) + ' / ' + fmt(END); });
+  seek.addEventListener('change', function () { dragging = false; jump(seek.value / 1000 * END); });
+  chips.forEach(function (c) { c.addEventListener('click', function () { jump(parts[+c.dataset.i].t0, true); }); });
+  Array.prototype.forEach.call(document.querySelectorAll('.jump'), function (b) {
+    b.addEventListener('click', function () { jump(+b.dataset.t, true); document.getElementById('screen').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  });
+  var fullBtn = document.getElementById('full');
+  if (!stage.requestFullscreen) fullBtn.hidden = true;
+  fullBtn.addEventListener('click', function () {
+    if (document.fullscreenElement) { document.exitFullscreen(); return; }
+    var p = stage.requestFullscreen(); if (p && p.catch) p.catch(function () { fullBtn.hidden = true; });
+  });
+  prime(cur, 0); prime(nxt, 1); paint();
+
+  // ---- answers: one document per card in the shared "decisions" collection (docs p4_*)
+  var CARDS = ['notes'];
+  var DOC = { notes: 'p9_notes' };
+  var chain = {}, timers = {}, dirty = {}, col = null;
+  function $(id) { return document.getElementById(id); }
+  function status(c, s) { $(c + '-status').textContent = s; }
+  function read(c) { var r = document.querySelector('input[name="' + c + '"]:checked'); return { choice: r ? r.value : null, note: $(c + '-note').value.trim() }; }
+  function save(c) {
+    if (!col) return;
+    var body = read(c); body.card = c; body.at = new Date().toISOString();
+    status(c, 'saving…');
+    chain[c] = (chain[c] || Promise.resolve()).then(function () { return col.doc(DOC[c]).set(body); })
+      .then(function () { dirty[c] = false; status(c, 'saved'); }, function () { status(c, 'not saved: tell me in the chat'); });
+  }
+  CARDS.forEach(function (c) {
+    Array.prototype.forEach.call(document.querySelectorAll('input[name="' + c + '"]'), function (r) { r.addEventListener('change', function () { save(c); }); });
+    $(c + '-note').addEventListener('input', function () { dirty[c] = true; clearTimeout(timers[c]); timers[c] = setTimeout(function () { save(c); }, 900); });
+  });
+  function apply(c, d) {
+    if (!d) return;
+    if (d.choice) { var r = document.querySelector('input[name="' + c + '"][value="' + d.choice + '"]'); if (r) r.checked = true; }
+    var n = $(c + '-note'); if (document.activeElement !== n && typeof d.note === 'string' && !dirty[c]) n.value = d.note;
+    if (d.choice || d.note) status(c, 'saved');
+  }
+  (async function () {
+    var db = null;
+    try { db = window.claude && window.claude.use ? await window.claude.use('db') : null; } catch (e) { db = null; }
+    if (!db) { $('nosave').hidden = false; return; }
+    col = db.collection('decisions');
+    col.onSnapshot(function (snap) { snap.docs.forEach(function (d) { var c = CARDS.filter(function (k) { return DOC[k] === d.id; })[0]; if (c) apply(c, d.data()); }); },
+      function () { col = null; $('nosave').hidden = false; });
+  })();
+})();
+</script>

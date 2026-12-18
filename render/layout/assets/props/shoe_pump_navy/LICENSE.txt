@@ -1,0 +1,5 @@
+Licence: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+Title: "Blue Heel" by arkify on Sketchfab
+Source: https://sketchfab.com/3d-models/0ec43a12d7394036ade8830d329b6b51
+Modified: yes, see SOURCE.txt for the changes made (scaling, joining, decimation, texture resizing).

@@ -1,0 +1,5 @@
+Licence: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+Title: "Common Projects Achilles Low" by alban on Sketchfab
+Source: https://sketchfab.com/3d-models/5d7cb3916c074068aa8b69e8225583bf
+Modified: yes, see SOURCE.txt for the changes made (scaling, joining, decimation, texture resizing).

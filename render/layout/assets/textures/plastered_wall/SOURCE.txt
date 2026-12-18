@@ -1,0 +1,7 @@
+Texture: "Plastered Wall" (plastered_wall) by Amal Kumar on Poly Haven
+URL: https://polyhaven.com/a/plastered_wall
+Licence: CC0 1.0 (public domain dedication; https://polyhaven.com/license)
+Downloaded: Poly Haven API, diffuse map, 1k JPG, 2026-11-27
+Changes: re-saved as JPEG quality 80. In the layout engine the greys are tinted to one canonical colour per material (layout/sets/<set>/textures.js).
+Real-world size of one tile: 2.0 x 2.0 m
+Used for: wall and ceiling plaster (tinted to the set's plaster colours).

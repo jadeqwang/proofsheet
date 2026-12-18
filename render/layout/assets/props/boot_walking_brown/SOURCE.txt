@@ -1,0 +1,8 @@
+Model: "Walking Boot" by GlassBox on Sketchfab
+URL: https://sketchfab.com/3d-models/cf0942bdd0ef4d54b0053a4293a45261
+Licence: CC BY 4.0 (Creative Commons Attribution 4.0 International)
+Licence check: the Sketchfab licence recorded in Objaverse 1.0 metadata (allenai/objaverse, metadata shard 000-046), checked 2026-11-30
+Downloaded from: Objaverse 1.0 mirror on Hugging Face, glbs/000-046/cf0942bdd0ef4d54b0053a4293a45261.glb (uid cf0942bdd0ef4d54b0053a4293a45261)
+Changes (for this film's layout guides): joined into one mesh, decimated to <= 12k triangles, scaled to a real shoe length, origin moved to the bottom centre, textures cut to 512 px JPEG base colour only.
+Real-world size here (x, y up, z): 0.3 x 0.2123 x 0.1295 m
+Used for: shoes and boots by a front door.

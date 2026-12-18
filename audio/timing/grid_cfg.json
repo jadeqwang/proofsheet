@@ -1,0 +1,88 @@
+{
+ "_doc": "Beat-grid segments (tools/audio/beatgrid.py). bar_anchors: [bar, approx time s] of bar lines identified by inspection; each is refined to the strongest onset within +-60 ms. not_meaningful: [start, end] stretches with no audible pulse (beats there are a constant-tempo continuation). The near-silence 88.4-90.0 s is not gridded; bar 28 (nominal 88.9-90.6) is skipped.",
+ "segments": [
+  {
+   "name": "intro",
+   "method": "beat_this",
+   "start": 0.0,
+   "end": 14.95,
+   "first_downbeat": 1.04,
+   "first_bar": 1,
+   "not_meaningful": [
+    [
+     6.9,
+     14.95
+    ]
+   ],
+   "note": "solo harp 0-6.9 s: harp notes fall on a steady ~70 BPM pulse; drone 6.9-14.95 s has no audible pulse (beats = tracker's constant-tempo continuation; bar 5 = 14.83 joins the verse grid)"
+  },
+  {
+   "name": "main",
+   "start": 14.95,
+   "end": 88.4,
+   "bar_anchors": [
+    [
+     7,
+     21.37
+    ],
+    [
+     9,
+     28.03
+    ],
+    [
+     10,
+     31.3
+    ],
+    [
+     11,
+     34.57
+    ],
+    [
+     13,
+     41.01
+    ],
+    [
+     17,
+     53.83
+    ],
+    [
+     22,
+     69.85
+    ],
+    [
+     24,
+     76.4
+    ],
+    [
+     27,
+     85.8
+    ]
+   ],
+   "note": "verse, pre-chorus, chorus 1, break, build. Anchors: verse booms (bars 7, 9, 10), pre-chorus entry (11), chorus entry / braam (13), break hit (17), drums in (22), riser peak / drums back (24), build hit (27)"
+  },
+  {
+   "name": "final",
+   "start": 89.95,
+   "end": 115.95,
+   "bar_anchors": [
+    [
+     29,
+     90.57
+    ],
+    [
+     30,
+     93.77
+    ],
+    [
+     32,
+     100.09
+    ],
+    [
+     37,
+     115.84
+    ]
+   ],
+   "note": "final chorus + climax + final hit. Anchors: first downbeat after the gap (bar 29, drum onset), drum hits on bars 30 and 32, the final hit (bar 37 downbeat)"
+  }
+ ]
+}

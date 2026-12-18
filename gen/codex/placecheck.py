@@ -1,0 +1,1 @@
+../../hard-shots/tools/placecheck.py

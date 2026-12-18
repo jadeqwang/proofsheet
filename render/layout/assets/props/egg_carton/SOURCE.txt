@@ -1,0 +1,10 @@
+Model: "Egg Carton From Muslim Farms" by the Smithsonian Institution (3D scan), on Sketchfab
+URL: https://sketchfab.com/3d-models/egg-carton-from-muslim-farms-34718f6a4bac43cbae72ad80d135c68e (uid 34718f6a4bac43cbae72ad80d135c68e)
+Smithsonian source: https://ids.si.edu/ids/media_view?id=3d_package:060947f2-4cb8-4f3b-98d7-61a7254842b0
+Licence: CC0 1.0 (public domain dedication), checked on the Sketchfab API (licence slug "cc0") 2026-11-28
+Downloaded from: Objaverse 1.0 mirror on Hugging Face, glbs/000-067/34718f6a4bac43cbae72ad80d135c68e.glb
+Changes (_pipeline/egg_carton_prep.py, then norm.py): the scan's closed 12-egg carton cut at the hinge line, lid removed
+(torn off), base kept; the scan's two end columns were holey, so the carton is rebuilt from its cleanest middle column of
+two cups repeated 6 times and welded, small scan holes patched; scaled to a 0.30 m carton; 16k tris; 1024 px base colour.
+Real-world size here (x, y up, z): 0.300 x 0.039 x 0.106 m; cups on a 0.0499 m square pitch, 6 x 2, rim at y 0.039.
+Used for: egg cartons holding germinating seedlings, recoloured grey pulp.

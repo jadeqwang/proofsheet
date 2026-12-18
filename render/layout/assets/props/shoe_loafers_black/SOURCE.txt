@@ -1,0 +1,8 @@
+Model: "Shoes loafers" by Root_3D on Sketchfab
+URL: https://sketchfab.com/3d-models/50b7cf68173541c1a16b0dfaf39911af
+Licence: CC BY 4.0 (Creative Commons Attribution 4.0 International)
+Licence check: the Sketchfab licence recorded in Objaverse 1.0 metadata (allenai/objaverse, metadata shard 000-002), checked 2026-11-30
+Downloaded from: Objaverse 1.0 mirror on Hugging Face, glbs/000-002/50b7cf68173541c1a16b0dfaf39911af.glb (uid 50b7cf68173541c1a16b0dfaf39911af)
+Changes (for this film's layout guides): joined into one mesh, decimated to <= 12k triangles, scaled to a real shoe length, origin moved to the bottom centre, textures cut to 512 px JPEG base colour only.
+Real-world size here (x, y up, z): 0.1846 x 0.0805 x 0.27 m
+Used for: shoes and boots by a front door.

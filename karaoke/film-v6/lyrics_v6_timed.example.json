@@ -1,0 +1,182 @@
+{
+ "song": "inputs/song.wav",
+ "timebase": "song time = film time (s)",
+ "duration": 60.0,
+ "kept_lead_source": "default (KEPT_DEFAULT)",
+ "kept_lead": [],
+ "kept_lead_sung": [],
+ "sections": [
+  {
+   "name": "Intro",
+   "start": 0.0
+  },
+  {
+   "name": "Verse 1",
+   "start": 8.0
+  },
+  {
+   "name": "Chorus",
+   "start": 28.0
+  },
+  {
+   "name": "Outro",
+   "start": 44.0
+  }
+ ],
+ "lines": [
+  {
+   "section": "Verse 1",
+   "text": "Paper boats along the gutter",
+   "words": [
+    {
+     "w": "Paper",
+     "s": 8.5,
+     "e": 9.2
+    },
+    {
+     "w": "boats",
+     "s": 9.2,
+     "e": 9.9
+    },
+    {
+     "w": "along",
+     "s": 9.9,
+     "e": 10.6
+    },
+    {
+     "w": "the",
+     "s": 10.6,
+     "e": 11.3
+    },
+    {
+     "w": "gutter",
+     "s": 11.3,
+     "e": 12.0
+    }
+   ],
+   "backing": false,
+   "whisper": false,
+   "listen": false,
+   "start": 8.5,
+   "end": 12.0
+  },
+  {
+   "section": "Verse 1",
+   "text": "Racing down to meet the rain",
+   "words": [
+    {
+     "w": "Racing",
+     "s": 12.5,
+     "e": 13.083
+    },
+    {
+     "w": "down",
+     "s": 13.083,
+     "e": 13.667
+    },
+    {
+     "w": "to",
+     "s": 13.667,
+     "e": 14.25
+    },
+    {
+     "w": "meet",
+     "s": 14.25,
+     "e": 14.833
+    },
+    {
+     "w": "the",
+     "s": 14.833,
+     "e": 15.417
+    },
+    {
+     "w": "rain",
+     "s": 15.417,
+     "e": 16.0
+    }
+   ],
+   "backing": false,
+   "whisper": false,
+   "listen": false,
+   "start": 12.5,
+   "end": 16.0
+  },
+  {
+   "section": "Chorus",
+   "text": "Every drop a little drummer",
+   "words": [
+    {
+     "w": "Every",
+     "s": 28.5,
+     "e": 29.2
+    },
+    {
+     "w": "drop",
+     "s": 29.2,
+     "e": 29.9
+    },
+    {
+     "w": "a",
+     "s": 29.9,
+     "e": 30.6
+    },
+    {
+     "w": "little",
+     "s": 30.6,
+     "e": 31.3
+    },
+    {
+     "w": "drummer",
+     "s": 31.3,
+     "e": 32.0
+    }
+   ],
+   "backing": false,
+   "whisper": false,
+   "listen": false,
+   "start": 28.5,
+   "end": 32.0
+  },
+  {
+   "section": "Chorus",
+   "text": "Calling out the street by name",
+   "words": [
+    {
+     "w": "Calling",
+     "s": 32.5,
+     "e": 33.083
+    },
+    {
+     "w": "out",
+     "s": 33.083,
+     "e": 33.667
+    },
+    {
+     "w": "the",
+     "s": 33.667,
+     "e": 34.25
+    },
+    {
+     "w": "street",
+     "s": 34.25,
+     "e": 34.833
+    },
+    {
+     "w": "by",
+     "s": 34.833,
+     "e": 35.417
+    },
+    {
+     "w": "name",
+     "s": 35.417,
+     "e": 36.0
+    }
+   ],
+   "backing": false,
+   "whisper": false,
+   "listen": false,
+   "start": 32.5,
+   "end": 36.0
+  }
+ ]
+}

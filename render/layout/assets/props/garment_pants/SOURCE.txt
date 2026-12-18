@@ -1,0 +1,8 @@
+Model: "Hangers and Pants" by dudecon on Sketchfab
+URL: https://sketchfab.com/3d-models/37b92fbde5ca45448c50fc2cb6a376d8
+Licence: CC BY 4.0 (Creative Commons Attribution 4.0 International)
+Licence check: the Sketchfab licence recorded in Objaverse 1.0 metadata (allenai/objaverse, metadata shard 000-084), checked 2026-11-27
+Downloaded from: Objaverse 1.0 mirror on Hugging Face, glbs/000-084/37b92fbde5ca45448c50fc2cb6a376d8.glb (uid 37b92fbde5ca45448c50fc2cb6a376d8)
+Changes (for this film's layout guides): kept the trousers and the wire hanger they fold over; the other hangers dropped; joined into two meshes, "garment" and "hanger" (materials of the same names); scaled so the garment hangs to the closet drawing's hem heights; origin at the TOP OF THE HANGER HOOK (x/z centre of the hook); hanger bar along x, y up; decimated; all textures dropped (the set gives each garment one canonical colour). Processing script: layout/assets/props/_pipeline/garment_prep.py.
+Real-world size here (x, y up, z), hook included: 0.3372 x 0.6916 x 0.0553 m (garment hangs from y = -0.692 at its hem)
+Used for: hanging clothes on a closet rod.

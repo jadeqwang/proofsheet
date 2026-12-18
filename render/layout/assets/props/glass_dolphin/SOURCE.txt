@@ -1,0 +1,8 @@
+Model: "Dolphin" by neutralize on Sketchfab
+URL: https://sketchfab.com/3d-models/09a5d01a58164acd8c9335ed0e6295c9
+Licence: CC BY 4.0 (Creative Commons Attribution 4.0 International)
+Licence check: the Sketchfab licence recorded in Objaverse 1.0 metadata (allenai/objaverse, metadata shard), checked 2026-12-01
+Downloaded from: Objaverse 1.0 mirror on Hugging Face, glbs/000-142/09a5d01a58164acd8c9335ed0e6295c9.glb (uid 09a5d01a58164acd8c9335ed0e6295c9)
+Changes (for this film's layout guides): scaled to 15 cm long, origin at the bottom centre (_pipeline/norm.py); head +x, dorsal fin up, rests on its belly, pectoral fins and tail.
+Real-world size here (x, y up, z): 0.15 x 0.0507 x 0.0419 m
+Used for: blue glass dolphin figurine on a shelf (pale blue glass look set in the set code, opaque in the guides).

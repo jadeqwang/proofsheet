@@ -1,0 +1,16 @@
+{
+ "note": "Example: lyric lettering painted into clips. Box = [x0, y0, x1, y1] px, t0/t1 = film seconds.",
+ "boxes": [
+  {
+   "t0": 28.4,
+   "t1": 32.0,
+   "box": [
+    1040,
+    140,
+    1360,
+    290
+   ],
+   "what": "wall lettering: drummer"
+  }
+ ]
+}

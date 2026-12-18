@@ -1,0 +1,24 @@
+Astra, this is a LISTENING job. The artist is recording her own voice over her song (currently sung by a Suno voice model) and has several takes. I (Fable) have measured them numerically; I cannot hear. You can. I need your ears for what numbers miss: musicality, expressiveness, tone, phrasing, cracks, stumbles, diction, whether a take sits well in the track.
+
+Work dir (absolute): <WORK>
+- clips/index.json : every lyric unit (L00..L44) with clips per take. For each unit there is a REF clip (the Suno voice) and one clip per take that sang it, each as "solo" (dry voice) and "mix" (voice level-matched over the instrumental), all on the same song timeline. Use the small mp3 copies (solo_mp3 / mix_mp3) if that is easier; wav is there too.
+- clips/index.json "sections": section-length clips per take (Verse 1, Pre-Chorus, ...), for judging flow across lines.
+- report.md : my numeric scores (pitch vs Suno, timing, ASR lyric check, provisional picks). Treat as hints, not truth. Crack detection in particular is unreliable.
+- comp/comp_provisional_mix.mp3 and comp_provisional_vocal.mp3 : a comp from my provisional picks; comp/comp_provisional_joins.json lists the 21 joins with times.
+
+If you cannot actually hear audio files in this environment, STOP and say so in the output file. Do not substitute spectrogram or signal analysis for listening; I already have that.
+
+Rules from the artist: units with source "reference" stay Suno (see clips/index.json). Do not judge takes for those. <PER-SONG NOTES: e.g. which held words she likes to extend, which units are undecided between Suno and a take>
+
+For each dubbed unit, listen to REF and every take, then write:
+- ranking of takes, best first, with one short reason each (what you hear: e.g. "crack on 'blind'", "flat and tired", "lovely wry delivery", "rushed", "p-pop on 'part'", "mumbled 'durations'")
+- pick: the take to use
+- grade of the pick: "keeper" / "usable" / "retake" (retake = even the best take is not good enough for a released vocal)
+- if she differs from the Suno melody or rhythm in a way that is BETTER, say so; similarity to Suno is only a proxy
+- confidence: high/medium/low
+Then per section: which single take flows best as a whole, and whether comping line-by-line across takes would sound patchy there (tone/mic distance/energy mismatch between takes).
+Then listen to the provisional comp: list any join that is audible or any line that sticks out, with times.
+Finally: a short retake list for the artist in priority order, with a coaching note per item (what to do differently), and overall notes on her voice vs the Suno voice.
+
+OUTPUT: write <WORK>/astra/listen.json (schema: {"units": {"L02": {"ranking":[{"take":..,"note":..}], "pick":.., "grade":.., "better_than_suno":.., "confidence":..}, ...}, "sections": {...}, "comp_notes":[...], "retakes":[...], "overall": ".."}) and a readable <WORK>/astra/listen.md.
+Your usage window may be short: SAVE listen.json AFTER EVERY SECTION (valid JSON each time), and keep a line "progress: done through <section>" in listen.md. Priority order if time is tight: Verse 3, Chorus 1, Chorus 2, Bridge, Verse 2, Pre-Chorus (incl. L11b), Verse 1, Outro, then comp joins. Do not edit anything outside astra/.

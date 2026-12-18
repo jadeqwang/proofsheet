@@ -1,0 +1,1 @@
+../../hard-shots/tools/motioncheck_synthcam.py

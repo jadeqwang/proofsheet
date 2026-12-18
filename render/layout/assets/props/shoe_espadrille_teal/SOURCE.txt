@@ -1,0 +1,8 @@
+Model: "PB133 Shoe Low" by pbr-scans on Sketchfab
+URL: https://sketchfab.com/3d-models/0ad165ecf7264702b7b805b1d0c3967e
+Licence: CC BY 4.0 (Creative Commons Attribution 4.0 International)
+Licence check: the Sketchfab licence recorded in Objaverse 1.0 metadata (allenai/objaverse, metadata shard 000-125), checked 2026-11-30
+Downloaded from: Objaverse 1.0 mirror on Hugging Face, glbs/000-125/0ad165ecf7264702b7b805b1d0c3967e.glb (uid 0ad165ecf7264702b7b805b1d0c3967e)
+Changes (for this film's layout guides): joined into one mesh, decimated to <= 12k triangles, scaled to a real shoe length, origin moved to the bottom centre, textures cut to 512 px JPEG base colour only.
+Real-world size here (x, y up, z): 0.0891 x 0.0675 x 0.245 m
+Used for: shoes and boots by a front door.

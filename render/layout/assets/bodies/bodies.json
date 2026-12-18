@@ -1,0 +1,569 @@
+{
+ "_note": "Body specs for make_bodies.py (MPFB2 / MakeHuman CC0 assets). id = role-neutral body id (sex_agegroup_letter or age); h = standing height in metres; age in years; weight / muscle are MPFB macros 0..1 (0.5 = average); race = MakeHuman race-macro blend; face: drawn (eyeballs + brows), blank (eyes and mouth smoothed over, nose kept), none (whole face smoothed, no eyes). hair: hairStyle names (engine) to export. hairBuild: procedural hair from the scalp (make_bodies.py build_hair): trim = cut MakeHuman long hair to chin / shoulders / blades / midback; fringe = parted strands above the brows; cap = close pulled-back hair, knot = a bun ('low' or 'mid'); perm = jaw-length side-parted perm; stepped = the stepped layered cut ('fl'). skirt: also export a skirt garment.",
+ "hairAssets": {
+  "kidbob": "long01",
+  "bob": "bob02",
+  "long": "long01",
+  "short": "short02",
+  "pigtails": "braid01",
+  "shag": "bob01"
+ },
+ "bodies": [
+  {
+   "id": "f_child_3",
+   "sex": "f",
+   "age": 3,
+   "h": 0.95,
+   "weight": 0.55,
+   "muscle": 0.5,
+   "race": "asian",
+   "face": "drawn",
+   "hair": [
+    "kidbob"
+   ],
+   "hairBuild": {
+    "kidbob": {
+     "trim": "chin",
+     "fringe": "light"
+    }
+   }
+  },
+  {
+   "id": "f_child_4h",
+   "sex": "f",
+   "age": 4.5,
+   "h": 1.045,
+   "weight": 0.52,
+   "muscle": 0.5,
+   "race": "asian",
+   "face": "drawn",
+   "hair": [
+    "kidbob"
+   ],
+   "hairBuild": {
+    "kidbob": {
+     "trim": "shoulders",
+     "fringe": "light"
+    }
+   }
+  },
+  {
+   "id": "f_child_5",
+   "sex": "f",
+   "age": 5,
+   "h": 1.08,
+   "weight": 0.5,
+   "muscle": 0.5,
+   "race": "asian",
+   "face": "drawn",
+   "hair": [
+    "kidbob"
+   ],
+   "hairBuild": {
+    "kidbob": {
+     "trim": "shoulders",
+     "fringe": "light"
+    }
+   }
+  },
+  {
+   "id": "f_child_7",
+   "sex": "f",
+   "age": 7,
+   "h": 1.22,
+   "weight": 0.45,
+   "muscle": 0.5,
+   "race": "asian",
+   "face": "drawn",
+   "hair": [
+    "kidbob",
+    "long"
+   ],
+   "hairBuild": {
+    "kidbob": {
+     "trim": "blades",
+     "fringe": "light"
+    }
+   }
+  },
+  {
+   "id": "f_child_10",
+   "sex": "f",
+   "age": 10,
+   "h": 1.38,
+   "weight": 0.45,
+   "muscle": 0.5,
+   "race": "asian",
+   "face": "drawn",
+   "hair": [
+    "kidbob",
+    "long"
+   ],
+   "hairBuild": {
+    "kidbob": {
+     "trim": "midback",
+     "fringe": "grown"
+    }
+   }
+  },
+  {
+   "id": "f_adult_a",
+   "sex": "f",
+   "age": 19,
+   "h": 1.63,
+   "weight": 0.42,
+   "muscle": 0.5,
+   "race": "asian",
+   "face": "drawn",
+   "hair": [
+    "long",
+    "bob"
+   ]
+  },
+  {
+   "id": "f_adult_b",
+   "sex": "f",
+   "age": 27,
+   "h": 1.65,
+   "weight": 0.45,
+   "muscle": 0.5,
+   "race": "asian",
+   "face": "drawn",
+   "hair": [
+    "long",
+    "bob"
+   ]
+  },
+  {
+   "id": "f_adult_c",
+   "sex": "f",
+   "age": 40,
+   "h": 1.65,
+   "weight": 0.48,
+   "muscle": 0.5,
+   "race": "asian",
+   "face": "drawn",
+   "hair": [
+    "long",
+    "bob"
+   ]
+  },
+  {
+   "id": "f_adult_d",
+   "sex": "f",
+   "age": 36,
+   "h": 1.6,
+   "weight": 0.5,
+   "muscle": 0.55,
+   "race": "asian",
+   "face": "drawn",
+   "hair": [
+    "perm"
+   ],
+   "hairBuild": {
+    "perm": {
+     "perm": 1
+    }
+   }
+  },
+  {
+   "id": "m_adult_a",
+   "sex": "m",
+   "age": 37,
+   "h": 1.72,
+   "weight": 0.35,
+   "muscle": 0.4,
+   "race": "asian",
+   "face": "drawn",
+   "hair": [
+    "short"
+   ]
+  },
+  {
+   "id": "m_adult_b",
+   "sex": "m",
+   "age": 19,
+   "h": 1.78,
+   "weight": 0.35,
+   "muscle": 0.45,
+   "race": "caucasian",
+   "face": "none",
+   "hair": [
+    "fl",
+    "short"
+   ],
+   "hairBuild": {
+    "fl": {
+     "stepped": 1
+    }
+   }
+  },
+  {
+   "id": "m_adult_c",
+   "sex": "m",
+   "age": 27,
+   "h": 1.78,
+   "weight": 0.42,
+   "muscle": 0.5,
+   "race": "caucasian",
+   "face": "none",
+   "hair": [
+    "fl",
+    "short"
+   ],
+   "hairBuild": {
+    "fl": {
+     "stepped": 1
+    }
+   }
+  },
+  {
+   "id": "m_adult_d",
+   "sex": "m",
+   "age": 27,
+   "h": 1.85,
+   "weight": 0.4,
+   "muscle": 0.5,
+   "race": "caucasian",
+   "face": "blank",
+   "hair": [
+    "shag"
+   ],
+   "hairBuild": {
+    "shag": {
+     "shag": 1
+    }
+   }
+  },
+  {
+   "id": "m_adult_e",
+   "sex": "m",
+   "age": 30,
+   "h": 1.85,
+   "weight": 0.36,
+   "muscle": 0.55,
+   "race": "caucasian",
+   "face": "blank",
+   "hair": [
+    "crew"
+   ],
+   "hairBuild": {
+    "crew": {
+     "crew": 1
+    }
+   }
+  },
+  {
+   "id": "m_adult_f",
+   "sex": "m",
+   "age": 40,
+   "h": 1.7,
+   "weight": 0.5,
+   "muscle": 0.5,
+   "race": "asian",
+   "face": "blank",
+   "hair": [
+    "short"
+   ]
+  },
+  {
+   "id": "f_adult_e",
+   "sex": "f",
+   "age": 38,
+   "h": 1.58,
+   "weight": 0.5,
+   "muscle": 0.5,
+   "race": "asian",
+   "face": "blank",
+   "hair": [
+    "bun"
+   ],
+   "hairBuild": {
+    "bun": {
+     "cap": 1,
+     "knot": "low"
+    }
+   }
+  },
+  {
+   "id": "f_senior_a",
+   "sex": "f",
+   "age": 68,
+   "h": 1.51,
+   "weight": 0.55,
+   "muscle": 0.4,
+   "race": "asian",
+   "face": "blank",
+   "hair": [
+    "bun"
+   ],
+   "hairBuild": {
+    "bun": {
+     "cap": 1,
+     "knot": "low"
+    }
+   }
+  },
+  {
+   "id": "f_adult_f",
+   "sex": "f",
+   "age": 40,
+   "h": 1.65,
+   "weight": 0.5,
+   "muscle": 0.5,
+   "race": "mixed",
+   "face": "blank",
+   "hair": [
+    "bob"
+   ]
+  },
+  {
+   "id": "f_child_4a",
+   "sex": "f",
+   "age": 4,
+   "h": 1.02,
+   "weight": 0.52,
+   "muscle": 0.5,
+   "race": "mixed",
+   "face": "blank",
+   "hair": [
+    "pigtails"
+   ],
+   "skirt": true
+  },
+  {
+   "id": "f_toddler_a",
+   "sex": "f",
+   "age": 1.7,
+   "h": 0.82,
+   "weight": 0.55,
+   "muscle": 0.5,
+   "race": "mixed",
+   "face": "blank",
+   "hair": [
+    "kidbob"
+   ]
+  },
+  {
+   "id": "m_adult_g",
+   "sex": "m",
+   "age": 40,
+   "h": 1.78,
+   "weight": 0.5,
+   "muscle": 0.5,
+   "race": "mixed",
+   "face": "blank",
+   "hair": [
+    "short"
+   ]
+  },
+  {
+   "id": "adult_f",
+   "sex": "f",
+   "age": 32,
+   "h": 1.64,
+   "weight": 0.5,
+   "muscle": 0.5,
+   "race": "mixed",
+   "face": "blank",
+   "hair": [
+    "bob",
+    "long",
+    "bun"
+   ],
+   "hairBuild": {
+    "bun": {
+     "cap": 1,
+     "knot": "mid"
+    }
+   },
+   "skirt": true
+  },
+  {
+   "id": "adult_m",
+   "sex": "m",
+   "age": 35,
+   "h": 1.76,
+   "weight": 0.5,
+   "muscle": 0.5,
+   "race": "mixed",
+   "face": "blank",
+   "hair": [
+    "short"
+   ]
+  },
+  {
+   "id": "m_senior_b",
+   "sex": "m",
+   "age": 74,
+   "h": 1.7,
+   "weight": 0.55,
+   "muscle": 0.42,
+   "race": "caucasian",
+   "face": "drawn",
+   "hair": [
+    "short"
+   ]
+  },
+  {
+   "id": "f_senior_b",
+   "sex": "f",
+   "age": 66,
+   "h": 1.58,
+   "weight": 0.68,
+   "muscle": 0.42,
+   "race": "caucasian",
+   "face": "drawn",
+   "hair": [
+    "bob"
+   ]
+  },
+  {
+   "id": "f_adult_g",
+   "sex": "f",
+   "age": 38,
+   "h": 1.66,
+   "weight": 0.45,
+   "muscle": 0.5,
+   "race": "caucasian",
+   "face": "drawn",
+   "hair": [
+    "long"
+   ]
+  },
+  {
+   "id": "m_child_8",
+   "sex": "m",
+   "age": 8,
+   "h": 1.28,
+   "weight": 0.5,
+   "muscle": 0.5,
+   "race": "caucasian",
+   "face": "drawn",
+   "hair": [
+    "short"
+   ]
+  },
+  {
+   "id": "m_adult_h",
+   "sex": "m",
+   "age": 50,
+   "h": 1.76,
+   "weight": 0.6,
+   "muscle": 0.5,
+   "race": "caucasian",
+   "face": "drawn",
+   "hair": [
+    "short"
+   ]
+  },
+  {
+   "id": "f_adult_h",
+   "sex": "f",
+   "age": 56,
+   "h": 1.62,
+   "weight": 0.6,
+   "muscle": 0.45,
+   "race": "caucasian",
+   "face": "drawn",
+   "hair": [
+    "bun"
+   ],
+   "hairBuild": {
+    "bun": {
+     "cap": 1,
+     "knot": "low"
+    }
+   }
+  },
+  {
+   "id": "f_senior_c",
+   "sex": "f",
+   "age": 71,
+   "h": 1.5,
+   "weight": 0.55,
+   "muscle": 0.4,
+   "race": "asian",
+   "face": "drawn",
+   "hair": [
+    "perm"
+   ],
+   "hairBuild": {
+    "perm": {
+     "perm": 1
+    }
+   }
+  },
+  {
+   "id": "m_adult_i",
+   "sex": "m",
+   "age": 40,
+   "h": 1.72,
+   "weight": 0.45,
+   "muscle": 0.5,
+   "race": "asian",
+   "face": "drawn",
+   "hair": [
+    "short"
+   ]
+  },
+  {
+   "id": "f_child_6",
+   "sex": "f",
+   "age": 6,
+   "h": 1.15,
+   "weight": 0.5,
+   "muscle": 0.5,
+   "race": "asian",
+   "face": "drawn",
+   "hair": [
+    "bob"
+   ]
+  },
+  {
+   "id": "f_adult_i",
+   "sex": "f",
+   "age": 52,
+   "h": 1.57,
+   "weight": 0.5,
+   "muscle": 0.45,
+   "race": "asian",
+   "face": "drawn",
+   "hair": [
+    "bob"
+   ]
+  },
+  {
+   "id": "m_senior_c",
+   "sex": "m",
+   "age": 73,
+   "h": 1.66,
+   "weight": 0.45,
+   "muscle": 0.4,
+   "race": "asian",
+   "face": "drawn",
+   "hair": [
+    "short"
+   ]
+  },
+  {
+   "id": "f_adult_j",
+   "sex": "f",
+   "age": 46,
+   "h": 1.58,
+   "weight": 0.6,
+   "muscle": 0.45,
+   "race": "south_asian",
+   "face": "drawn",
+   "hair": [
+    "bun"
+   ],
+   "hairBuild": {
+    "bun": {
+     "cap": 1,
+     "knot": "low"
+    }
+   }
+  }
+ ]
+}

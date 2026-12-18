@@ -1,0 +1,5 @@
+Licence: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+Title: "PB137 Shoe Mid" by pbr-scans on Sketchfab
+Source: https://sketchfab.com/3d-models/b225003a8e1c4acd8a51db302d59d978
+Modified: yes, see SOURCE.txt for the changes made (scaling, joining, decimation, texture resizing).

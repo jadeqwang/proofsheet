@@ -1,0 +1,7 @@
+Texture: "Ash Veneer" (ash_veneer) by Jenelle van Heerden on Poly Haven
+URL: https://polyhaven.com/a/ash_veneer
+Licence: CC0 1.0 (public domain dedication; https://polyhaven.com/license)
+Downloaded: Poly Haven API, diffuse map, 1k JPG, 2026-11-27
+Changes: re-saved as JPEG quality 80. In the layout engine the greys are tinted to one canonical colour per material (layout/sets/<set>/textures.js).
+Real-world size of one tile: 1.0 x 1.0 m
+Used for: pale wood of a small table and chair.

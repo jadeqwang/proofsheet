@@ -1,0 +1,8 @@
+Model: "Wooden Table 01" (WoodenTable_01) by Ethan Place on Poly Haven
+URL: https://polyhaven.com/a/WoodenTable_01
+Licence: CC0 1.0 (public domain dedication; every Poly Haven asset is CC0, https://polyhaven.com/license), checked on the Poly Haven API 2026-11-28
+Downloaded: Poly Haven API, glTF 1k, 2026-11-28 (_pipeline/phdl.py)
+Changes (norm.py): joined, scaled uniformly from 1.80 x 0.66 x 0.55 m to a long low coffee table (k 0.806), origin at the
+bottom centre, 1024 px base colour only. The film darkens it to an espresso stain in the engine (recolor), keeping the grain.
+Real-world size here (x, y up, z): 1.450 x 0.442 x 0.529 m
+Used for: long dark wood coffee table.

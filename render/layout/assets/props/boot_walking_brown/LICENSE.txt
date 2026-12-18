@@ -1,0 +1,5 @@
+Licence: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+Title: "Walking Boot" by GlassBox on Sketchfab
+Source: https://sketchfab.com/3d-models/cf0942bdd0ef4d54b0053a4293a45261
+Modified: yes, see SOURCE.txt for the changes made (scaling, joining, decimation, texture resizing).

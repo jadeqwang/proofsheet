@@ -1,0 +1,7 @@
+Model: "Television 02" (television_02) by Benny Weimer on Poly Haven
+URL: https://polyhaven.com/a/television_02
+Licence: CC0 1.0 (public domain dedication; https://polyhaven.com/license)
+Downloaded: Poly Haven API, glTF 1k, 2026-11-26
+Changes (for this film's layout guides): joined into one mesh, scaled to metres, origin moved to the bottom centre, textures cut to 1024 px JPEG base colour only.
+Real-world size here (x, y up, z): 0.3997 x 0.4114 x 0.3502 m
+Used for: small TV on a crate.

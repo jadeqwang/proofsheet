@@ -1,0 +1,7 @@
+Model: "Spray Bottle mdi" by marcolinadesign on Sketchfab
+URL: https://sketchfab.com/3d-models/spray-bottle-mdi-1d0c965ea0124bf0acf426de59034364 (uid 1d0c965ea0124bf0acf426de59034364)
+Licence: CC BY 4.0 (Creative Commons Attribution 4.0 International), checked on the Sketchfab API (licence slug "by") 2026-11-28
+Downloaded from: Objaverse 1.0 mirror on Hugging Face, glbs/000-100/1d0c965ea0124bf0acf426de59034364.glb
+Changes (norm.py, then _pipeline/spray_bottle_split.py): scaled to a 0.25 m plant mister, origin at the bottom centre, decimated to 12k tris, split into "body" and "trigger" meshes.
+Real-world size here (x, y up, z): 0.099 x 0.250 x 0.097 m
+Used for: plant mister beside the egg cartons.

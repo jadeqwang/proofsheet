@@ -1,0 +1,38 @@
+{
+ "film": {
+  "intro": "Example round: the whole cut at small size, in parts. Watch with sound, then answer each card.",
+  "parts": [
+   [0, 30.0, "Opening and title"],
+   [30.0, 75.0, "Verses"],
+   [75.0, 120.0, "Chorus and ending"]
+  ]
+ },
+ "cards": [
+  {
+   "id": "r5_window",
+   "when": "0:42",
+   "title": "The window shot, slowed down",
+   "at": 42.0,
+   "clips": [["window", "Now", "0:40 – 0:46", 40.0, 46.0, 1000]],
+   "asked": "The window shot feels rushed.",
+   "body": "The push-in now runs at two thirds of its old speed, so it ends on the downbeat at 0:46.",
+   "short": "Same framing, slower move.",
+   "q": "Is the pace right now?",
+   "opts": [["ok", "It is right now"], ["off", "Something is off", "Say what in the note."]]
+  },
+  {
+   "id": "r5_sync",
+   "when": "Whole film",
+   "title": "Does the picture land on the music?",
+   "at": 0,
+   "clips": [],
+   "asked": "Check every cut against the beat.",
+   "body": "Every cut sits on a beat or a sung word; these are measurements, not yet a viewing at speed.",
+   "short": "Measured, not yet watched.",
+   "q": "Watching with sound: does it land?",
+   "multi": true,
+   "opts": [["ok", "It lands"], ["early", "Something is early"], ["late", "Something is late", "Give the time in the note."]]
+  }
+ ],
+ "settled": [["0:10", "The title card", "You marked it right."]]
+}

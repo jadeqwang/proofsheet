@@ -1,0 +1,59 @@
+{
+ "_doc": "Manual decisions from inspecting the vocal stem (see docs/AUDIO_MAP.md, confidence section). line_windows: [start, end] s of the local alignment window for lines the global passes mis-assign. words: 'line:word_index' -> fields to set.",
+ "line_windows": {
+  "19": [
+   103.3,
+   106.6
+  ],
+  "20": [
+   110.0,
+   113.5
+  ]
+ },
+ "words": {
+  "6:4": {
+   "start": 39.31,
+   "note": "'of' is legato inside 'eye of a'; no onset in the vocal envelope. MMS (both stems, 39.314) taken over NeMo (38.883, which sits on the 'eye' diphthong). Soft (+-150 ms).",
+   "soft": true
+  },
+  "6:5": {
+   "start": 39.75,
+   "note": "clear vocal onset at 39.75 (bracketed by nemo_dm 39.68 / mms 39.84)."
+  },
+  "15:3": {
+   "start": 93.575,
+   "note": "'day' onset at 93.575 (MMS both stems; onset peak 93.57); fused value collided with 'to'."
+  },
+  "18:1": {
+   "start": 101.21,
+   "note": "'t' burst of 'to' = strongest vocal onset at 101.21."
+  },
+  "18:3": {
+   "start": 101.53,
+   "note": "'ones' is legato after 'the'; nemo_rf 101.53 chosen (estimates 101.33-101.71). Soft (+-120 ms).",
+   "soft": true
+  },
+  "14:0": {
+   "start": 88.7,
+   "note": "whispered 'a': broadband (>7 kHz) breath onset at 88.70 in the near-silence, before the 's' of 'sudden' at 88.80. Soft (+-50 ms).",
+   "soft": true
+  },
+  "14:1": {
+   "syllables": [
+    {
+     "s": "sud",
+     "start": 88.798
+    },
+    {
+     "s": "den",
+     "start": 89.131
+    }
+   ],
+   "note": "'den' begins at the 'd' plosive click (89.131) seen in the 88.4-90.4 s spectrogram; MMS put it on the 's' of 'spark'."
+  },
+  "14:2": {
+   "end": 89.975,
+   "note": "'spark' = s 89.317-89.48, p-burst 89.584, vowel to ~89.97; ends where the band re-enters (89.982)."
+  }
+ }
+}

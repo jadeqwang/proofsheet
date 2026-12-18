@@ -1,0 +1,118 @@
+{
+  "id": "orbital-airlock",
+  "song": "Orbital Sunrise",
+  "source": "../orbital-sunrise-video/video/out/masters/Orbital_Sunrise_extended_original_artwork_4K_master.mp4",
+  "source_size": [
+    3840,
+    2160
+  ],
+  "fps": 24,
+  "segments": [
+    {
+      "in": 46.323,
+      "out": 71.17
+    }
+  ],
+  "fade_in": 0.08,
+  "fade_out": 0.25,
+  "layout": {
+    "mode": "stack",
+    "fg_h": 680,
+    "y": 640,
+    "bg": "blur",
+    "bg_dim": 0.35,
+    "pan": [
+      [
+        0,
+        0.0
+      ],
+      [
+        9.89,
+        0.0
+      ],
+      [
+        9.905,
+        1.0
+      ],
+      [
+        13.85,
+        1.0
+      ],
+      [
+        13.865,
+        0.5
+      ],
+      [
+        16.72,
+        0.5
+      ],
+      [
+        16.735,
+        0.0
+      ],
+      [
+        19.765,
+        0.0
+      ],
+      [
+        19.78,
+        0.5
+      ]
+    ]
+  },
+  "overlays": [
+    {
+      "blocks": [
+        {
+          "y": 140,
+          "lines": [
+            {
+              "text": "HIS SUIT BALLOONED",
+              "font": "anton",
+              "size": 96,
+              "color": "#ffffff"
+            },
+            {
+              "text": "IN VACUUM.",
+              "font": "anton",
+              "size": 96,
+              "color": "#ffffff"
+            },
+            {
+              "text": "To get back inside, he let",
+              "font": "instrument-italic",
+              "size": 64,
+              "color": "#f2c14e",
+              "space_before": 18
+            },
+            {
+              "text": "his own air out.",
+              "font": "instrument-italic",
+              "size": 64,
+              "color": "#f2c14e"
+            }
+          ]
+        },
+        {
+          "y": 1352,
+          "lines": [
+            {
+              "text": "ORBITAL SUNRISE",
+              "font": "anton",
+              "size": 54,
+              "color": "#ffffff",
+              "tracking": 2
+            },
+            {
+              "text": "VOSKHOD-2 · 18 MARCH 1965 · THE FIRST SPACEWALK",
+              "font": "jetbrains",
+              "size": 24,
+              "color": "#c9c3b4",
+              "space_before": 6
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

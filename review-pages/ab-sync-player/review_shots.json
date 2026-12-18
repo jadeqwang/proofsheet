@@ -1,0 +1,74 @@
+{
+ "A4": {
+  "t0": 12.583333333333334,
+  "frames": 70,
+  "lyric": "(intro)",
+  "what": "Your note: the bedroll was rotated 90 degrees. The mats now run the way the room has them: toward the window, pillows under the sill.",
+  "versions": [
+   [
+    "v5 (preview_v5)",
+    "media/comp/_v5/A4.mp4",
+    "As in preview_v5."
+   ],
+   [
+    "v6",
+    "media/comp/A4.mp4",
+    "Mats recede toward the window (pillows at the far end, Mama's mat at left with her folded quilt at its foot). Same acting: she holds the book up, Mama takes it, she claps."
+   ]
+  ]
+ },
+ "E3": {
+  "t0": 93.0,
+  "frames": 166,
+  "lyric": "Names and faces, I lose a few / but a spell I'd remember well",
+  "what": "Your note: her palm is backwards. The open hand (her left) now shows the palm with the thumb on the inner side, every frame from the whip through the hold.",
+  "versions": [
+   [
+    "v5 (preview_v5)",
+    "media/comp/_v5/E3.mp4",
+    "As in preview_v5."
+   ],
+   [
+    "v6",
+    "media/comp/E3.mp4",
+    "E3b re-made from corrected keyframes; snap still stops on frame 77 (96.2 s); sword-hand unchanged. E3a (first half) has Mama alive (LIPSYNC team)."
+   ]
+  ]
+ },
+ "G4": {
+  "t0": 141.25,
+  "frames": 125,
+  "lyric": "Then 听话, or you'll get one to wear / Do what mama says, no more, no less",
+  "what": "Your note: a few frames with a double chin on little Jade (around frame 118).",
+  "versions": [
+   [
+    "v5 (preview_v5)",
+    "media/comp/_v5/G4.mp4",
+    "As in preview_v5."
+   ],
+   [
+    "v6",
+    "media/comp/G4.mp4",
+    "The old chin under the new one is painted out (frames ~100-124 most visible before); Mama untouched."
+   ]
+  ]
+ },
+ "G5": {
+  "t0": 146.4583333,
+  "frames": 78,
+  "lyric": "Yes",
+  "what": "Your note: the smirk is timed right but should be 30-50 % of its amplitude.",
+  "versions": [
+   [
+    "v5 (preview_v5)",
+    "media/comp/_v5/G5.mp4",
+    "As in preview_v5."
+   ],
+   [
+    "v6",
+    "media/comp/G5.mp4",
+    "Same timing (frames 50-56), about 40 % of the v5 smirk: a sideways glance with a faint closed smile. The blink and the 'Yes' from frame 60 are unchanged."
+   ]
+  ]
+ }
+}

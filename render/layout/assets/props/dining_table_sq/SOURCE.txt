@@ -1,0 +1,9 @@
+Model: "Wooden Table 02" (wooden_table_02) by Serhii Khromov on Poly Haven
+URL: https://polyhaven.com/a/wooden_table_02
+Licence: CC0 1.0 (public domain dedication; every Poly Haven asset is CC0, https://polyhaven.com/license), checked on the Poly Haven API 2026-11-29
+Downloaded: Poly Haven API, glTF 1k, 2026-11-29 (_pipeline/phdl.py)
+Changes (_pipeline/square_table_prep.py): split into loose parts; the four tapered legs moved rigidly to the corners of a
+0.97 m square (their inset from the edge kept), the top and aprons stretched from 1.134 x 0.706 m to 0.97 x 0.97 m,
+everything scaled in height 0.80 -> 0.74 m; origin at the bottom centre. The film stains it dark walnut in the engine (recolor).
+Real-world size here (x, y up, z): 0.970 x 0.740 x 0.970 m
+Used for: small square dark-wood kitchen table.

@@ -1,0 +1,52 @@
+{
+ "shot": "BR6",
+ "tag": "animnext_BR6",
+ "start": "media/gen/refs/animnext_BR6_start.jpg",
+ "objid": "mv10/BR6",
+ "mover_boxes": [
+  [
+   28,
+   5,
+   76,
+   100
+  ],
+  [
+   5,
+   40,
+   32,
+   82
+  ],
+  [
+   66,
+   24,
+   95,
+   100
+  ]
+ ],
+ "prints": [
+  {
+   "name": "NASA meatball patch on her jacket",
+   "box": [
+    58,
+    76,
+    67,
+    91
+   ]
+  }
+ ],
+ "action": "to camera she breathes and blinks slowly, lips softly parted; the poi rings keep turning behind her; the two guests stay with their backs to us; post, railing and tree stay still",
+ "questions": [
+  {
+   "q": "Does her face change identity (a different person) during the clip?",
+   "fail_if": "yes"
+  },
+  {
+   "q": "Does the NASA patch slide, change, or get redrawn on the jacket?",
+   "fail_if": "yes"
+  },
+  {
+   "q": "Does either guest at the right turn so that a face shows?",
+   "fail_if": "yes"
+  }
+ ]
+}

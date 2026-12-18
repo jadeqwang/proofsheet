@@ -1,0 +1,420 @@
+{
+ "ladle": {
+  "label": "ladle",
+  "use": "punchbowl (stainless ladle, hooked handle end)",
+  "defaults": {
+   "look": {
+    "grey": 0.78,
+    "col": 12633288
+   }
+  },
+  "origin": "bottom centre of the bbox (bowl down, handle up, hook toward +x)",
+  "grips": {
+   "handle": {
+    "at": [
+     0.026,
+     0.27,
+     -0.004
+    ],
+    "axis": [
+     0.204,
+     0.979,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ],
+    "r": 0.005,
+    "template": "power",
+    "note": "upper handle, below the hook; the handle is a flat steel strip ~10 x 5 mm"
+   }
+  },
+  "changes": "joined, scaled to 34 cm, split into two meshes 'body' (bowl) and 'handle' (so engine/main.js holdsFor hulls the handle alone), origin at the bottom centre"
+ },
+ "ladle_b": {
+  "label": "ladle",
+  "use": "alternative ladle (wood-handled stainless), not used yet",
+  "defaults": {
+   "look": {
+    "grey": 0.78,
+    "col": 12633288
+   }
+  }
+ },
+ "juicer": {
+  "label": "juicer (glass reamer)",
+  "use": "the reamer (glass: the set passes its GLASSY look)",
+  "defaults": {
+   "look": {
+    "grey": 0.9,
+    "col": 14543080
+   }
+  },
+  "grips": {
+   "rim": {
+    "at": [
+     0,
+     0.02,
+     0.08
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     1,
+     0
+    ],
+    "template": "restOn"
+   }
+  }
+ },
+ "red_cup": {
+  "label": "a stack of cups",
+  "use": "red plastic cups by the punchbowl",
+  "grips": {
+   "body": {
+    "at": [
+     0,
+     0.077,
+     0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "r": 0.0325,
+    "template": "power",
+    "note": "tapered: r 0.028 at the foot, 0.038 at the rim"
+   }
+  }
+ },
+ "pitcher": {
+  "label": "pitcher of water (by the sink)",
+  "use": "the water pitcher",
+  "defaults": {
+   "look": {
+    "grey": 0.9,
+    "col": 14543080
+   }
+  },
+  "grips": {
+   "handle": {
+    "at": [
+     0.122,
+     0.16,
+     0
+    ],
+    "axis": [
+     -0.335,
+     0.942,
+     0
+    ],
+    "up": [
+     1,
+     0,
+     0
+    ],
+    "r": 0.018,
+    "template": "power"
+   }
+  }
+ },
+ "bowl": {
+  "label": "bowl",
+  "use": "the bowl of picked lemons / squeezed rinds (white ceramic)",
+  "defaults": {
+   "look": {
+    "grey": 0.94,
+    "col": 15921126
+   }
+  },
+  "grips": {
+   "sides": {
+    "at": [
+     0,
+     0.06,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     1,
+     0
+    ],
+    "size": [
+     0.3,
+     0.3,
+     0.113
+    ],
+    "template": "twoHandsSides"
+   }
+  }
+ },
+ "knife": {
+  "label": "knife",
+  "use": "the knife on the cutting board",
+  "grips": {
+   "handle": {
+    "at": [
+     -0.009,
+     0.0077,
+     -0.12
+    ],
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "up": [
+     0,
+     1,
+     0
+    ],
+    "r": 0.011,
+    "template": "power",
+    "note": "handle at -z, blade toward +z, edge toward -x?"
+   }
+  }
+ },
+ "kettle": {
+  "label": "kettle (red enamel)",
+  "use": "the enamel kettle on the back burner (recoloured red in the set)",
+  "defaults": {
+   "lookMat": {
+    "Body": {
+     "grey": 0.42,
+     "col": 12068382
+    }
+   }
+  },
+  "grips": {
+   "handle": {
+    "at": [
+     0.007,
+     0.2,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     1,
+     0
+    ],
+    "r": 0.012,
+    "template": "power"
+   }
+  },
+  "changes": "joined, scaled to 24 cm, the top handle split into its own mesh 'handle', origin at the bottom centre"
+ },
+ "rice_cooker": {
+  "label": "rice cooker (white)",
+  "use": "the white rice cooker on the counter",
+  "defaults": {
+   "lookMat": {
+    "White_Body": {
+     "grey": 0.94,
+     "col": 15921386
+    },
+    "Button": {
+     "grey": 0.9,
+     "col": 15263456
+    }
+   }
+  }
+ },
+ "telephone": {
+  "label": "telephone",
+  "use": "the desk phone (push-button)"
+ },
+ "typewriter": {
+  "label": "electric typewriter",
+  "use": "the electric typewriter (IBM Selectric II)"
+ },
+ "thermos": {
+  "label": "thermos flasks",
+  "use": "hot-water flasks"
+ },
+ "mug": {
+  "label": "mug",
+  "use": "coffee-table mug; tea mugs",
+  "defaults": {
+   "look": {
+    "grey": 0.94,
+    "col": 15921126
+   }
+  },
+  "grips": {
+   "handle": {
+    "at": [
+     -0.046,
+     0.047,
+     0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "up": [
+     -1,
+     0,
+     0
+    ],
+    "handleR": 0.006,
+    "template": "mugHandle"
+   },
+   "body": {
+    "at": [
+     0.015,
+     0.05,
+     0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "r": 0.037,
+    "template": "power"
+   }
+  }
+ },
+ "tissue_box": {
+  "label": "box of tissues",
+  "use": "tissues on the filing cabinet"
+ },
+ "pencil_cup": {
+  "label": "pencil cup",
+  "use": "the pencil cup on the meeting table"
+ },
+ "keyboard": {
+  "label": "keyboard",
+  "use": "the PC keyboard (IBM-style)"
+ },
+ "tv_small": {
+  "ph": "television_02",
+  "label": "small TV (off) on a crate",
+  "use": "the small TV on the crate"
+ },
+ "bulb": {
+  "ph": "lightbulb_01",
+  "label": "bare bulb (off)",
+  "use": "bare bulb; ceiling bulb",
+  "defaults": {
+   "tex": false,
+   "look": {
+    "grey": 0.95,
+    "col": 16052712
+   }
+  }
+ },
+ "pull_chain_socket": {
+  "ph": "pull_chain_light_socket",
+  "label": "ceiling light (porcelain lampholder)",
+  "use": "the porcelain pull-chain lampholder"
+ },
+ "potted_plant": {
+  "ph": "potted_plant_02",
+  "label": "potted plant",
+  "use": "the potted plant"
+ },
+ "lemon": {
+  "ph": "lemon",
+  "label": "lemon",
+  "use": "lemons (scaled to pomelo size in the set)",
+  "grips": {
+   "whole": {
+    "at": [
+     0,
+     0.05,
+     0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "r": 0.034,
+    "size": [
+     0.095,
+     0.068,
+     0.068
+    ],
+    "template": "power"
+   }
+  }
+ },
+ "cutting_board": {
+  "ph": "wooden_cutting_board",
+  "label": "cutting board",
+  "use": "the cutting board",
+  "grips": {
+   "sides": {
+    "at": [
+     0,
+     0.02,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     1,
+     0
+    ],
+    "size": [
+     0.45,
+     0.247,
+     0.041
+    ],
+    "template": "twoHandsSides"
+   }
+  }
+ },
+ "cardboard_box": {
+  "ph": "cardboard_box_01",
+  "label": "storage boxes",
+  "use": "the storage boxes"
+ },
+ "bentwood_chair": {
+  "label": "bentwood chair",
+  "use": "the eight Thonet-type bentwood dining chairs (No. 14 / No. 18 type, dark varnish) round the dining table",
+  "origin": "bottom centre; front faces +z",
+  "changes": "joined into one mesh, scaled from centimetres to metres (real size kept: 0.895 m tall, seat top 0.45 m), origin moved to the bottom centre, textures cut to 1024 px JPEG base colour only"
+ },
+ "side_table_tall": {
+  "ph": "side_table_tall_01",
+  "label": "tall side table (plant stand)",
+  "use": "the tall round side table / plant stand",
+  "origin": "bottom centre; front faces +z"
+ },
+ "sideboard": {
+  "label": "sideboard",
+  "use": "the wooden sideboard / buffet (three drawers over two doors, dark wood)",
+  "origin": "bottom centre; front faces +z",
+  "changes": "joined into one mesh, origin moved to the bottom centre (already in metres; size kept), textures cut to 1024 px JPEG base colour only"
+ },
+ "tv_cabinet": {
+  "label": "low wooden cabinet (TV stand)",
+  "use": "the low wooden cabinet the TV stands on (two drawers over two doors; light oak/pine)",
+  "origin": "bottom centre; front faces +z",
+  "changes": "joined into one mesh, scaled to 0.90 m wide, origin moved to the bottom centre, textures cut to 1024 px JPEG base colour only"
+ }
+}

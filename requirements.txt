@@ -1,0 +1,23 @@
+# Top-level deps, pinned to the installed set. torch/torchaudio/torchvision (cu124) and beat_this are installed separately by setup_env.sh.
+# Excluded on purpose: audio-separator, demucs, onnx separation models (stems come from Suno).
+numpy==2.5.5
+scipy==1.18.1
+soundfile==0.14.0
+soxr==1.2.0
+librosa==1.0.1
+pyloudnorm==0.2.0
+faster-whisper==1.2.1
+stable-ts==2.19.1
+pypinyin==0.55.0
+opencv-python==5.1.0.95
+mediapipe==1.3.0
+pillow==13.0.0
+imageio-ffmpeg==0.8.2
+matplotlib==3.11.2
+pyyaml==6.0.4
+requests==2.34.2
+av==15.1.0  # faster-whisper 1.2 passes metadata_errors=, removed in av 16+
+fonttools==4.69.1
+jsonschema==4.26.0
+sherpa-onnx==2.0.3
+onnxruntime-gpu==1.32.0

@@ -1,0 +1,5 @@
+Licence: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+Title: "PB160 Shoe Sm" by pbr-scans on Sketchfab
+Source: https://sketchfab.com/3d-models/fb94ce07ce5b4af9acb2d54a262886ea
+Modified: yes, see SOURCE.txt for the changes made (scaling, joining, decimation, texture resizing).

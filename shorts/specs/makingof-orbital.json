@@ -1,0 +1,69 @@
+{
+  "id": "makingof-orbital",
+  "song": "Orbital Sunrise",
+  "final": "../orbital-sunrise-video/video/out/masters/Orbital_Sunrise_extended_original_artwork_4K_master.mp4",
+  "in": 20.5,
+  "out": 41.416667,
+  "fade_in": 0.03,
+  "fade_out": 0.45,
+  "plate_tag": "AI REFERENCE · SEEDANCE 2.5",
+  "final_tag": "WHAT THE CODE DREW FROM IT",
+  "plates": [
+    {
+      "t0": 20.5,
+      "t1": 41.416667,
+      "file": "work/makingof-orbital/plate_track.mp4",
+      "at": 0.0
+    }
+  ],
+  "theme": {
+    "accent": "#f2c14e",
+    "tag_font": "jetbrains-bold",
+    "tag_size": 20
+  },
+  "hook": {
+    "y": 150,
+    "lines": [
+      {
+        "text": "EVERY FRAME",
+        "font": "anton",
+        "size": 76,
+        "color": "#ffffff",
+        "leading": 0.8
+      },
+      {
+        "text": "REDRAWN IN PENCIL",
+        "font": "anton",
+        "size": 76,
+        "color": "#ffffff",
+        "leading": 0.8
+      },
+      {
+        "text": "by code, like the sketch Leonov drew in orbit in 1965.",
+        "font": "instrument-italic",
+        "size": 44,
+        "color": "#f2c14e",
+        "space_before": 10
+      }
+    ]
+  },
+  "footer": {
+    "lines": [
+      {
+        "text": "ORBITAL SUNRISE",
+        "font": "anton",
+        "size": 42,
+        "color": "#ffffff",
+        "tracking": 2,
+        "leading": 0.8
+      },
+      {
+        "text": "HOW IT WAS MADE · FULL FILM ON THE CHANNEL",
+        "font": "jetbrains",
+        "size": 20,
+        "color": "#c9c3b4",
+        "space_before": 4
+      }
+    ]
+  }
+}

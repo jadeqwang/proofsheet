@@ -1,0 +1,12 @@
+{
+  "name": "video-toolkit",
+  "private": true,
+  "type": "module",
+  "description": "Shared node deps for video-toolkit (render/layout, keyframe-player). Use system Chrome; no browser download.",
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.21.0",
+    "playwright": "1.56.1",
+    "playwright-core": "1.56.1",
+    "three": "0.170.0"
+  }
+}

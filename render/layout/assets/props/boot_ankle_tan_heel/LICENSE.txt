@@ -1,0 +1,5 @@
+Licence: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+Title: "Brown Boot Scan" by patritevi on Sketchfab
+Source: https://sketchfab.com/3d-models/caa582bdf5824596925d7be27f8b349a
+Modified: yes, see SOURCE.txt for the changes made (scaling, joining, decimation, texture resizing).

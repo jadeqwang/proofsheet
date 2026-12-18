@@ -1,0 +1,1286 @@
+{
+ "ladle": {
+  "label": "ladle",
+  "size_m": [
+   0.1403,
+   0.34,
+   0.0614
+  ],
+  "origin": "bottom centre of the bbox (bowl down, handle up, hook toward +x)",
+  "grips": {
+   "handle": {
+    "at": [
+     0.026,
+     0.27,
+     -0.004
+    ],
+    "axis": [
+     0.204,
+     0.979,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ],
+    "r": 0.005,
+    "template": "power",
+    "note": "upper handle, below the hook; the handle is a flat steel strip ~10 x 5 mm"
+   }
+  },
+  "defaults": {
+   "look": {
+    "grey": 0.78,
+    "col": 12633288
+   }
+  },
+  "source": "Sketchfab/Lightningx (CC BY 4.0)",
+  "credit": "\"Ladle\" by Lightningx (https://sketchfab.com/3d-models/3c1fe2f2c77b4d258c3d1a08de55eb1a), CC BY 4.0",
+  "use": "punchbowl (stainless ladle, hooked handle end)"
+ },
+ "ladle_b": {
+  "label": "ladle",
+  "size_m": [
+   0.34,
+   0.0309,
+   0.1123
+  ],
+  "origin": "bottom centre",
+  "grips": {},
+  "defaults": {
+   "look": {
+    "grey": 0.78,
+    "col": 12633288
+   }
+  },
+  "source": "Sketchfab/libbycox (CC BY 4.0)",
+  "credit": "\"Spoon\" by libbycox (https://sketchfab.com/3d-models/e6823583dbca4d219ac303e96cd797fa), CC BY 4.0",
+  "use": "alternative ladle (wood-handled stainless), not used yet"
+ },
+ "juicer": {
+  "label": "juicer (glass reamer)",
+  "size_m": [
+   0.17,
+   0.0687,
+   0.1702
+  ],
+  "origin": "bottom centre",
+  "grips": {
+   "rim": {
+    "at": [
+     0,
+     0.02,
+     0.08
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     1,
+     0
+    ],
+    "template": "restOn"
+   }
+  },
+  "defaults": {
+   "look": {
+    "grey": 0.9,
+    "col": 14543080
+   }
+  },
+  "source": "Sketchfab/Vitor.Gomes1 (CC BY 4.0)",
+  "credit": "\"Citrus_Juicer\" by Vitor.Gomes1 (https://sketchfab.com/3d-models/698a3af63fe1443ba01a235bc69a5f96), CC BY 4.0",
+  "use": "the reamer (glass: the set passes its GLASSY look)"
+ },
+ "red_cup": {
+  "label": "a stack of cups",
+  "size_m": [
+   0.0767,
+   0.121,
+   0.0769
+  ],
+  "origin": "bottom centre",
+  "grips": {
+   "body": {
+    "at": [
+     0,
+     0.077,
+     0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "r": 0.0325,
+    "template": "power",
+    "note": "tapered: r 0.028 at the foot, 0.038 at the rim"
+   }
+  },
+  "defaults": {},
+  "source": "Sketchfab/idyllKingdom (CC BY 4.0)",
+  "credit": "\"Solo Cup\" by idyllKingdom (https://sketchfab.com/3d-models/22798b1b718749608a0e729d576727a4), CC BY 4.0",
+  "use": "red plastic cups by the punchbowl"
+ },
+ "pitcher": {
+  "label": "pitcher of water (by the sink)",
+  "size_m": [
+   0.3109,
+   0.24,
+   0.225
+  ],
+  "origin": "bottom centre",
+  "grips": {
+   "handle": {
+    "at": [
+     0.122,
+     0.16,
+     0
+    ],
+    "axis": [
+     -0.335,
+     0.942,
+     0
+    ],
+    "up": [
+     1,
+     0,
+     0
+    ],
+    "r": 0.018,
+    "template": "power"
+   }
+  },
+  "defaults": {
+   "look": {
+    "grey": 0.9,
+    "col": 14543080
+   }
+  },
+  "source": "Sketchfab/fancyikzero (CC BY 4.0)",
+  "credit": "\"POLYCARBONATE MUG\" by fancyikzero (https://sketchfab.com/3d-models/5ee4647f7994413d80652e10090d380d), CC BY 4.0",
+  "use": "the water pitcher"
+ },
+ "bowl": {
+  "label": "bowl",
+  "size_m": [
+   0.3,
+   0.1134,
+   0.3
+  ],
+  "origin": "bottom centre",
+  "grips": {
+   "sides": {
+    "at": [
+     0,
+     0.06,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     1,
+     0
+    ],
+    "size": [
+     0.3,
+     0.3,
+     0.113
+    ],
+    "template": "twoHandsSides"
+   }
+  },
+  "defaults": {
+   "look": {
+    "grey": 0.94,
+    "col": 15921126
+   }
+  },
+  "source": "Sketchfab/rbhbkkn.kmrjd (CC BY 4.0)",
+  "credit": "\"Plate\" by rbhbkkn.kmrjd (https://sketchfab.com/3d-models/0f2f0e489ab445108c939820a00d4888), CC BY 4.0",
+  "use": "the bowl of picked lemons / squeezed rinds (white ceramic)"
+ },
+ "knife": {
+  "label": "knife",
+  "size_m": [
+   0.0438,
+   0.0153,
+   0.33
+  ],
+  "origin": "bottom centre",
+  "grips": {
+   "handle": {
+    "at": [
+     -0.009,
+     0.0077,
+     -0.12
+    ],
+    "axis": [
+     0,
+     0,
+     -1
+    ],
+    "up": [
+     0,
+     1,
+     0
+    ],
+    "r": 0.011,
+    "template": "power",
+    "note": "handle at -z, blade toward +z, edge toward -x?"
+   }
+  },
+  "defaults": {},
+  "source": "Sketchfab/Fellm (CC BY 4.0)",
+  "credit": "\"test knife\" by Fellm (https://sketchfab.com/3d-models/f93d05bc2db144f7a50374794ef5cf8d), CC BY 4.0",
+  "use": "the knife on the cutting board"
+ },
+ "kettle": {
+  "label": "kettle (red enamel)",
+  "size_m": [
+   0.2106,
+   0.24,
+   0.19
+  ],
+  "origin": "bottom centre",
+  "grips": {
+   "handle": {
+    "at": [
+     0.007,
+     0.2,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     1,
+     0
+    ],
+    "r": 0.012,
+    "template": "power"
+   }
+  },
+  "defaults": {
+   "lookMat": {
+    "Body": {
+     "grey": 0.42,
+     "col": 12068382
+    }
+   }
+  },
+  "source": "Sketchfab/19brian16 (CC BY 4.0)",
+  "credit": "\"Teapot\" by 19brian16 (https://sketchfab.com/3d-models/46617e30864a45eba268c756cf53c52f), CC BY 4.0",
+  "use": "the enamel kettle on the back burner (recoloured red in the set)"
+ },
+ "rice_cooker": {
+  "label": "rice cooker (white)",
+  "size_m": [
+   0.2434,
+   0.26,
+   0.2475
+  ],
+  "origin": "bottom centre",
+  "grips": {},
+  "defaults": {
+   "lookMat": {
+    "White_Body": {
+     "grey": 0.94,
+     "col": 15921386
+    },
+    "Button": {
+     "grey": 0.9,
+     "col": 15263456
+    }
+   }
+  },
+  "source": "Sketchfab/ononesupplies (CC BY 4.0)",
+  "credit": "\"Rice Cooker Lowpoly\" by ononesupplies (https://sketchfab.com/3d-models/6afda632eac6459cb99e73deccb97a98), CC BY 4.0",
+  "use": "the white rice cooker on the counter"
+ },
+ "telephone": {
+  "label": "telephone",
+  "size_m": [
+   0.2,
+   0.1129,
+   0.2172
+  ],
+  "origin": "bottom centre",
+  "grips": {},
+  "defaults": {},
+  "source": "Sketchfab/schmoldt.art (CC BY 4.0)",
+  "credit": "\"PTish Phone\" by schmoldt.art (https://sketchfab.com/3d-models/eaa0a0cbce964b2099b955f5ea241eee), CC BY 4.0",
+  "use": "the desk phone (push-button)"
+ },
+ "typewriter": {
+  "label": "electric typewriter",
+  "size_m": [
+   0.54,
+   0.1695,
+   0.4076
+  ],
+  "origin": "bottom centre",
+  "grips": {},
+  "defaults": {},
+  "source": "Sketchfab/maxdragon (CC BY 4.0)",
+  "credit": "\"IBM Selectric II Typewriter\" by maxdragon (https://sketchfab.com/3d-models/bef0f699a5374ca1a8fe8e27fb77788a), CC BY 4.0",
+  "use": "the electric typewriter (IBM Selectric II)"
+ },
+ "thermos": {
+  "label": "thermos flasks",
+  "size_m": [
+   0.2175,
+   0.37,
+   0.2242
+  ],
+  "origin": "bottom centre",
+  "grips": {},
+  "defaults": {},
+  "source": "Sketchfab/downpink97 (CC BY 4.0)",
+  "credit": "\"a thermos kettle\" by downpink97 (https://sketchfab.com/3d-models/99f750217a8e47df8445cb63bbaa66ec), CC BY 4.0",
+  "use": "the hot-water flasks (\u6696\u6c34\u74f6)"
+ },
+ "mug": {
+  "label": "mug",
+  "size_m": [
+   0.1038,
+   0.095,
+   0.0738
+  ],
+  "origin": "bottom centre",
+  "grips": {
+   "handle": {
+    "at": [
+     0.046,
+     0.047,
+     0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "up": [
+     1,
+     0,
+     0
+    ],
+    "handleR": 0.006,
+    "template": "mugHandle",
+    "note": "2026-11-26 r5: x sign fixed (GLB: handle on +x, body rim centred at x -0.015; was mirrored)"
+   },
+   "body": {
+    "at": [
+     -0.015,
+     0.05,
+     0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "r": 0.037,
+    "template": "power"
+   }
+  },
+  "defaults": {
+   "look": {
+    "grey": 0.94,
+    "col": 15921126
+   }
+  },
+  "source": "Sketchfab/saleviim (CC BY 4.0)",
+  "credit": "\"Cup\" by saleviim (https://sketchfab.com/3d-models/12652c6e0aaf44dda32aab816f433baf), CC BY 4.0",
+  "use": "coffee-table mug; tea mugs"
+ },
+ "tissue_box": {
+  "label": "box of tissues",
+  "size_m": [
+   0.24,
+   0.1546,
+   0.1015
+  ],
+  "origin": "bottom centre",
+  "grips": {},
+  "defaults": {},
+  "source": "Sketchfab/anand9556 (CC BY 4.0)",
+  "credit": "\"Tissue Box Low Poly\" by anand9556 (https://sketchfab.com/3d-models/2f93ae57a77e464b9e71cc38eefdbf09), CC BY 4.0",
+  "use": "tissues on the filing cabinet"
+ },
+ "pencil_cup": {
+  "label": "pencil cup",
+  "size_m": [
+   0.1054,
+   0.19,
+   0.1436
+  ],
+  "origin": "bottom centre",
+  "grips": {},
+  "defaults": {},
+  "source": "Sketchfab/janexx (CC BY 4.0)",
+  "credit": "\"Pens with Pencil holder - desk props\" by janexx (https://sketchfab.com/3d-models/1f33e40c27fe451e9efda612c69010ae), CC BY 4.0",
+  "use": "the pencil cup on the meeting table"
+ },
+ "keyboard": {
+  "label": "keyboard",
+  "size_m": [
+   0.49,
+   0.0324,
+   0.1755
+  ],
+  "origin": "bottom centre",
+  "grips": {},
+  "defaults": {},
+  "source": "Sketchfab/matthew.leiher (CC BY 4.0)",
+  "credit": "\"Keyboard - Classic IBM Design\" by matthew.leiher (https://sketchfab.com/3d-models/a2b56b6bebfa4388a349eba131572a6f), CC BY 4.0",
+  "use": "the PC keyboard (IBM-style)"
+ },
+ "tv_small": {
+  "label": "small TV (off) on a crate",
+  "size_m": [
+   0.3997,
+   0.4114,
+   0.3502
+  ],
+  "origin": "bottom centre",
+  "grips": {},
+  "defaults": {},
+  "source": "Poly Haven/Benny Weimer (CC0)",
+  "credit": "\"Television 02\" by Benny Weimer, Poly Haven (CC0)",
+  "use": "the small TV on the crate"
+ },
+ "bulb": {
+  "label": "bare bulb (off)",
+  "size_m": [
+   0.06,
+   0.1003,
+   0.06
+  ],
+  "origin": "bottom centre",
+  "grips": {},
+  "defaults": {
+   "tex": false,
+   "look": {
+    "grey": 0.95,
+    "col": 16052712
+   }
+  },
+  "source": "Poly Haven/Josh Dean (CC0)",
+  "credit": "\"Lightbulb 01\" by Josh Dean, Poly Haven (CC0)",
+  "use": "bare bulb; ceiling bulb"
+ },
+ "pull_chain_socket": {
+  "label": "ceiling light (porcelain lampholder)",
+  "size_m": [
+   0.1103,
+   0.1654,
+   0.1103
+  ],
+  "origin": "bottom centre",
+  "grips": {},
+  "defaults": {},
+  "source": "Poly Haven/Josh Dean (CC0)",
+  "credit": "\"Pull Chain Light Socket\" by Josh Dean, Poly Haven (CC0)",
+  "use": "the porcelain pull-chain lampholder"
+ },
+ "potted_plant": {
+  "label": "potted plant",
+  "size_m": [
+   0.7008,
+   0.8416,
+   0.6564
+  ],
+  "origin": "bottom centre",
+  "grips": {},
+  "defaults": {},
+  "source": "Poly Haven/Rico Cilliers (CC0)",
+  "credit": "\"Potted Plant 02\" by Rico Cilliers, Poly Haven (CC0)",
+  "use": "the potted plant"
+ },
+ "lemon": {
+  "label": "lemon",
+  "size_m": [
+   0.0687,
+   0.0954,
+   0.0683
+  ],
+  "origin": "bottom centre",
+  "grips": {
+   "whole": {
+    "at": [
+     0,
+     0.05,
+     0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "r": 0.034,
+    "size": [
+     0.095,
+     0.068,
+     0.068
+    ],
+    "template": "power"
+   }
+  },
+  "defaults": {},
+  "source": "Poly Haven/Kuutti Siitonen (CC0)",
+  "credit": "\"Lemon\" by Kuutti Siitonen, Poly Haven (CC0)",
+  "use": "lemons (scaled to pomelo size in the set)"
+ },
+ "cutting_board": {
+  "label": "cutting board",
+  "size_m": [
+   0.4499,
+   0.0413,
+   0.2467
+  ],
+  "origin": "bottom centre",
+  "grips": {
+   "sides": {
+    "at": [
+     0,
+     0.02,
+     0
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     1,
+     0
+    ],
+    "size": [
+     0.45,
+     0.247,
+     0.041
+    ],
+    "template": "twoHandsSides"
+   }
+  },
+  "defaults": {},
+  "source": "Poly Haven/Kuutti Siitonen (CC0)",
+  "credit": "\"Wooden Cutting Board\" by Kuutti Siitonen, Poly Haven (CC0)",
+  "use": "the cutting board"
+ },
+ "cardboard_box": {
+  "label": "storage boxes",
+  "size_m": [
+   0.387,
+   0.3418,
+   0.5159
+  ],
+  "origin": "bottom centre",
+  "grips": {},
+  "defaults": {},
+  "source": "Poly Haven/Rahul Chaudhary (CC0)",
+  "credit": "\"Cardboard Box 01\" by Rahul Chaudhary, Poly Haven (CC0)",
+  "use": "the storage boxes"
+ },
+ "grand_piano": {
+  "label": "grand piano (7'1\", ebony, lid closed)",
+  "size_m": [
+   1.452,
+   0.9983,
+   2.16
+  ],
+  "origin": "floor directly under the centre of the keyboard front edge; keyboard faces +z (tail at z=-2.16), straight bass-side spine on -x (player's left), y up",
+  "grips": {},
+  "defaults": {},
+  "source": "Sketchfab/thanhthanh (CC BY 4.0)",
+  "credit": "\"Grand Piano\" by thanhthanh (https://sketchfab.com/3d-models/c4b11ae7ddb34b20a6207e4a3f244e2b), CC BY 4.0",
+  "use": "living-room grand piano"
+ },
+ "shopping_cart": {
+  "label": "shopping cart",
+  "size_m": [
+   0.5926,
+   0.98,
+   0.8412
+  ],
+  "origin": "floor under the bbox centre; nose toward +z, handle at -z, y up",
+  "grips": {
+   "handle": {
+    "at": [
+     0,
+     0.9617,
+     -0.4023
+    ],
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     1,
+     0
+    ],
+    "r": 0.0183,
+    "template": "power",
+    "note": "the red plastic handle grip, 0.36 m long; two hands about 0.21 m apart"
+   }
+  },
+  "defaults": {},
+  "source": "Sketchfab/alexvladimircm (CC BY 4.0)",
+  "credit": "\"Carro De La Compra\" by alexvladimircm (https://sketchfab.com/3d-models/c22286ade5ea493b890b3269e57b191f), CC BY 4.0",
+  "use": "the supermarket cart"
+ },
+ "backpack": {
+  "label": "backpack",
+  "size_m": [
+   0.3699,
+   0.4816,
+   0.3961
+  ],
+  "origin": "bottom centre of the bag body (strap tails hang 0.032 m below it)",
+  "grips": {},
+  "defaults": {},
+  "source": "Sketchfab/fabbear (CC BY 4.0), via the Objaverse 1.0 mirror",
+  "credit": "\"Diaper Bags\" by fabbear (https://sketchfab.com/3d-models/040089295e3a4ee684d4562a8fabce9f), CC BY 4.0",
+  "use": "a black daypack (back panel and straps face -z, front pocket +z, side bottle pockets at +x and -x); the original trims (brand text, logo) replaced by flat near-black"
+ },
+ "kids_bottle": {
+  "label": "kids water bottle",
+  "size_m": [
+   0.0752,
+   0.22,
+   0.0915
+  ],
+  "origin": "bottom centre",
+  "grips": {},
+  "defaults": {},
+  "source": "Sketchfab/psychofisch (CC BY 4.0), via the Objaverse 1.0 mirror",
+  "credit": "\"Sport Waterbottle\" by psychofisch (https://sketchfab.com/3d-models/04b5fcbb2d644e608d7f836bdb136a85), CC BY 4.0",
+  "use": "two water bottles in the side pockets of the backpack (upright along +y; flip-up straw cap)"
+ },
+ "half_barrel": {
+  "label": "half barrel (planter)",
+  "size_m": [
+   0.66,
+   0.388,
+   0.673
+  ],
+  "origin": "bottom centre",
+  "grips": {},
+  "defaults": {},
+  "source": "Poly Haven/James Ray Cock (CC0)",
+  "credit": "\"Wine Barrel 01\" by James Ray Cock, Poly Haven (CC0); cut to a half barrel",
+  "use": "the half barrel of mint"
+ },
+ "planter_box": {
+  "label": "planter box",
+  "size_m": [
+   1.25,
+   0.453,
+   0.467
+  ],
+  "origin": "bottom centre",
+  "grips": {},
+  "defaults": {},
+  "source": "Poly Haven/James Ray Cock (CC0)",
+  "credit": "\"Planter Box 02\" by James Ray Cock, Poly Haven (CC0)",
+  "use": "the strawberry planter by the deck"
+ },
+ "bentwood_chair": {
+  "label": "bentwood chair",
+  "size_m": [
+   0.4512,
+   0.895,
+   0.5171
+  ],
+  "origin": "bottom centre; front faces +z",
+  "grips": {},
+  "defaults": {},
+  "source": "Sketchfab/romasharf (CC BY 4.0)",
+  "credit": "\"Viennese Chair\" by romasharf (https://sketchfab.com/3d-models/45405e6ec46b46629e7f4a71da5ccd1b), CC BY 4.0",
+  "use": "the eight Thonet-type bentwood dining chairs (No. 14 / No. 18 type, dark varnish) round the dining table"
+ },
+ "side_table_tall": {
+  "label": "tall side table (plant stand)",
+  "size_m": [
+   0.384,
+   0.7612,
+   0.384
+  ],
+  "origin": "bottom centre; front faces +z",
+  "grips": {},
+  "defaults": {},
+  "source": "Poly Haven/James Ray Cock (CC0)",
+  "credit": "\"Side Table Tall 01\" by James Ray Cock, Poly Haven (CC0)",
+  "use": "the tall round side table / plant stand"
+ },
+ "sideboard": {
+  "label": "sideboard",
+  "size_m": [
+   1.1715,
+   0.9581,
+   0.515
+  ],
+  "origin": "bottom centre; front faces +z",
+  "grips": {},
+  "defaults": {},
+  "source": "Sketchfab/Wandcaster (CC BY 4.0)",
+  "credit": "\"Cabinet\" by Wandcaster (https://sketchfab.com/3d-models/fdcb5d8fdac247a3be20c28f4da2b466), CC BY 4.0",
+  "use": "the wooden sideboard / buffet (three drawers over two doors, dark wood)"
+ },
+ "tv_cabinet": {
+  "label": "low wooden cabinet (TV stand)",
+  "size_m": [
+   0.9,
+   0.6645,
+   0.4837
+  ],
+  "origin": "bottom centre; front faces +z",
+  "grips": {},
+  "defaults": {},
+  "source": "Sketchfab/rhcreations (CC BY 4.0)",
+  "credit": "\"Old Chest Of Drawers 1\" by rhcreations (https://sketchfab.com/3d-models/93b6cef3362c4e84ac6f12b6af11a8e1), CC BY 4.0",
+  "use": "the low wooden cabinet the TV stands on (two drawers over two doors; light oak/pine)"
+ },
+ "upright_piano": {
+  "label": "upright piano",
+  "size_m": [
+   1.548,
+   1.2,
+   0.555
+  ],
+  "origin": "bottom centre (floor, bbox centre); keyboard faces +z, back toward -z, y up",
+  "grips": {},
+  "defaults": {},
+  "source": "Sketchfab/catdevpete (CC BY 4.0)",
+  "credit": "\"Upright Piano (WIP)\" by catdevpete (https://sketchfab.com/3d-models/eb76131fcae44993a532ad1b99050deb), CC BY 4.0",
+  "use": "a room across the hall"
+ },
+ "garment_tee": {
+  "credit": "\"Hangers and Tee-shirt\" by dudecon (https://sketchfab.com/3d-models/44e260855c7f4c1ca611af8d2370195a), CC BY 4.0",
+  "defaults": {},
+  "grips": {},
+  "label": "hanging T-shirt",
+  "origin": "top of the hanger hook (hook x/z centre); hanger bar along x",
+  "size_m": [
+   0.3667,
+   0.6025,
+   0.0742
+  ],
+  "source": "Sketchfab/dudecon (CC BY 4.0), via the Objaverse 1.0 mirror",
+  "use": "hanging clothes on the rod (lookMat garment / hanger give the colours)"
+ },
+ "garment_shirt": {
+  "credit": "\"Hangers and Long Sleeve Shirt\" by dudecon (https://sketchfab.com/3d-models/14cc81980a06473a820f811596418fae), CC BY 4.0",
+  "defaults": {},
+  "grips": {},
+  "label": "hanging long-sleeve shirt",
+  "origin": "top of the hanger hook (hook x/z centre); hanger bar along x",
+  "size_m": [
+   0.366,
+   0.6045,
+   0.0973
+  ],
+  "source": "Sketchfab/dudecon (CC BY 4.0), via the Objaverse 1.0 mirror",
+  "use": "hanging clothes on the rod (lookMat garment / hanger give the colours)"
+ },
+ "garment_pants": {
+  "credit": "\"Hangers and Pants\" by dudecon (https://sketchfab.com/3d-models/37b92fbde5ca45448c50fc2cb6a376d8), CC BY 4.0",
+  "defaults": {},
+  "grips": {},
+  "label": "trousers folded over a hanger",
+  "origin": "top of the hanger hook (hook x/z centre); hanger bar along x",
+  "size_m": [
+   0.3372,
+   0.6916,
+   0.0553
+  ],
+  "source": "Sketchfab/dudecon (CC BY 4.0), via the Objaverse 1.0 mirror",
+  "use": "hanging clothes on the rod (lookMat garment / hanger give the colours)"
+ },
+ "garment_sweater": {
+  "credit": "\"Hanging Shirt By Camille Kleinman\" by camillekleinman (https://sketchfab.com/3d-models/117fc4a6e8304a858dfaf2adc2c782a0), CC BY 4.0",
+  "defaults": {},
+  "grips": {},
+  "label": "hanging sweater",
+  "origin": "top of the hanger hook (hook x/z centre); hanger bar along x",
+  "size_m": [
+   0.3979,
+   0.6045,
+   0.1066
+  ],
+  "source": "Sketchfab/camillekleinman (CC BY 4.0), via the Objaverse 1.0 mirror",
+  "use": "hanging clothes on the rod (lookMat garment / hanger give the colours)"
+ },
+ "garment_jacket": {
+  "credit": "\"hanging jackets2\" by snugl.buniez (https://sketchfab.com/3d-models/de5af3ad431c44cba666cb7a37a351c3), CC BY 4.0; with the wire hanger (and its hook) from \"Hangers and Pants\" by dudecon (https://sketchfab.com/3d-models/37b92fbde5ca45448c50fc2cb6a376d8), CC BY 4.0",
+  "defaults": {},
+  "grips": {},
+  "label": "hanging jacket",
+  "origin": "top of the hanger hook (hook x/z centre); hanger bar along x",
+  "size_m": [
+   0.335,
+   0.6011,
+   0.1291
+  ],
+  "source": "Sketchfab/snugl.buniez (CC BY 4.0), via the Objaverse 1.0 mirror + dudecon wire hanger (CC BY 4.0)",
+  "use": "hanging clothes on the rod (lookMat garment / hanger give the colours)"
+ },
+ "coat_long_a": {
+  "credit": "\"Jacket\" by connectionsxr (https://sketchfab.com/3d-models/0ef825d04a05436f8a91c1ac489366cf), CC BY 4.0; with the wire hanger (and its hook) from \"Hangers and Pants\" by dudecon (https://sketchfab.com/3d-models/37b92fbde5ca45448c50fc2cb6a376d8), CC BY 4.0",
+  "defaults": {},
+  "grips": {},
+  "label": "long coat on a hanger",
+  "origin": "top of the hanger hook (hook x/z centre); hanger bar along x",
+  "size_m": [
+   0.5201,
+   1.1055,
+   0.0902
+  ],
+  "source": "Sketchfab/connectionsxr (CC BY 4.0), via the Objaverse 1.0 mirror + dudecon wire hanger (CC BY 4.0)",
+  "use": "hanging clothes on the rod (lookMat garment / hanger give the colours)"
+ },
+ "coat_long_b": {
+  "credit": "\"Jacket\" by connectionsxr (https://sketchfab.com/3d-models/0a73a5ed52994c989b4a5a34ab14fd1b), CC BY 4.0; with the wire hanger (and its hook) from \"Hangers and Pants\" by dudecon (https://sketchfab.com/3d-models/37b92fbde5ca45448c50fc2cb6a376d8), CC BY 4.0",
+  "defaults": {},
+  "grips": {},
+  "label": "long coat on a hanger",
+  "origin": "top of the hanger hook (hook x/z centre); hanger bar along x",
+  "size_m": [
+   0.5002,
+   1.1024,
+   0.0901
+  ],
+  "source": "Sketchfab/connectionsxr (CC BY 4.0), via the Objaverse 1.0 mirror + dudecon wire hanger (CC BY 4.0)",
+  "use": "hanging clothes on the rod (lookMat garment / hanger give the colours)"
+ },
+ "grand_piano_c7": {
+  "label": "grand piano (7'1\", 2.16 m long, ebony, lid closed, desk up)",
+  "size_m": [
+   1.497,
+   1.2072,
+   2.16
+  ],
+  "origin": "floor directly under the centre of the keyboard front edge (key slip); keyboard faces +z (tail at z=-2.16), straight bass-side spine on -x (player's left), y up; lid node pivots on its hinge at x=-0.740, y=0.972 (axis +z)",
+  "grips": {},
+  "defaults": {},
+  "source": "Sketchfab/wendyyim (jiong_2000) (CC BY 4.0)",
+  "credit": "\"Grand Piano\" by wendyyim (https://sketchfab.com/3d-models/ee82222af7644df5bff9002314ad4838), CC BY 4.0",
+  "use": "living-room grand piano (7'1\", 2.16 m)"
+ },
+ "chess_set": {
+  "label": "glass chess set (starting position): pieces",
+  "size_m": [
+   0.36,
+   0.074,
+   0.36
+  ],
+  "origin": "board top surface centre",
+  "source": "Poly Haven/Riley Queen (CC0)",
+  "credit": "\"Chess Set\" by Riley Queen, Poly Haven (https://polyhaven.com/a/chess_set), CC0",
+  "use": "coffee-table glass chess set: 32 real Staunton pieces in the starting position"
+ },
+ "egg_carton": {
+  "label": "egg carton (lid torn off)",
+  "size_m": [
+   0.3,
+   0.039,
+   0.106
+  ],
+  "origin": "bottom centre; 6 cups along x, 2 rows along z",
+  "cups": {
+   "pitch": 0.0499,
+   "cols": 6,
+   "rows": 2,
+   "rim_y": 0.039,
+   "note": "cup centres at x (i-2.5)*pitch, z (j-0.5)*pitch (approx.; the scan's rows sit ~1 mm off centre)"
+  },
+  "grips": {},
+  "defaults": {},
+  "source": "Smithsonian Institution via Sketchfab (CC0)",
+  "credit": "\"Egg Carton From Muslim Farms\" by the Smithsonian Institution (https://sketchfab.com/3d-models/34718f6a4bac43cbae72ad80d135c68e), CC0",
+  "use": "seedling table: egg cartons (lid torn off) of germinating seedlings"
+ },
+ "wooden_table_long": {
+  "label": "long dark wood coffee table",
+  "size_m": [
+   1.45,
+   0.442,
+   0.529
+  ],
+  "origin": "bottom centre; long along x",
+  "grips": {},
+  "defaults": {},
+  "source": "Poly Haven/Ethan Place (CC0)",
+  "credit": "\"Wooden Table 01\" by Ethan Place, Poly Haven (https://polyhaven.com/a/WoodenTable_01), CC0",
+  "use": "the long dark wood coffee table, stained espresso in the engine"
+ },
+ "spray_bottle": {
+  "label": "plant mister (spray bottle)",
+  "size_m": [
+   0.099,
+   0.25,
+   0.097
+  ],
+  "origin": "bottom centre",
+  "grips": {},
+  "defaults": {},
+  "source": "Sketchfab/marcolinadesign (CC BY 4.0)",
+  "credit": "\"Spray Bottle mdi\" by marcolinadesign (https://sketchfab.com/3d-models/1d0c965ea0124bf0acf426de59034364), CC BY 4.0",
+  "use": "seedling table: plant mister"
+ },
+ "dining_table_sq": {
+  "label": "kitchen table (dark wood)",
+  "size_m": [
+   0.97,
+   0.74,
+   0.97
+  ],
+  "origin": "bottom centre",
+  "grips": {},
+  "defaults": {},
+  "source": "Poly Haven/Serhii Khromov (CC0)",
+  "credit": "\"Wooden Table 02\" by Serhii Khromov, Poly Haven (https://polyhaven.com/a/wooden_table_02), CC0",
+  "use": "the square kitchen table (dark wood), legs kept, top + aprons stretched to 0.97 m square"
+ },
+ "shoe_derby_black": {
+  "label": "shoes by the front door: men's black leather derby shoe",
+  "size_m": [
+   0.111,
+   0.1002,
+   0.3
+  ],
+  "origin": "bottom centre",
+  "grips": {},
+  "defaults": {},
+  "source": "Sketchfab/pbr-scans (CC BY 4.0)",
+  "credit": "\"PB137 Shoe Mid\" by pbr-scans (https://sketchfab.com/3d-models/b225003a8e1c4acd8a51db302d59d978), CC BY 4.0",
+  "use": "shoes by the front door",
+  "toe": [
+   0,
+   0,
+   1
+  ]
+ },
+ "shoe_runner_grey": {
+  "label": "shoes by the front door: grey-white running shoe",
+  "size_m": [
+   0.1855,
+   0.1234,
+   0.29
+  ],
+  "origin": "bottom centre",
+  "grips": {},
+  "defaults": {},
+  "source": "Sketchfab/pbr-scans (CC BY 4.0)",
+  "credit": "\"PB170 Sneaker Low\" by pbr-scans (https://sketchfab.com/3d-models/8a3a89158bff4d65813d5fe5607c5d14), CC BY 4.0",
+  "use": "shoes by the front door",
+  "toe": [
+   0,
+   0,
+   1
+  ]
+ },
+ "shoe_sport_sandal": {
+  "label": "shoes by the front door: grey sport sandal (velcro straps)",
+  "size_m": [
+   0.1094,
+   0.1062,
+   0.28
+  ],
+  "origin": "bottom centre",
+  "grips": {},
+  "defaults": {},
+  "source": "Sketchfab/Sircher (CC BY 4.0)",
+  "credit": "\"Leather Sandal #AgisoftClothesChallenge\" by Sircher (https://sketchfab.com/3d-models/673dbc21651f432aabf7788b2d0cb8e3), CC BY 4.0",
+  "use": "shoes by the front door",
+  "toe": [
+   0,
+   0,
+   1
+  ]
+ },
+ "shoe_oxford_black": {
+  "label": "shoes by the front door: black leather lace-up shoe",
+  "size_m": [
+   0.145,
+   0.1404,
+   0.28
+  ],
+  "origin": "bottom centre",
+  "grips": {},
+  "defaults": {},
+  "source": "Sketchfab/pbr-scans (CC BY 4.0)",
+  "credit": "\"PB160 Shoe Sm\" by pbr-scans (https://sketchfab.com/3d-models/fb94ce07ce5b4af9acb2d54a262886ea), CC BY 4.0",
+  "use": "shoes by the front door",
+  "toe": [
+   0,
+   0,
+   1
+  ]
+ },
+ "boot_walking_brown": {
+  "label": "shoes by the front door: worn brown leather walking boot",
+  "size_m": [
+   0.3,
+   0.2123,
+   0.1295
+  ],
+  "origin": "bottom centre",
+  "grips": {},
+  "defaults": {},
+  "source": "Sketchfab/GlassBox (CC BY 4.0)",
+  "credit": "\"Walking Boot\" by GlassBox (https://sketchfab.com/3d-models/cf0942bdd0ef4d54b0053a4293a45261), CC BY 4.0",
+  "use": "shoes by the front door",
+  "toe": [
+   -1,
+   0,
+   0
+  ]
+ },
+ "boot_ankle_tan_heel": {
+  "label": "shoes by the front door: tan suede heeled ankle boot",
+  "size_m": [
+   0.25,
+   0.2056,
+   0.1279
+  ],
+  "origin": "bottom centre",
+  "grips": {},
+  "defaults": {},
+  "source": "Sketchfab/patritevi (CC BY 4.0)",
+  "credit": "\"Brown Boot Scan\" by patritevi (https://sketchfab.com/3d-models/caa582bdf5824596925d7be27f8b349a), CC BY 4.0",
+  "use": "shoes by the front door",
+  "toe": [
+   1,
+   0,
+   0
+  ]
+ },
+ "shoe_espadrille_teal": {
+  "label": "shoes by the front door: teal canvas flat (espadrille type)",
+  "size_m": [
+   0.0891,
+   0.0675,
+   0.245
+  ],
+  "origin": "bottom centre",
+  "grips": {},
+  "defaults": {},
+  "source": "Sketchfab/pbr-scans (CC BY 4.0)",
+  "credit": "\"PB133 Shoe Low\" by pbr-scans (https://sketchfab.com/3d-models/0ad165ecf7264702b7b805b1d0c3967e), CC BY 4.0",
+  "use": "shoes by the front door",
+  "toe": [
+   0,
+   0,
+   1
+  ]
+ },
+ "boot_captain": {
+  "label": "shoes by the front door: lace-up leather work boot (untextured scan)",
+  "size_m": [
+   0.3035,
+   0.1761,
+   0.1077
+  ],
+  "origin": "bottom centre",
+  "grips": {},
+  "defaults": {},
+  "source": "Sketchfab/elaughli (CC BY 4.0)",
+  "credit": "\"Thursday Boot Company Captain\" by elaughli (https://sketchfab.com/3d-models/7eb5799f5ba144c79188c50e03bfe903), CC BY 4.0",
+  "use": "shoes by the front door",
+  "toe": [
+   1,
+   0,
+   0
+  ]
+ },
+ "shoe_sneaker_white": {
+  "label": "shoes by the front door: white leather low sneaker",
+  "size_m": [
+   0.29,
+   0.1106,
+   0.1252
+  ],
+  "origin": "bottom centre",
+  "grips": {},
+  "defaults": {},
+  "source": "Sketchfab/alban (CC BY 4.0)",
+  "credit": "\"Common Projects Achilles Low\" by alban (https://sketchfab.com/3d-models/5d7cb3916c074068aa8b69e8225583bf), CC BY 4.0",
+  "use": "shoes by the front door",
+  "toe": [
+   1,
+   0,
+   0
+  ]
+ },
+ "shoe_trail_dark": {
+  "label": "shoes by the front door: dark trail running shoe",
+  "size_m": [
+   0.3,
+   0.1805,
+   0.128
+  ],
+  "origin": "bottom centre",
+  "grips": {},
+  "defaults": {},
+  "source": "Sketchfab/pbr-scans (CC BY 4.0)",
+  "credit": "\"PB158 Sneaker Sm\" by pbr-scans (https://sketchfab.com/3d-models/c9bf211e3bc94ce188484d2bd7c4fed8), CC BY 4.0",
+  "use": "shoes by the front door",
+  "toe": [
+   -1,
+   0,
+   0
+  ]
+ },
+ "shoe_loafers_black": {
+  "label": "shoes by the front door: pair of black leather loafers",
+  "size_m": [
+   0.1846,
+   0.0805,
+   0.27
+  ],
+  "origin": "bottom centre",
+  "grips": {},
+  "defaults": {},
+  "source": "Sketchfab/Root_3D (CC BY 4.0)",
+  "credit": "\"Shoes loafers\" by Root_3D (https://sketchfab.com/3d-models/50b7cf68173541c1a16b0dfaf39911af), CC BY 4.0",
+  "use": "shoes by the front door",
+  "toe": [
+   0,
+   0,
+   -1
+  ]
+ },
+ "boot_hiking_grey": {
+  "label": "shoes by the front door: grey-blue hiking boot",
+  "size_m": [
+   0.3,
+   0.2323,
+   0.1103
+  ],
+  "origin": "bottom centre",
+  "grips": {},
+  "defaults": {},
+  "source": "Sketchfab/edemaistre (CC BY 4.0)",
+  "credit": "\"Hiking boot\" by edemaistre (https://sketchfab.com/3d-models/f99d89afc12a4d48aaab2752b0bb5645), CC BY 4.0",
+  "use": "shoes by the front door",
+  "toe": [
+   -1,
+   0,
+   0
+  ]
+ },
+ "shoe_pump_navy": {
+  "label": "shoes by the front door: navy high-heeled pump",
+  "size_m": [
+   0.245,
+   0.1587,
+   0.0913
+  ],
+  "origin": "bottom centre",
+  "grips": {},
+  "defaults": {},
+  "source": "Sketchfab/arkify (CC BY 4.0)",
+  "credit": "\"Blue Heel\" by arkify (https://sketchfab.com/3d-models/0ec43a12d7394036ade8830d329b6b51), CC BY 4.0",
+  "use": "shoes by the front door",
+  "toe": [
+   1,
+   0,
+   0
+  ]
+ },
+ "tea_mug_lidded": {
+  "label": "tea mug",
+  "size_m": [
+   0.1082,
+   0.1,
+   0.082
+  ],
+  "origin": "bottom centre",
+  "grips": {
+   "handle": {
+    "at": [
+     0.061,
+     0.057,
+     0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "up": [
+     1,
+     0,
+     0
+    ],
+    "handleR": 0.0045,
+    "template": "mugHandle",
+    "note": "2026-11-30: handle on +x, cup axis at x 0 (origin = bottom centre of the cup, not of the bbox)"
+   },
+   "body": {
+    "at": [
+     0,
+     0.05,
+     0
+    ],
+    "axis": [
+     0,
+     1,
+     0
+    ],
+    "r": 0.041,
+    "template": "power"
+   }
+  },
+  "defaults": {
+   "look": {
+    "grey": 0.94,
+    "col": 15921126
+   }
+  },
+  "parts": {
+   "lid": {
+    "file": "tea_mug_lidded/tea_mug_lidded_lid.glb",
+    "size_m": [
+     0.0812,
+     0.0294,
+     0.0812
+    ],
+    "seat_y": 0.0985,
+    "note": "separate lid, same frame as the body: place at the body's transform and it sits on the rim (top y 0.1279)"
+   }
+  },
+  "source": "Sketchfab/tejay21 (CC BY 4.0)",
+  "credit": "\"Chinese Vintage Iron Cup\" by tejay21 (https://sketchfab.com/3d-models/chinese-vintage-iron-cup-1a722222f69d49f59759293a107822bd), CC BY 4.0",
+  "use": "tea cups"
+ },
+ "teacup_mini": {
+  "label": "teacup",
+  "size_m": [
+   0.056,
+   0.0383,
+   0.056
+  ],
+  "origin": "bottom centre",
+  "grips": {},
+  "source": "Sketchfab/Melina.Thadea (CC BY 4.0)",
+  "credit": "\"Komoga-nari Japanese Tea Cup\" by Melina.Thadea (https://sketchfab.com/3d-models/komoga-nari-japanese-tea-cup-ec73e4ece55042cfa251db566da2014b), CC BY 4.0",
+  "use": "tea cups"
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "shot": "BR6",
+ "tag": "lipsync_r2_BR6",
+ "start": "media/gen/refs/animnext_r2_BR6_start.jpg",
+ "objid": "mv10/BR6",
+ "mover_boxes": [
+  [
+   28,
+   5,
+   76,
+   100
+  ],
+  [
+   3,
+   38,
+   33,
+   82
+  ],
+  [
+   66,
+   24,
+   95,
+   100
+  ]
+ ],
+ "prints": [
+  {
+   "name": "NASA meatball patch on her jacket",
+   "box": [
+    58,
+    76,
+    67,
+    91
+   ]
+  }
+ ],
+ "action": "to camera she breathes and blinks slowly, lips softly parted; behind her at the left the spinner whirls two cream ball poi on cords in smooth circles, wrists leading, body swaying; at the right the woman sips from her cup and the man leans in to whisper to her, both keep their backs to us; post, railing, fence and tree stay still Lip-sync: the speaker's lower face (jaw, lips, chin, cheeks) comes from an audio-driven video-model take, composited on the live clip; everything else is the live clip.",
+ "questions": [
+  {
+   "q": "Does her face change identity (a different person) during the clip?",
+   "fail_if": "yes"
+  },
+  {
+   "q": "Does the NASA patch slide, change, or get redrawn on the jacket?",
+   "fail_if": "yes"
+  },
+  {
+   "q": "Does either guest at the right turn round so that a full face shows to the camera?",
+   "fail_if": "yes"
+  },
+  {
+   "q": "Does the poi spinner ever have more or fewer than two balls, or do the balls turn into fire or rings?",
+   "fail_if": "yes"
+  },
+  {
+   "q": "Does the poi spinner move stiffly like a robot (only the forearms rotating, body frozen)?",
+   "fail_if": "yes"
+  },
+  {
+   "q": "Is there a visible seam, step, halo or colour change around the head, in the hair, at the neck or on the shirt?",
+   "fail_if": "yes",
+   "soft": true
+  }
+ ]
+}

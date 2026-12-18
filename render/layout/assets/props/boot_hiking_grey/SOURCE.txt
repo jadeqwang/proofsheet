@@ -1,0 +1,8 @@
+Model: "Hiking boot" by edemaistre on Sketchfab
+URL: https://sketchfab.com/3d-models/f99d89afc12a4d48aaab2752b0bb5645
+Licence: CC BY 4.0 (Creative Commons Attribution 4.0 International)
+Licence check: the Sketchfab licence recorded in Objaverse 1.0 metadata (allenai/objaverse, metadata shard 000-015), checked 2026-11-30
+Downloaded from: Objaverse 1.0 mirror on Hugging Face, glbs/000-015/f99d89afc12a4d48aaab2752b0bb5645.glb (uid f99d89afc12a4d48aaab2752b0bb5645)
+Changes (for this film's layout guides): joined into one mesh, decimated to <= 12k triangles, scaled to a real shoe length, origin moved to the bottom centre, textures cut to 512 px JPEG base colour only.
+Real-world size here (x, y up, z): 0.3 x 0.2323 x 0.1103 m
+Used for: shoes and boots by a front door.

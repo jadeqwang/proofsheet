@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mark points on a video</title>
+<style>
+  :root { --bg:#1b1b1d; --panel:#26262a; --line:#3a3a40; --text:#e8e6e1; --dim:#9a978f; --accent:#f2b134; --mark:#ff3b5c; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.4 system-ui, sans-serif; display:flex; height:100vh; }
+  #main { flex:1; display:flex; flex-direction:column; min-width:0; }
+  #bar, #tbar { display:flex; gap:8px; align-items:center; padding:8px 10px; background:var(--panel); border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  #tbar { border-top:1px solid var(--line); border-bottom:none; }
+  #stage { flex:1; overflow:auto; position:relative; background:#000; }
+  #wrap { position:relative; display:inline-block; transform-origin:0 0; }
+  video { display:block; }
+  canvas { position:absolute; left:0; top:0; cursor:crosshair; }
+  #side { width:340px; background:var(--panel); border-left:1px solid var(--line); display:flex; flex-direction:column; }
+  #side h3 { margin:10px 12px 4px; font-size:13px; color:var(--dim); font-weight:600; text-transform:uppercase; letter-spacing:.04em; }
+  #list { flex:1; overflow:auto; padding:0 8px 8px; }
+  .m { display:grid; grid-template-columns:28px 1fr 22px; gap:4px 6px; align-items:center; padding:6px; border-radius:6px; margin:4px 0; background:#1f1f22; }
+  .m.cur { outline:1px solid var(--accent); }
+  .m .n { color:var(--mark); font-weight:700; text-align:center; cursor:pointer; }
+  .m .meta { color:var(--dim); font-size:12px; cursor:pointer; }
+  .m input { grid-column:2 / 3; width:100%; background:#141416; color:var(--text); border:1px solid var(--line); border-radius:4px; padding:3px 6px; }
+  .m button { grid-row:1 / 3; grid-column:3; }
+  button, select, input[type=number], input[type=text] { background:#141416; color:var(--text); border:1px solid var(--line); border-radius:5px; padding:4px 8px; font:inherit; }
+  button { cursor:pointer; }
+  button.primary { background:var(--accent); color:#1b1b1d; border-color:var(--accent); font-weight:600; }
+  #scrub { flex:1; min-width:200px; }
+  .dim { color:var(--dim); }
+  #out { margin:8px; height:120px; background:#141416; color:var(--text); border:1px solid var(--line); border-radius:5px; font:12px ui-monospace, monospace; }
+  #help { font-size:12px; color:var(--dim); padding:0 12px 8px; }
+  #drop { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--dim); font-size:16px; pointer-events:none; }
+</style>
+</head>
+<body>
+<div id="main">
+  <div id="bar">
+    <label>Video <input type="file" id="file" accept="video/*"></label>
+    <span class="dim">or path</span>
+    <input type="text" id="path" size="46" placeholder="keyframes/.../clip.mp4 (relative to media/)">
+    <button id="load">Load</button>
+    <label class="dim">fps <input type="number" id="fps" value="24" min="1" max="120" step="1" style="width:60px"></label>
+    <label class="dim">zoom <select id="zoom"><option value="fit" selected>fit</option><option>1</option><option>1.5</option><option>2</option><option>3</option><option>4</option><option>6</option><option>8</option></select></label>
+  </div>
+  <div id="stage"><div id="wrap"><video id="v" preload="auto" playsinline muted></video><canvas id="c"></canvas></div><div id="drop">Pick a video (or open this page with ?v=path/to/clip.mp4)</div></div>
+  <div id="tbar">
+    <button id="prev" title="previous frame (, or left arrow)">&#9664; frame</button>
+    <button id="play" title="play / pause (space)">play</button>
+    <button id="next" title="next frame (. or right arrow)">frame &#9654;</button>
+    <input type="range" id="scrub" min="0" max="0" value="0" step="1">
+    <span>frame <input type="number" id="fnum" value="0" min="0" style="width:70px"> / <span id="fmax">0</span></span>
+    <span class="dim" id="tc">0.000 s</span>
+    <span class="dim" id="pos"></span>
+  </div>
+</div>
+<div id="side">
+  <h3>Marks</h3>
+  <div id="help">Click the picture to drop a mark on this frame, then type what is wrong there. Drag a mark to move it. Marks are kept in this browser until you clear them.</div>
+  <div id="list"></div>
+  <div style="display:flex; gap:6px; padding:0 8px;">
+    <button class="primary" id="copy" style="flex:1">Copy marks</button>
+    <button id="clear">Clear</button>
+  </div>
+  <textarea id="out" readonly placeholder="Copied JSON shows here too"></textarea>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const v = $("v"), c = $("c"), ctx = c.getContext("2d"), wrap = $("wrap");
+let videoName = "", marks = [], dragging = -1, zoom = 2;
+const fps = () => Math.max(1, +$("fps").value || 24);
+const nFrames = () => Math.max(1, Math.round((v.duration || 0) * fps()));
+const curFrame = () => Math.min(nFrames() - 1, Math.floor(v.currentTime * fps() + 1e-4));
+const key = () => "markpoints:" + videoName;
+function save() { if (videoName) localStorage.setItem(key(), JSON.stringify(marks)); }
+function restore() { try { marks = JSON.parse(localStorage.getItem(key()) || "[]"); } catch (e) { marks = []; } }
+
+function loadSrc(src, name) {
+  videoName = name; v.src = src; $("drop").style.display = "none"; restore(); renderList();
+  const u = new URL(location.href); if (!name.startsWith("file:")) { u.searchParams.set("v", name); history.replaceState(null, "", u); }
+}
+$("file").onchange = e => { const f = e.target.files[0]; if (f) loadSrc(URL.createObjectURL(f), "file:" + f.name); };
+$("load").onclick = () => { const p = $("path").value.trim(); if (p) loadSrc(resolve(p), p); };
+function resolve(p) { return /^(https?:|file:|\/)/.test(p) ? p : "../" + p.replace(/^media\//, ""); }   // paths are relative to media/
+
+v.addEventListener("loadedmetadata", () => {
+  c.width = v.videoWidth; c.height = v.videoHeight; setZoom();
+  $("scrub").max = nFrames() - 1; $("fmax").textContent = nFrames() - 1; seek(0);
+});
+function setZoom() {
+  zoom = $("zoom").value === "fit" ? Math.min(($("stage").clientWidth - 4) / v.videoWidth, ($("stage").clientHeight - 4) / v.videoHeight) : +$("zoom").value;
+  const w = v.videoWidth * zoom;
+  v.style.width = w + "px"; c.style.width = w + "px"; c.style.height = (v.videoHeight * zoom) + "px";
+}
+$("zoom").onchange = setZoom;
+function seek(f) { f = Math.max(0, Math.min(nFrames() - 1, f)); v.pause(); v.currentTime = (f + 0.5) / fps(); }
+v.addEventListener("seeked", tick); v.addEventListener("timeupdate", tick);
+function tick() {
+  const f = curFrame(); $("scrub").value = f; $("fnum").value = f; $("tc").textContent = v.currentTime.toFixed(3) + " s"; draw(); renderList(true);
+}
+(function loop() { if (!v.paused) tick(); requestAnimationFrame(loop); })();
+$("scrub").oninput = e => seek(+e.target.value);
+$("fnum").onchange = e => seek(+e.target.value);
+$("prev").onclick = () => seek(curFrame() - 1);
+$("next").onclick = () => seek(curFrame() + 1);
+$("play").onclick = () => { if (v.paused) v.play(); else v.pause(); };
+v.addEventListener("play", () => $("play").textContent = "pause"); v.addEventListener("pause", () => $("play").textContent = "play");
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT" && e.target.type === "text") return;
+  if (e.key === "," || e.key === "ArrowLeft") { seek(curFrame() - (e.shiftKey ? 10 : 1)); e.preventDefault(); }
+  else if (e.key === "." || e.key === "ArrowRight") { seek(curFrame() + (e.shiftKey ? 10 : 1)); e.preventDefault(); }
+  else if (e.key === " ") { $("play").click(); e.preventDefault(); }
+});
+
+function srcXY(e) { const r = c.getBoundingClientRect(); return [ (e.clientX - r.left) * c.width / r.width, (e.clientY - r.top) * c.height / r.height ]; }
+function hit(x, y) { const f = curFrame(), rr = 10 / zoom * (c.width / c.getBoundingClientRect().width) * zoom; for (let i = marks.length - 1; i >= 0; i--) { const m = marks[i]; if (m.frame === f && Math.hypot(m.x - x, m.y - y) < Math.max(6, rr)) return i; } return -1; }
+c.addEventListener("mousedown", e => {
+  if (!v.videoWidth) return; const [x, y] = srcXY(e); const h = hit(x, y);
+  if (h >= 0) { dragging = h; return; }
+  marks.push({ video: videoName, frame: curFrame(), x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10, note: "" });
+  save(); renderList(); draw();
+  const inputs = document.querySelectorAll("#list input"); if (inputs.length) inputs[inputs.length - 1].focus();
+});
+c.addEventListener("mousemove", e => {
+  const [x, y] = srcXY(e); $("pos").textContent = `x ${x.toFixed(1)}  y ${y.toFixed(1)}`;
+  if (dragging >= 0) { marks[dragging].x = Math.round(x * 10) / 10; marks[dragging].y = Math.round(y * 10) / 10; draw(); }
+});
+window.addEventListener("mouseup", () => { if (dragging >= 0) { dragging = -1; save(); renderList(); } });
+
+function draw() {
+  ctx.clearRect(0, 0, c.width, c.height); const f = curFrame(); const s = c.width / c.getBoundingClientRect().width || 1;
+  marks.forEach((m, i) => {
+    const on = m.frame === f; const near = Math.abs(m.frame - f) <= 3;
+    if (!on && !near) return;
+    ctx.globalAlpha = on ? 1 : 0.35; ctx.strokeStyle = "#ff3b5c"; ctx.fillStyle = "#ff3b5c"; ctx.lineWidth = 1.5 * s;
+    const r = 7 * s; ctx.beginPath(); ctx.arc(m.x, m.y, r, 0, 7); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(m.x - r * 1.8, m.y); ctx.lineTo(m.x - r * 0.5, m.y); ctx.moveTo(m.x + r * 0.5, m.y); ctx.lineTo(m.x + r * 1.8, m.y);
+    ctx.moveTo(m.x, m.y - r * 1.8); ctx.lineTo(m.x, m.y - r * 0.5); ctx.moveTo(m.x, m.y + r * 0.5); ctx.lineTo(m.x, m.y + r * 1.8); ctx.stroke();
+    ctx.font = `${12 * s}px system-ui`; ctx.fillText(String(i + 1), m.x + r * 1.2, m.y - r * 1.2);
+  });
+  ctx.globalAlpha = 1;
+}
+function renderList(onlyHighlight) {
+  const f = curFrame(); const list = $("list");
+  if (onlyHighlight && list.children.length === marks.length) { [...list.children].forEach((el, i) => el.classList.toggle("cur", marks[i].frame === f)); return; }
+  list.innerHTML = "";
+  marks.forEach((m, i) => {
+    const el = document.createElement("div"); el.className = "m" + (m.frame === f ? " cur" : "");
+    el.innerHTML = `<span class="n">${i + 1}</span><span class="meta">frame ${m.frame} &middot; x ${m.x} y ${m.y}</span><button title="delete">&times;</button><span></span><input type="text" placeholder="what's wrong here?">`;
+    const inp = el.querySelector("input"); inp.value = m.note; inp.oninput = () => { m.note = inp.value; save(); };
+    el.querySelector(".n").onclick = el.querySelector(".meta").onclick = () => seek(m.frame);
+    el.querySelector("button").onclick = () => { marks.splice(i, 1); save(); renderList(); draw(); };
+    list.appendChild(el);
+  });
+}
+$("copy").onclick = async () => {
+  const txt = JSON.stringify(marks.map(m => ({ video: m.video, frame: m.frame, x: m.x, y: m.y, note: m.note })), null, 1);
+  $("out").value = txt; $("out").select();
+  try { await navigator.clipboard.writeText(txt); $("copy").textContent = "Copied"; } catch (e) { document.execCommand("copy"); $("copy").textContent = "Copied (selected)"; }
+  setTimeout(() => $("copy").textContent = "Copy marks", 1500);
+};
+$("clear").onclick = () => { if (confirm("Clear all marks for this video?")) { marks = []; save(); renderList(); draw(); } };
+window.addEventListener("resize", () => { if (v.videoWidth) setZoom(); draw(); });
+
+const q = new URLSearchParams(location.search).get("v");
+if (q) { $("path").value = q; loadSrc(resolve(q), q); }
+if (new URLSearchParams(location.search).get("fps")) $("fps").value = new URLSearchParams(location.search).get("fps");
+</script>
+</body>
+</html>

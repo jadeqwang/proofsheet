@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D characters: open decisions</title>
+<style>
+:root{--bg:#f6f1e7;--card:#fffdf8;--ink:#2a2622;--muted:#6f665c;--line:#e3d9c8;--accent:#e8742c;--rec:#2f7d4f;--rec-bg:#e5f2e9;--chip:#f1e9da;--on:#2a2622;--on-ink:#fffdf8}
+@media (prefers-color-scheme:dark){:root{--bg:#191714;--card:#221f1b;--ink:#efe8dc;--muted:#a59a8b;--line:#38322b;--accent:#f08a45;--rec:#7fcf9c;--rec-bg:#1f3327;--chip:#2d2823;--on:#efe8dc;--on-ink:#191714}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:24px 18px 80px}
+h1{font-size:22px;margin:0 0 4px}
+.lede{color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 16px}
+.card.done{opacity:.55}
+.card h2{font-size:17px;margin:0 0 4px}
+.who{font-size:12px;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:.04em}
+.ctx{color:var(--muted);margin:4px 0 10px}
+.strip{display:flex;gap:8px;overflow-x:auto;margin:8px 0 10px}
+figure{margin:0;flex:0 0 auto;text-align:center}
+figure img{width:170px;border-radius:6px;border:1px solid var(--line);display:block;cursor:zoom-in}
+figcaption{font-size:12px;color:var(--muted)}
+.row{display:flex;align-items:center;gap:8px;margin:2px 0 6px;flex-wrap:wrap}
+.rowlbl{font-size:12px;font-weight:600;width:96px;color:var(--muted)}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.opt{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer;font:inherit}
+.opt.on{background:var(--on);color:var(--on-ink);border-color:var(--on)}
+.opt .rec{background:var(--rec-bg);color:var(--rec);border-radius:999px;padding:0 6px;margin-left:6px;font-size:11px;font-weight:600}
+textarea{width:100%;margin-top:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:6px 8px;font:inherit;min-height:34px}
+.bar{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);padding:10px 18px;display:flex;gap:12px;align-items:center;justify-content:center}
+.bar button{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:8px 16px;font:inherit;font-weight:600;cursor:pointer}
+#ok{color:var(--rec);font-size:13px}
+#zoom{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:9}
+#zoom img{max-width:92vw;max-height:92vh}
+.ver{font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+<h1>3D characters: open decisions</h1>
+<p class="lede">Open decisions only, newest on top. Picks save in this browser; hit <strong>Copy answers</strong> and paste into the chat. Click an image to enlarge. <span class="ver">decisions-3d-2026-12-06a</span></p>
+<div id="cards"></div>
+</main>
+<div class="bar"><button id="copy">Copy answers</button><span id="ok"></span></div>
+<div id="zoom"><img alt=""></div>
+<script>
+const I = (n, c) => ({src: 'img/' + n + '.jpg', cap: c});
+const CARDS = [
+];
+const KEY = 'decisions3d';
+const st = JSON.parse(localStorage.getItem(KEY) || '{}');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function render(){
+  document.getElementById('cards').innerHTML = CARDS.map(c => {
+    const a = st[c.id] || {};
+    return `<article class="card${a.pick!=null?' done':''}" data-id="${c.id}">
+      <div class="who">${esc(c.who)}</div><h2>${esc(c.title)}</h2><p class="ctx">${esc(c.ctx)}</p>
+      ${c.rows.map(r => `<div class="row"><span class="rowlbl">${esc(r.lbl)}</span><div class="strip">${r.imgs.map(i => `<figure><img src="${i.src}?t=${Date.now()}" alt="${esc(i.cap)}"><figcaption>${esc(i.cap)}</figcaption></figure>`).join('')}</div></div>`).join('')}
+      <div class="opts">${c.opts.map((o,k) => `<button class="opt${a.pick===k?' on':''}" data-k="${k}">${esc(o)}${k===c.rec?'<span class="rec">recommended</span>':''}</button>`).join('')}</div>
+      <textarea placeholder="Notes (optional)">${esc(a.note||'')}</textarea></article>`;
+  }).join('');
+}
+render();
+if (!CARDS.length) document.getElementById('cards').innerHTML='<p class="lede">No open decisions.</p>';
+document.addEventListener('click', e => {
+  const b = e.target.closest('.opt');
+  if (b) { const id = b.closest('.card').dataset.id; st[id] = st[id] || {}; const k = +b.dataset.k; st[id].pick = st[id].pick === k ? null : k; save(); render(); return; }
+  const im = e.target.closest('figure img');
+  if (im) { const z = document.getElementById('zoom'); z.querySelector('img').src = im.src; z.style.display = 'flex'; return; }
+  if (e.target.closest('#zoom')) document.getElementById('zoom').style.display = 'none';
+});
+document.addEventListener('input', e => { if (e.target.tagName === 'TEXTAREA') { const id = e.target.closest('.card').dataset.id; st[id] = st[id] || {}; st[id].note = e.target.value; save(); } });
+function save(){ localStorage.setItem(KEY, JSON.stringify(st)); }
+document.getElementById('copy').onclick = () => {
+  const lines = ['3D decisions (decisions-3d-2026-12-06a):'];
+  for (const c of CARDS) { const a = st[c.id] || {}; if (a.pick == null && !a.note) continue;
+    lines.push(`- ${c.title} ${a.pick != null ? c.opts[a.pick] : '(no pick)'}${a.note ? ' | ' + a.note : ''}`); }
+  navigator.clipboard.writeText(lines.join('\n')).then(() => { document.getElementById('ok').textContent = 'Copied'; });
+};
+</script>
+</body>
+</html>
