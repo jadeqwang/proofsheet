@@ -23,12 +23,12 @@ video doesn't start from scratch.
 - **QA, edit and review:** stutter and lip-sync measures, edit assembly and grading, and small HTML pages
   for reviewing takes, cuts and decisions.
 
-**What it is not:** a polished library. These are working scripts, each with a README that says what it
+**How to use it:** give the link to this repo to your Claude (or another coding agent) along with what
+you're making. It can read the READMEs, pick the tools that fit, copy them into your project and adapt
+them. These are working scripts rather than a polished library: each folder's README says what a tool
 depends on, what is still hardcoded for its original video, and whether it is *ready*, *needs
-generalising* or *pattern only*. The usual workflow is to **copy** a tool into your own project and adapt
-it there. It assumes Linux, Python 3.12, Node, ffmpeg and Chrome; a few tools want an NVIDIA GPU, and the
-generation tools need your own accounts and API keys (none are included). Map below; setup in `ENV.md`
-(`./setup_env.sh`, then `hard-shots/setup.sh`).
+generalising* or *pattern only*. They assume Linux, Python 3.12, Node, ffmpeg and Chrome (setup in
+`ENV.md`); a few want an NVIDIA GPU, and the generation tools need your own accounts and API keys.
 
 **For the maintainer:** start here instead of searching old song folders. When you make a copied tool
 more generic, improve the toolkit copy too, so the next project starts from the better version.
