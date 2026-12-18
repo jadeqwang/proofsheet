@@ -12,7 +12,7 @@ You can hear the songs at [jadewang.me](https://jadewang.me). The videos, in rel
 - [Rewind](https://www.youtube.com/watch?v=BU4htU-Rrog)
 - [Hold Fire](https://www.youtube.com/watch?v=pCrO5CFEGuk)
 - [Chaos Monkey](https://www.youtube.com/watch?v=y5LVLYV0izo)
-- Proof (coming soon)
+- [Proof](https://www.youtube.com/watch?v=OjC0zDVS0dk)
 
 Most shots start as a 3D scene: a guide render is painted by an image model, animated by a video model,
 checked by script, and reviewed in small web pages. Every tool here was built for one of those videos and then collected in one place so the next
