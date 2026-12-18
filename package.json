@@ -1,5 +1,5 @@
 {
-  "name": "video-toolkit",
+  "name": "proofsheet",
   "private": true,
   "type": "module",
   "description": "Shared node deps for video-toolkit (render/layout, keyframe-player). Use system Chrome; no browser download.",

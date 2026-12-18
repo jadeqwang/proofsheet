@@ -1,6 +1,6 @@
 # Hard shots playbook
 
-_Master copy: `video-toolkit/hard-shots/PLAYBOOK.md` (https://github.com/jadeqwang/video-toolkit). The Claude skill `hard-shots` (~/.claude/skills/hard-shots/SKILL.md) is generated from it by `hard-shots/sync_skill.sh`: edit this file, then run that script. Tools: `video-toolkit/hard-shots/tools/` (README.md beside this file). The reference project is Proof; paths like `tools/kf/...`, `layout/...` and `media/...` in the examples are inside the Proof repo._
+_Master copy: `video-toolkit/hard-shots/PLAYBOOK.md` (https://github.com/jadeqwang/proofsheet). The Claude skill `hard-shots` (~/.claude/skills/hard-shots/SKILL.md) is generated from it by `hard-shots/sync_skill.sh`: edit this file, then run that script. Tools: `video-toolkit/hard-shots/tools/` (README.md beside this file). The reference project is Proof; paths like `tools/kf/...`, `layout/...` and `media/...` in the examples are inside the Proof repo._
 
 **What this is:** a method for making shots that AI image and video models usually get wrong, so filmmakers cut around them. Examples are hands touching or holding things, two bodies in contact, and anything partly hidden behind something else.
 
@@ -302,7 +302,7 @@ These are untested suggestions; prove them on the first shot that needs them.
 
 ## Appendix A: the toolkit (any project)
 
-Everything below lives in `video-toolkit/` (https://github.com/jadeqwang/video-toolkit). Setup: `./setup_env.sh` (shared venv + node deps), then `hard-shots/setup.sh` (hand model, handsearch venv). Python: `video-toolkit/.venv/bin/python`.
+Everything below lives in `video-toolkit/` (https://github.com/jadeqwang/proofsheet). Setup: `./setup_env.sh` (shared venv + node deps), then `hard-shots/setup.sh` (hand model, handsearch venv). Python: `video-toolkit/.venv/bin/python`.
 
 - **3D guides:** `render/layout/` (three.js + Rapier/Jolt, rigged MakeHuman cast, render modes form/contour/lit/objid/depth, props pipeline, camera projection in `engine/paint.js`, hold and clip checks in `engine/holdcheck.mjs` / `engine/clipcheck.mjs`).
 - **Painter:** `gen/codex/kf.py` (+ `r4lib.py`, `face_crops.py`, `faceless.py`) and `gen/cloudflare/gen.py` (Cloudflare gateway queue, spend cap). Account ids and secrets stay in each project.

@@ -1,4 +1,6 @@
-# video-toolkit
+# Proofsheet
+
+_Formerly `video-toolkit`; old links redirect here._
 
 Tools for making music videos with AI image and video models, from timing a song to checking the
 final cut.
