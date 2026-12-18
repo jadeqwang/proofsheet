@@ -3,11 +3,19 @@
 Tools for making music videos with AI image and video models, from timing a song to checking the
 final cut.
 
-They come out of a series of independent music videos (Chaos Monkey, Moongazing, Hold Fire, Rare Earth,
-Proof, ...) by the musician [Jade Q Wang](https://jadewang.me), made working with Claude Code agents.
-You can hear the songs and watch the videos at [jadewang.me](https://jadewang.me). Most shots start as a 3D scene: a guide
-render is painted by an image model, animated by a video model, checked by script, and reviewed in small
-web pages. Every tool here was built for one of those videos and then collected in one place so the next
+They come out of a series of independent music videos by the musician [Jade Q Wang](https://jadewang.me), made working with Claude Code agents.
+You can hear the songs at [jadewang.me](https://jadewang.me). The videos, in release order:
+
+- [Rare Earth](https://www.youtube.com/watch?v=xk2WN7TQn88) (techno remix)
+- [Orbital Sunrise](https://www.youtube.com/watch?v=GKVOH-Tjd2U)
+- [Moongazing (望明月)](https://www.youtube.com/watch?v=_j_IVgA-pf8)
+- [Rewind](https://www.youtube.com/watch?v=BU4htU-Rrog)
+- [Hold Fire](https://www.youtube.com/watch?v=pCrO5CFEGuk)
+- [Chaos Monkey](https://www.youtube.com/watch?v=y5LVLYV0izo)
+- Proof (coming soon)
+
+Most shots start as a 3D scene: a guide render is painted by an image model, animated by a video model,
+checked by script, and reviewed in small web pages. Every tool here was built for one of those videos and then collected in one place so the next
 video doesn't start from scratch.
 
 **What you'll find**
