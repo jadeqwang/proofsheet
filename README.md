@@ -20,6 +20,10 @@ Most shots start as a 3D scene: a guide render is painted by an image model, ani
 checked by script, and reviewed in small web pages. Every tool here was built for one of those videos and then collected in one place so the next
 video doesn't start from scratch.
 
+The album these videos belong to is still a work in progress (follow along at
+[jadewang.me](https://jadewang.me)), and so is this toolkit: more tools will be added as the next
+videos need them.
+
 **What you'll find**
 
 - **Audio and timing:** beat and section tracking, word-level lyric alignment (English and Mandarin),
