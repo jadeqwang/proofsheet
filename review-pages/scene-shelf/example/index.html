@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scene shelf</title>
+<style>
+:root{--bg:#1b1a19;--bg2:#242220;--line:#3b3733;--ink:#eeeae4;--mute:#aaa39a;--gold:#d9b56a;--ember:#ee8a55;--ok:#9fd49a;
+  --serif:Georgia,"Times New Roman",serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+button,select,textarea{font:inherit;color:inherit;background:var(--bg2);border:1px solid var(--line);border-radius:4px;padding:6px 10px}
+button{cursor:pointer}button:hover{border-color:var(--mute)}
+button[aria-pressed=true]{background:var(--ink);color:#1b1a19;border-color:var(--ink)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+a{color:var(--gold)}
+h1{font-size:22px;margin:0;font-weight:600}h2,h3,p{margin:0}
+.page{max-width:1480px;margin:0 auto;padding:18px 22px 60px}
+.sum{color:var(--mute);margin:4px 0 14px;max-width:80ch}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.bar>div{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.bar .push{margin-left:auto}
+.saved{color:var(--mute);font-size:13px}
+
+.row,.heads{display:grid;grid-template-columns:minmax(210px,1.25fr) minmax(0,4fr) 178px;gap:18px}
+.heads{color:var(--mute);font-size:13px;padding:12px 0 6px}
+.strip{align-items:start;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px}
+.row{padding:16px 0;border-top:1px solid var(--line)}
+.row h2{font-size:17px;font-weight:600;line-height:1.25}
+.new{color:var(--gold);font-size:13px;font-weight:400;margin-left:6px}
+.what{color:var(--mute);margin:3px 0 8px;font-size:14px}
+.now{font-size:14px}.now b{font-weight:600}.now.you b{color:var(--gold)}.now.active b{color:var(--ember)}
+.when{color:var(--mute);font-size:13px;margin-top:4px}
+.cell{display:block;width:100%;padding:0;border:0;background:none;text-align:left;min-width:0}
+.pic{position:relative;display:block;aspect-ratio:16/9;background:#100f0e;border-radius:3px;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:contain;display:block}
+button.cell:hover .pic{outline:2px solid var(--mute)}
+.play{position:absolute;right:5px;bottom:5px;background:rgba(0,0,0,.72);border-radius:3px;padding:0 6px;font-size:12px;line-height:20px}
+.st{display:block;font-size:13px;color:var(--mute);margin-top:4px}.st.doing{color:var(--ember)}.st .n{float:right}
+.hole{aspect-ratio:16/9;border:1px dashed var(--line);border-radius:3px;display:grid;place-items:center;color:var(--mute);font-size:13px;text-align:center;padding:4px}
+.hole.doing{border-color:var(--ember);color:var(--ember)}.hole.skip{border-color:transparent}
+.colname{display:none}
+.mine label{display:block;font-size:13px;color:var(--mute);margin-bottom:8px}
+.mine select{width:100%;margin-top:3px;color:var(--ink)}
+.mine .fixed{font-size:14px;margin-bottom:8px}
+.row.rest .strip,.row.rest .about{opacity:.45}
+.none{padding:50px 0;color:var(--mute)}
+
+.tray,.sec{border:1px solid var(--line);border-radius:5px;padding:12px}
+.tray{margin:16px 0;background:var(--bg2)}
+.secs{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.over{border-color:var(--gold)!important}
+.sec h3,.tray h3{font-size:15px;font-weight:600}
+.sec .ly{font:italic 14px/1.35 var(--serif);color:var(--mute);margin:2px 0 10px;min-height:19px}
+.cards{display:grid;gap:8px;min-height:44px}.tray .cards{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));margin-top:10px}
+.card{display:block;width:100%;text-align:left;padding:6px;background:var(--bg)}
+.sec .card{display:grid;grid-template-columns:104px 1fr;gap:10px;align-items:center}
+.card[draggable=true]{cursor:grab}.card .nm{font-size:14px;display:block;margin-top:4px}.sec .card .nm{margin:0}
+.card small{display:block;color:var(--mute);font-size:13px}.card.film{border-style:dotted}
+
+dialog{width:min(1240px,96vw);max-width:none;max-height:96vh;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:0}
+dialog::backdrop{background:rgba(0,0,0,.76)}
+.dl{display:grid;grid-template-columns:minmax(0,1fr) 300px}
+.big{background:#0c0b0b;display:grid;place-items:center;height:min(62vh,640px)}
+.big img,.big video{width:100%;height:100%;object-fit:contain;min-height:0}
+.left{min-width:0}.side{padding:16px;border-left:1px solid var(--line)}
+.side h2{font-size:18px;padding-right:70px}.side p{margin-top:8px;font-size:14px}.side ul{margin:4px 0 0;padding-left:18px;font-size:14px;color:var(--mute)}
+.side .mine{margin-top:16px}.side textarea{width:100%;min-height:80px;margin-top:3px;resize:vertical}
+.x{position:absolute;right:12px;top:12px;z-index:2}
+.cap{padding:10px 14px 0;display:flex;gap:12px;align-items:center;flex-wrap:wrap}.cap span{flex:1;min-width:200px}
+.takes{display:flex;gap:8px;overflow-x:auto;padding:12px 14px}
+.takes button{flex:0 0 132px;padding:4px;font-size:13px;text-align:left}.takes button[aria-pressed=true]{background:var(--bg2);color:var(--ink);border-color:var(--gold)}
+.takes .t{display:block;margin-top:3px;overflow-wrap:anywhere}
+.try{border-top:1px solid var(--line);padding:12px 14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.try select{max-width:330px;min-width:0}.try .hint{color:var(--mute);font-size:13px;flex-basis:100%}
+.path{font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--mute);overflow-wrap:anywhere;padding:0 14px 12px}
+footer{color:var(--mute);font-size:13px;margin-top:26px;border-top:1px solid var(--line);padding-top:12px}
+[hidden]{display:none!important}
+@media(max-width:980px){
+  .heads{display:none}.row{grid-template-columns:1fr;gap:12px}
+  .colname{display:block;font-size:13px;color:var(--mute);margin-bottom:3px}
+  .row .mine{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row .mine .fixed{align-self:end}
+  .dl{grid-template-columns:1fr}.side{border-left:0;border-top:1px solid var(--line)}.big{height:auto;aspect-ratio:16/9}
+  .x{background:var(--bg)}
+}
+@media(max-width:620px){.page{padding:14px 14px 50px}.strip{grid-template-columns:1fr 1fr}.bar{position:static}.bar .push{margin-left:0}
+  button,select{min-height:40px}}
+</style></head>
+<body><div class="page">
+<h1 id="title"></h1><p class="sum" id="sum"></p>
+<div class="bar">
+  <div role="group" aria-label="View" id="views"><button data-v="list">Scenes</button><button data-v="wall">Song wall</button></div>
+  <div role="group" aria-label="Show" id="filters"></div>
+  <div class="push"><span class="saved" id="saved" role="status"></span><button id="copy">Copy my calls</button></div>
+</div>
+<main id="main"></main>
+<textarea id="copybox" aria-label="Your calls as text" readonly hidden style="width:100%;height:180px;margin-top:12px"></textarea>
+<footer id="foot"></footer>
+</div>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+<audio id="song" preload="none"></audio>
+<script>
+const D = {"title":"Scene shelf example","key":"example-v1","foot":"Pictures from Proof and Moongazing. The stages and states are made up for the example.","stages":[{"id":"set","label":"3D scene"},{"id":"previz","label":"Rough animation"},{"id":"paint","label":"Painted still"},{"id":"motion","label":"Finished motion"}],"song":null,"scenes":[{"id":"porch","title":"Porch at night","line":"She stands on the porch with friends at the rail behind her.","waiting":"you","now":"The painted still is ready to look at.","next":"Animate it once the still is chosen.","flaws":[],"updated":"2026-12-18 12:39","stages":{"set":{"state":"done","media":[{"path":"media/hero-guide.jpg","label":"guide render","video":false,"src":"media/hero-guide.jpg","w":1600,"h":900,"thumb":"thumbs/fdf8ec30dd058b9f.jpg"}]},"previz":{"state":"skip","media":[]},"paint":{"state":"done","media":[{"path":"media/hero-paint.jpg","label":"take 1","video":false,"src":"media/hero-paint.jpg","w":1600,"h":900,"thumb":"thumbs/d5f2859b9eb11c5e.jpg"}]},"motion":{"state":"todo","media":[]},"_extra":{"state":"done","media":[]}},"unlisted":[]},{"id":"piano","title":"Paper piano","line":"A child plays a paper keyboard on the attic floor.","waiting":"active","now":"The rough animation is being made.","next":"Check the fingers against the keys.","flaws":["Left thumb is hidden"],"updated":"2026-12-18 12:38","stages":{"set":{"state":"done","media":[{"path":"media/pair-piano-guide.jpg","label":"guide render","video":false,"src":"media/pair-piano-guide.jpg","w":1200,"h":675,"thumb":"thumbs/e3db98f03d262073.jpg"}]},"previz":{"state":"doing","media":[]},"paint":{"state":"done","approved":true,"media":[{"path":"media/pair-piano-paint.jpg","label":"take 1","video":false,"src":"media/pair-piano-paint.jpg","w":1200,"h":675,"thumb":"thumbs/45cd7f9bf84dd190.jpg"}]},"motion":{"state":"todo","media":[]},"_extra":{"state":"done","media":[]}},"unlisted":[]},{"id":"moon","title":"Touching the moon","line":"She reaches up and touches the painted moon.","waiting":"nobody","now":"Still painted, no animation planned yet.","next":"","flaws":[],"updated":"2026-12-17 10:00","stages":{"set":{"state":"done","media":[{"path":"media/pair-moon-guide.jpg","label":"guide render","video":false,"src":"media/pair-moon-guide.jpg","w":1200,"h":675,"thumb":"thumbs/941ef9b15c01aebd.jpg"}]},"previz":{"state":"todo","media":[]},"paint":{"state":"done","media":[{"path":"media/pair-moon-paint.jpg","label":"take 1","video":false,"src":"media/pair-moon-paint.jpg","w":1200,"h":675,"thumb":"thumbs/ce96a06aca55aeb8.jpg"}]},"motion":{"state":"todo","media":[]},"_extra":{"state":"done","media":[]}},"unlisted":[]}],"built":"2026-12-21 21:29"};
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = x => String(x ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mmss = s => (s = Math.round(s), Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'));
+const S = D.scenes, ST = D.stages, SONG = D.song || null, SEC = SONG?.sections || [];
+const byId = Object.fromEntries(S.map(s => [s.id, s]));
+const CALLS = {'': 'Not decided', use: 'Use it', maybe: 'Maybe', rest: 'Rest it'};
+const WAIT = {you: 'Waiting for you', active: 'Being worked on now', work: 'More work to do', nobody: 'Nothing pending'};
+document.title = D.title; $('#title').textContent = D.title;
+
+/* ---------- saving: serve.py's store when it is there, else this browser */
+const KEY = 'scene-shelf-' + D.key;
+let A = {}, server = false;
+try { A = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+const ans = id => A[id] || {};
+async function save(id, patch) {
+  A[id] = {...ans(id), ...patch, at: new Date().toISOString()};
+  let ok = false;
+  try { localStorage.setItem(KEY, JSON.stringify(A)); ok = true; } catch (e) {}
+  if (server) try {
+    ok = (await fetch(`/_db/${KEY}/calls/${id}`, {method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(A[id])})).ok;
+  } catch (e) { ok = false; }
+  $('#saved').textContent = ok ? (server ? 'Saved to the project' : 'Saved in this browser') : 'Not saved. Copy your calls before closing.';
+}
+async function connect() {
+  if (location.protocol === 'file:') return;
+  try {
+    const r = await fetch('/_db/'); if (!r.ok || !(await r.json()).claudeDbShimServer) return;
+    const d = await (await fetch(`/_db/${KEY}/calls`)).json();
+    server = true;
+    for (const [id, v] of Object.entries(d.docs || {})) if (!A[id] || (v.at || '') >= (A[id].at || '')) A[id] = v;
+    draw();
+  } catch (e) {}
+}
+/* "new" means changed since the last visit, on this browser */
+const SEEN = KEY + '-seen';
+let last = ''; try { last = localStorage.getItem(SEEN) || ''; } catch (e) {}
+const isNew = s => last && s.updated > last;
+addEventListener('pagehide', () => { try { localStorage.setItem(SEEN, D.built); } catch (e) {} });
+
+/* ---------- facts about a scene */
+const inFilm = s => !!s.span;
+const secAt = t => { let k = null; SEC.forEach(x => { if (t >= x.t) k = x; }); return k; };
+const secById = id => SEC.find(x => x.id === id);
+const place = s => inFilm(s) ? secAt(s.span[0])?.id : (ans(s.id).place ?? '');
+const lead = s => { const m = ST.flatMap(st => s.stages[st.id].media); return m.find(x => x.path === ans(s.id).take) || [...ST].reverse().map(st => s.stages[st.id].media[0]).find(Boolean); };
+const fmtDay = u => { const d = new Date(u.replace(' ', 'T')); return isNaN(d) ? u : d.toLocaleDateString(undefined, {day: 'numeric', month: 'short'}) + ', ' + u.slice(11, 16); };
+const FILTERS = [['all', 'All', () => true], ['you', 'Waiting for you', s => s.waiting === 'you'], ['active', 'Being worked on now', s => s.waiting === 'active'], ['work', 'More work to do', s => s.waiting === 'work'],
+  ['loose', 'Not in the film yet', s => !inFilm(s)], ['film', 'In the film', inFilm]];
+let view = 'list', filter = 'all';
+const shown = () => S.filter(FILTERS.find(f => f[0] === filter)[2]).sort((a, b) => (b.updated || '').localeCompare(a.updated || ''));
+
+/* ---------- pieces */
+const pic = m => `<span class="pic"><img src="${esc(m.thumb)}" alt="" loading="lazy">${m.video ? `<span class="play">▶ ${m.dur.toFixed(1)} s</span>` : ''}</span>`;
+function cell(s, st) {
+  const c = s.stages[st.id], m = c.media[0];
+  const word = {done: c.approved ? 'Approved' : 'Done', doing: 'In progress', todo: 'Not yet', skip: 'Not needed'}[c.state];
+  const nm = `<span class="colname">${esc(st.label)}</span>`;
+  if (!m) return `<div>${nm}<div class="hole ${c.state}">${esc(c.note || word)}</div></div>`;
+  return `<button class="cell" data-open="${esc(s.id)}" data-path="${esc(m.path)}" aria-label="${esc(`${s.title}, ${st.label}: ${word}. Open`)}">${nm}${pic(m)}<span class="st ${c.state}">${esc(c.note || word)}${c.media.length > 1 ? `<span class="n">+${c.media.length - 1} more</span>` : ''}</span></button>`;
+}
+function mine(s) {
+  const a = ans(s.id);
+  const where = inFilm(s) ? `<div class="fixed">In the film, ${mmss(s.span[0])} to ${mmss(s.span[1])}</div>`
+    : `<label>Roughly where<select data-set="place" data-id="${esc(s.id)}"><option value="">Anywhere yet</option>${SEC.map(x => `<option value="${esc(x.id)}" ${a.place === x.id ? 'selected' : ''}>${esc(x.label)}${s.suggest === x.id ? ' (suggested)' : ''}</option>`).join('')}</select></label>`;
+  return `<div class="mine"><label>Your call<select data-set="call" data-id="${esc(s.id)}">${Object.entries(CALLS).map(([k, v]) => `<option value="${k}" ${(a.call || '') === k ? 'selected' : ''}>${v}</option>`).join('')}</select></label>${where}</div>`;
+}
+const row = s => `<article class="row ${ans(s.id).call === 'rest' ? 'rest' : ''}">
+  <div class="about"><h2>${esc(s.title)}${isNew(s) ? '<span class="new">updated</span>' : ''}</h2><p class="what">${esc(s.line)}</p>
+  <p class="now ${s.waiting}"><b>${WAIT[s.waiting]}.</b> ${esc(s.now)}</p><p class="when">${esc(fmtDay(s.updated))}${ans(s.id).note ? ', has your note' : ''}</p></div>
+  <div class="strip">${ST.map(st => cell(s, st)).join('')}</div>${mine(s)}</article>`;
+const card = s => { const m = lead(s); return `<button class="card ${inFilm(s) ? 'film' : ''}" data-open="${esc(s.id)}" data-path="${esc(m?.path)}" draggable="${!inFilm(s)}" data-id="${esc(s.id)}">${m ? pic(m) : '<span class="pic"></span>'}<span class="nm">${esc(s.title)}<small>${inFilm(s) ? 'In the film' : CALLS[ans(s.id).call || '']}</small></span></button>`; };
+
+function draw() {
+  const n = f => S.filter(f).length, you = n(s => s.waiting === 'you'), act = n(s => s.waiting === 'active'), work = n(s => s.waiting === 'work'), loose = n(s => !inFilm(s));
+  $('#sum').textContent = `${S.length} scenes. ${you} waiting for you, ${act ? act + ' being worked on now, ' : ''}${work} with more work to do, ${loose} not in the film yet.`;
+  $$('#views button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === view));
+  $('#views').hidden = !SEC.length;
+  $('#filters').innerHTML = FILTERS.filter(([k, , f]) => n(f) || k === filter).map(([k, l, f]) => `<button data-f="${k}" aria-pressed="${k === filter}">${l} ${n(f)}</button>`).join('');
+  const L = shown();
+  document.documentElement.style.setProperty('--n', ST.length);
+  if (!L.length) $('#main').innerHTML = '<p class="none">No scenes here. Choose All to see the rest.</p>';
+  else if (view === 'list') $('#main').innerHTML = `<div class="heads"><span>Scene, newest first</span><div class="strip">${ST.map(s => `<span>${esc(s.label)}</span>`).join('')}</div><span></span></div>` + L.map(row).join('');
+  else {
+    const loose = L.filter(s => !place(s));
+    $('#main').innerHTML = `<section class="tray" data-drop=""><h3>Anywhere yet</h3><div class="cards">${loose.map(card).join('') || '<span class="saved">Drag a scene here to unpin it.</span>'}</div></section><div class="secs">` +
+      SEC.map(x => `<section class="sec" data-drop="${esc(x.id)}"><h3>${esc(x.label)}</h3><p class="ly">${esc(x.words || '')}</p><div class="cards">${L.filter(s => place(s) === x.id).sort((a, b) => (a.span?.[0] ?? 1e9) - (b.span?.[0] ?? 1e9)).map(card).join('')}</div></section>`).join('') + '</div>';
+  }
+}
+
+/* ---------- the big view */
+const dlg = $('#dlg'), song = $('#song'); let cur = null, take = null, trying = false;
+if (SONG) song.src = SONG.src;
+const medias = s => [...ST, {id: '_extra', label: 'Compare'}].flatMap(st => s.stages[st.id].media.map(m => ({...m, stage: st.label})));
+function openScene(id, path) {
+  cur = byId[id]; const M = medias(cur); take = M.find(m => m.path === (path || lead(cur)?.path));
+  drawDlg(); if (!dlg.open) dlg.showModal();
+}
+function drawDlg() {
+  stopTry(); const s = cur, a = ans(s.id), M = medias(s);
+  const lines = SONG ? (s.span ? `<option value="${s.span[0]}">Its place in the film, ${mmss(s.span[0])}</option>` : '') + SEC.map(x => `<optgroup label="${esc(x.label)}"><option value="${x.t}">Start of ${esc(x.label)}</option>${(SONG.lines || []).filter(l => secAt(l.t)?.id === x.id).map(l => `<option value="${l.t}">${esc(l.text)}</option>`).join('')}</optgroup>`).join('') : '';
+  dlg.innerHTML = `<button class="x" data-close>Close</button><div class="dl"><div class="left"><div class="big"></div>
+    <div class="cap"><span id="capt"></span><button id="prefer"></button></div>
+    <div class="takes">${M.map(m => `<button data-take="${esc(m.path)}">${pic(m)}<span class="t">${esc(m.stage)}<br>${esc(m.label || '')}</span></button>`).join('')}</div>
+    ${SONG ? `<div class="try"><button id="try">Play it with the song</button><label>from <select id="from">${lines}</select></label><span class="hint">Only a try-out. It does not place the scene.</span></div>` : ''}
+    <p class="path" id="pth"></p></div>
+    <div class="side"><h2 id="dt">${esc(s.title)}</h2><p>${esc(s.line)}</p><p class="now ${s.waiting}"><b>${WAIT[s.waiting]}.</b> ${esc(s.now)}</p>
+    ${s.next ? `<p>Next: ${esc(s.next)}</p>` : ''}${s.flaws?.length ? `<p>Known faults</p><ul>${s.flaws.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}
+    ${s.unlisted?.length ? `<p>${s.unlisted.length} newer file${s.unlisted.length > 1 ? 's' : ''} on disk not shown here.</p>` : ''}
+    ${mine(s)}<div class="mine"><label>Note<textarea data-set="note" data-id="${esc(s.id)}">${esc(a.note)}</textarea></label></div></div></div>`;
+  const f = $('#from'); if (f && !s.span) { const p = secById(place(s) || s.suggest); if (p) f.value = p.t; }
+  showTake();
+}
+function showTake() {
+  stopTry(); const m = take, big = $('.big', dlg); if (!m) { big.innerHTML = '<span class="saved">Nothing rendered yet</span>'; $('#prefer').hidden = true; return; }
+  big.innerHTML = m.video ? `<video src="${esc(m.src)}" poster="${esc(m.thumb)}" controls loop playsinline></video>` : `<img src="${esc(m.src)}" alt="${esc(cur.title + ', ' + m.stage)}">`;
+  $('#capt').textContent = [m.stage, m.label].filter(Boolean).join(': ');
+  $('#pth').textContent = m.path;
+  const p = $('#prefer'); p.hidden = m.stage === 'Compare'; const on = ans(cur.id).take === m.path; p.setAttribute('aria-pressed', on); p.textContent = on ? 'My preferred take' : 'Prefer this take';
+  $$('[data-take]', dlg).forEach(b => b.setAttribute('aria-pressed', b.dataset.take === m.path));
+}
+function stopTry() { trying = false; song.pause(); const v = $('video', dlg); if (v) { v.pause(); v.muted = false; } const b = $('#try'); if (b) b.textContent = 'Play it with the song'; }
+async function startTry() {
+  const v = $('video', dlg); trying = true; $('#try').textContent = 'Stop';
+  try {
+    song.currentTime = +$('#from').value;
+    if (v) { v.muted = true; v.currentTime = 0; }
+    await Promise.all([song.play(), v?.play()]);
+  } catch (e) { if (trying) { stopTry(); $('.hint', dlg).textContent = 'The song would not play here.'; } }
+}
+song.addEventListener('ended', stopTry);
+function closeDlg() {
+  stopTry(); dlg.close(); const id = cur?.id; dlg.innerHTML = ''; draw();
+  $(`[data-open="${CSS.escape(id)}"]`)?.focus({preventScroll: true});
+}
+dlg.addEventListener('cancel', e => { e.preventDefault(); closeDlg(); });
+dlg.addEventListener('close', () => { if (dlg.innerHTML) closeDlg(); });
+
+/* ---------- events */
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (e.target === dlg) return closeDlg(); if (!b) return;
+  if (b.dataset.v) { view = b.dataset.v; draw(); }
+  else if (b.dataset.f) { filter = b.dataset.f; draw(); $(`[data-f="${filter}"]`).focus(); }
+  else if (b.dataset.open) openScene(b.dataset.open, b.dataset.path);
+  else if ('close' in b.dataset) closeDlg();
+  else if (b.dataset.take) { take = medias(cur).find(m => m.path === b.dataset.take); showTake(); }
+  else if (b.id === 'prefer') { save(cur.id, {take: ans(cur.id).take === take.path ? '' : take.path}); showTake(); }
+  else if (b.id === 'try') trying ? stopTry() : startTry();
+  else if (b.id === 'copy') copyCalls();
+});
+document.addEventListener('change', e => {
+  const t = e.target; if (t.id === 'from' && trying) return startTry();
+  if (!t.dataset.set) return; save(t.dataset.id, {[t.dataset.set]: t.value});
+  if (t.dataset.set === 'call') t.closest('.row')?.classList.toggle('rest', t.value === 'rest');
+});
+let typing; document.addEventListener('input', e => { const t = e.target; if (t.dataset.set !== 'note') return; const id = t.dataset.id, note = t.value; clearTimeout(typing); typing = setTimeout(() => save(id, {note}), 400); });
+dlg.addEventListener('keydown', e => {
+  if (!['ArrowLeft', 'ArrowRight'].includes(e.key) || /SELECT|TEXTAREA|VIDEO/.test(e.target.tagName) || !take) return;
+  const M = medias(cur), i = M.findIndex(m => m.path === take.path) + (e.key === 'ArrowRight' ? 1 : -1); if (M[i]) { take = M[i]; showTake(); }
+});
+let drag = null;
+document.addEventListener('dragstart', e => { const c = e.target.closest?.('.card'); if (!c) return; drag = c.dataset.id; e.dataTransfer.setData('text/plain', drag); e.dataTransfer.effectAllowed = 'move'; });
+document.addEventListener('dragend', () => { drag = null; $$('.over').forEach(x => x.classList.remove('over')); });
+document.addEventListener('dragover', e => { const z = e.target.closest?.('[data-drop]'); if (!drag) return; $$('.over').forEach(x => x !== z && x.classList.remove('over')); if (z) { e.preventDefault(); z.classList.add('over'); } });
+document.addEventListener('drop', e => { const z = e.target.closest?.('[data-drop]'); if (!z || !drag) return; e.preventDefault(); save(drag, {place: z.dataset.drop}); drag = null; draw(); });
+
+function callsText() {
+  const out = [];
+  for (const s of S) { const a = ans(s.id), bits = [];
+    if (a.call) bits.push(CALLS[a.call]); if (a.place && !inFilm(s)) bits.push('roughly: ' + (secById(a.place)?.label || a.place));
+    if (a.take) bits.push('prefer ' + a.take); if (a.note?.trim()) bits.push('note: ' + a.note.trim());
+    if (bits.length) out.push(`- ${s.title} [${s.id}]: ${bits.join('; ')}`); }
+  return out.length ? `${D.title}: my calls (${out.length} of ${S.length} scenes)\n${out.join('\n')}` : '';
+}
+async function copyCalls() {
+  const t = callsText(), box = $('#copybox'); if (!t) { $('#saved').textContent = 'No calls to copy yet.'; return; }
+  try { await navigator.clipboard.writeText(t); box.hidden = true; $('#saved').textContent = 'Copied'; }
+  catch (e) { box.hidden = false; box.value = t; box.focus(); box.select(); $('#saved').textContent = 'Press Ctrl+C to copy the text below.'; }
+}
+$('#foot').textContent = `Built ${D.built}. ${D.foot || ''}`;
+draw(); connect();
+</script></body></html>

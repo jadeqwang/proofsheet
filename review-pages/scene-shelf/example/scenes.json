@@ -1,0 +1,22 @@
+{
+ "title": "Scene shelf example",
+ "key": "example-v1",
+ "root": ".",
+ "foot": "Pictures from Proof and Moongazing. The stages and states are made up for the example.",
+ "stages": [{"id": "set", "label": "3D scene"}, {"id": "previz", "label": "Rough animation"}, {"id": "paint", "label": "Painted still"}, {"id": "motion", "label": "Finished motion"}],
+ "song": null,
+ "scenes": [
+  {"id": "porch", "title": "Porch at night", "line": "She stands on the porch with friends at the rail behind her.",
+   "waiting": "you", "now": "The painted still is ready to look at.", "next": "Animate it once the still is chosen.", "flaws": [],
+   "updated": "2026-12-18 12:39",
+   "stages": {"set": {"state": "done", "media": [{"path": "media/hero-guide.jpg", "label": "guide render"}]}, "previz": {"state": "skip"}, "paint": {"state": "done", "media": [{"path": "media/hero-paint.jpg", "label": "take 1"}]}, "motion": {"state": "todo"}}},
+  {"id": "piano", "title": "Paper piano", "line": "A child plays a paper keyboard on the attic floor.",
+   "waiting": "active", "now": "The rough animation is being made.", "next": "Check the fingers against the keys.", "flaws": ["Left thumb is hidden"],
+   "updated": "2026-12-18 12:38",
+   "stages": {"set": {"state": "done", "media": [{"path": "media/pair-piano-guide.jpg", "label": "guide render"}]}, "previz": {"state": "doing"}, "paint": {"state": "done", "approved": true, "media": [{"path": "media/pair-piano-paint.jpg", "label": "take 1"}]}, "motion": {"state": "todo"}}},
+  {"id": "moon", "title": "Touching the moon", "line": "She reaches up and touches the painted moon.",
+   "waiting": "nobody", "now": "Still painted, no animation planned yet.", "next": "", "flaws": [],
+   "updated": "2026-12-17 10:00",
+   "stages": {"set": {"state": "done", "media": [{"path": "media/pair-moon-guide.jpg", "label": "guide render"}]}, "previz": {"state": "todo"}, "paint": {"state": "done", "media": [{"path": "media/pair-moon-paint.jpg", "label": "take 1"}]}, "motion": {"state": "todo"}}}
+ ]
+}

@@ -56,6 +56,7 @@ more generic, improve the toolkit copy too, so the next project starts from the 
 | Sticky song-follow player bar for any page | `review-pages/decisions-page/tools/pages/songfollow.*` |
 | Timestamp note player (watch film, note at m:ss) | `review-pages/timestamp-notes-player/` (holdfire page; chaosmonkey `notes_page.py` generator) |
 | Keyframe player (stills/clips against song clock) | `review-pages/keyframe-player/` (proof r5 builder + trimmed template) |
+| Scene shelf: every scene by stage, loose placement by song section, before a timeline exists | `review-pages/scene-shelf/` |
 | Mark points on video frames | `review-pages/markpoints/` |
 | A/B shot / lip-sync / cut / take-verdict review pages | `review-pages/` (ab-sync-player, cut-review-page, lipsync-picker, take-verdict-gallery, clip-review) |
 | Song timing: beats, ASR, forced alignment, timing.json | `audio/timing/` (halys chain, README has run order); Mandarin & variants in `audio/timing-extras/`, `audio/mandarin-english/`, `audio/timing-lite/` |
