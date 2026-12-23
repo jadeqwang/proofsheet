@@ -7,7 +7,7 @@
   --serif:Georgia,"Times New Roman",serif;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
-button,select,textarea{font:inherit;color:inherit;background:var(--bg2);border:1px solid var(--line);border-radius:4px;padding:6px 10px}
+button,select,textarea,input{font:inherit;color:inherit;background:var(--bg2);border:1px solid var(--line);border-radius:4px;padding:6px 10px}
 button{cursor:pointer}button:hover{border-color:var(--mute)}
 button[aria-pressed=true]{background:var(--ink);color:#1b1a19;border-color:var(--ink)}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
@@ -52,7 +52,13 @@ button.cell:hover .pic{outline:2px solid var(--mute)}
 .cards{display:grid;gap:8px;min-height:44px}.tray .cards{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));margin-top:10px}
 .card{display:block;width:100%;text-align:left;padding:6px;background:var(--bg)}
 .sec .card{display:grid;grid-template-columns:104px 1fr;gap:10px;align-items:center}
-.card[draggable=true]{cursor:grab}.card .nm{font-size:14px;display:block;margin-top:4px}.sec .card .nm{margin:0}
+.card.movable{cursor:grab}.lifted{opacity:.35}
+.card.insb{box-shadow:0 -6px 0 -2px var(--gold)}.card.insa{box-shadow:0 6px 0 -2px var(--gold)}
+.tray .card.insb{box-shadow:-6px 0 0 -2px var(--gold)}.tray .card.insa{box-shadow:6px 0 0 -2px var(--gold)}
+.unorder{font-size:13px;padding:2px 8px;margin:0 0 8px}.landed{border-color:var(--gold)}
+.ghost{position:fixed;left:0;top:0;z-index:20;pointer-events:none;border:0;padding:0;opacity:.92;box-shadow:0 8px 24px rgba(0,0,0,.6)}
+.dragging,.dragging *{cursor:grabbing!important;user-select:none}
+.card .nm{font-size:14px;display:block;margin-top:4px}.sec .card .nm{margin:0}
 .card small{display:block;color:var(--mute);font-size:13px}.card.film{border-style:dotted}
 
 dialog{width:min(1240px,96vw);max-width:none;max-height:96vh;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:0}
@@ -71,6 +77,13 @@ dialog::backdrop{background:rgba(0,0,0,.76)}
 .try{border-top:1px solid var(--line);padding:12px 14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .try select{max-width:330px;min-width:0}.try .hint{color:var(--mute);font-size:13px;flex-basis:100%}
 .path{font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--mute);overflow-wrap:anywhere;padding:0 14px 12px}
+button.pin{white-space:nowrap}button.pin[aria-pressed=true]{background:var(--bg2);color:var(--gold);border-color:var(--gold)}
+.about .pin{margin-top:8px;font-size:13px;padding:3px 9px}.about .also{color:var(--mute);font-size:13px;margin-left:8px}
+.star{position:absolute;right:5px;top:5px;background:rgba(0,0,0,.72);color:var(--gold);border-radius:3px;padding:0 5px;font-size:14px;line-height:20px}
+.pins h2{font-size:17px;font-weight:600;margin:20px 0 10px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:18px}
+.pcard{min-width:0}.pcard .nm{display:block;margin-top:5px;font-weight:600}.pcard small{display:block;color:var(--mute);font-size:13px;overflow-wrap:anywhere}
+.pcard .hole{overflow-wrap:anywhere}.pcard .act{display:flex;gap:6px;margin-top:8px}.pcard input{flex:1;min-width:0}.pcard.off>:not(.act){opacity:.45}
 footer{color:var(--mute);font-size:13px;margin-top:26px;border-top:1px solid var(--line);padding-top:12px}
 [hidden]{display:none!important}
 @media(max-width:980px){
@@ -81,12 +94,12 @@ footer{color:var(--mute);font-size:13px;margin-top:26px;border-top:1px solid var
   .x{background:var(--bg)}
 }
 @media(max-width:620px){.page{padding:14px 14px 50px}.strip{grid-template-columns:1fr 1fr}.bar{position:static}.bar .push{margin-left:0}
-  button,select{min-height:40px}}
+  button,select,input{min-height:40px}.about .pin{padding:3px 12px}}
 </style></head>
 <body><div class="page">
 <h1 id="title"></h1><p class="sum" id="sum"></p>
 <div class="bar">
-  <div role="group" aria-label="View" id="views"><button data-v="list">Scenes</button><button data-v="wall">Song wall</button></div>
+  <div role="group" aria-label="View" id="views"><button data-v="list">Scenes</button><button data-v="wall">Song wall</button><button data-v="pins">★ Pinned <span id="pinn"></span></button></div>
   <div role="group" aria-label="Show" id="filters"></div>
   <div class="push"><span class="saved" id="saved" role="status"></span><button id="copy">Copy my calls</button></div>
 </div>
@@ -141,7 +154,12 @@ addEventListener('pagehide', () => { try { localStorage.setItem(SEEN, D.built); 
 const inFilm = s => !!s.span;
 const secAt = t => { let k = null; SEC.forEach(x => { if (t >= x.t) k = x; }); return k; };
 const secById = id => SEC.find(x => x.id === id);
-const place = s => inFilm(s) ? secAt(s.span[0])?.id : (ans(s.id).place ?? '');
+const filmSec = s => inFilm(s) ? secAt(s.span[0])?.id ?? '' : null;
+/* where she would move a scene that is already in the film: a suggestion, kept apart from "place"; null means leave it */
+const movedTo = s => { const m = ans(s.id).move; return inFilm(s) && m != null && m !== filmSec(s) ? m : null; };
+const place = s => inFilm(s) ? movedTo(s) ?? filmSec(s) : (ans(s.id).place ?? '');
+const secName = id => id ? secById(id)?.label || id : 'Anywhere yet';
+const moveNote = s => movedTo(s) == null ? '' : `You'd move it: ${secName(filmSec(s))} to ${secName(movedTo(s))}`;
 const lead = s => { const m = ST.flatMap(st => s.stages[st.id].media); return m.find(x => x.path === ans(s.id).take) || [...ST].reverse().map(st => s.stages[st.id].media[0]).find(Boolean); };
 const fmtDay = u => { const d = new Date(u.replace(' ', 'T')); return isNaN(d) ? u : d.toLocaleDateString(undefined, {day: 'numeric', month: 'short'}) + ', ' + u.slice(11, 16); };
 const FILTERS = [['all', 'All', () => true], ['you', 'Waiting for you', s => s.waiting === 'you'], ['active', 'Being worked on now', s => s.waiting === 'active'], ['work', 'More work to do', s => s.waiting === 'work'],
@@ -149,58 +167,102 @@ const FILTERS = [['all', 'All', () => true], ['you', 'Waiting for you', s => s.w
 let view = 'list', filter = 'all';
 const shown = () => S.filter(FILTERS.find(f => f[0] === filter)[2]).sort((a, b) => (b.updated || '').localeCompare(a.updated || ''));
 
+/* ---------- pins: single takes she likes, kept under their scene as pins[path] = {on, at, note, title, label}.
+   Nothing to do with a call, a place or a preferred take. title and label are for when the file has gone from the shelf. */
+const pinOf = (id, path) => ans(id).pins?.[path] || {};
+const pinsIn = id => Object.entries(ans(id).pins || {}).filter(([, p]) => p.on).map(([path, p]) => ({...p, id, path}));
+const allPins = () => Object.keys(A).flatMap(pinsIn).map(p => ({...p, s: byId[p.id], m: byId[p.id] && medias(byId[p.id]).find(m => m.path === p.path)}))
+  .sort((a, b) => (b.at || '').localeCompare(a.at || ''));
+const setPin = (id, path, patch) => save(id, {pins: {...ans(id).pins, [path]: {...pinOf(id, path), ...patch}}});
+const takeName = m => [m.stage, m.label].filter(Boolean).join(': ');
+const pinPlace = s => !s ? '' : inFilm(s) ? `Scene is in the film, ${mmss(s.span[0])} to ${mmss(s.span[1])}` : ans(s.id).place ? 'Not in the film. Roughly: ' + (secById(ans(s.id).place)?.label || ans(s.id).place) : '';
+const pinBtn = (id, path, what) => `<button class="pin" data-pin="${esc(path)}" data-id="${esc(id)}" data-what="${esc(what)}"></button>`;
+function togglePin(id, path) {
+  const m = byId[id] && medias(byId[id]).find(m => m.path === path), on = !pinOf(id, path).on;
+  setPin(id, path, {on, ...(on && {at: new Date().toISOString()}), ...(m && {title: byId[id].title, label: takeName(m)})}); syncPins();
+}
+function syncPins() {
+  $('#pinn').textContent = allPins().length;
+  $$('[data-pin]').forEach(b => { const on = !!pinOf(b.dataset.id, b.dataset.pin).on; b.setAttribute('aria-pressed', on);
+    b.textContent = on ? '★ Pinned' : '☆ Pin'; b.setAttribute('aria-label', `${on ? 'Pinned' : 'Pin'}: ${b.dataset.what}`); b.closest('.pcard')?.classList.toggle('off', !on); });
+  $$('.star').forEach(x => { const on = !!pinOf(x.dataset.sid, x.dataset.star).on, b = x.closest('button[aria-label]'); x.hidden = !on;
+    if (b) b.setAttribute('aria-label', b.getAttribute('aria-label').replace(/, pinned$/, '') + (on ? ', pinned' : '')); });
+  $$('[data-also]').forEach(x => { const s = byId[x.dataset.also], n = pinsIn(s.id).filter(p => p.path !== lead(s)?.path).length; x.textContent = n ? `${n} other${n > 1 ? 's' : ''} pinned` : ''; });
+}
+function pinCard(p) {
+  const title = p.s?.title || p.title || p.id, what = (p.m ? takeName(p.m) : p.label) || '';
+  const body = p.m ? `<button class="cell" data-open="${esc(p.id)}" data-path="${esc(p.path)}">${pic(p.m)}<span class="nm">${esc(title)}</span><small>${esc(what)}</small><small>${p.m.video ? `Clip, ${p.m.dur.toFixed(1)} s` : 'Still'}. ${esc(pinPlace(p.s) || 'Not in the film')}</small></button>`
+    : `<div class="hole">This file is no longer on the shelf</div><span class="nm">${esc(title)}</span><small>${esc(what)}</small><small>${esc(p.path)}</small>${pinPlace(p.s) ? `<small>${esc(pinPlace(p.s))}</small>` : ''}`;
+  const full = title + (what ? ', ' + what : '');
+  return `<article class="pcard">${body}<div class="act">${pinBtn(p.id, p.path, full)}<input data-pinnote="${esc(p.path)}" data-id="${esc(p.id)}" value="${esc(p.note)}" placeholder="Note, if you like" aria-label="${esc('Note on ' + full)}"></div></article>`;
+}
+function pinsView() {
+  const P = allPins(), part = (h, L) => L.length ? `<h2>${h}</h2><div class="pgrid">${L.map(pinCard).join('')}</div>` : '';
+  return P.length ? `<div class="pins">${part('No place yet', P.filter(p => !pinPlace(p.s)))}${part('Has a place', P.filter(p => pinPlace(p.s)))}</div>`
+    : '<p class="none">Nothing pinned yet. Choose Pin on a scene, or open any picture and pin that exact take.</p>';
+}
+
 /* ---------- pieces */
-const pic = m => `<span class="pic"><img src="${esc(m.thumb)}" alt="" loading="lazy">${m.video ? `<span class="play">▶ ${m.dur.toFixed(1)} s</span>` : ''}</span>`;
+const pic = (m, sid) => `<span class="pic"><img src="${esc(m.thumb)}" alt="" loading="lazy">${m.video ? `<span class="play">▶ ${m.dur.toFixed(1)} s</span>` : ''}${sid ? `<span class="star" data-star="${esc(m.path)}" data-sid="${esc(sid)}" role="img" aria-label="Pinned" hidden>★</span>` : ''}</span>`;
 function cell(s, st) {
   const c = s.stages[st.id], m = c.media[0];
   const word = {done: c.approved ? 'Approved' : 'Done', doing: 'In progress', todo: 'Not yet', skip: 'Not needed'}[c.state];
   const nm = `<span class="colname">${esc(st.label)}</span>`;
   if (!m) return `<div>${nm}<div class="hole ${c.state}">${esc(c.note || word)}</div></div>`;
-  return `<button class="cell" data-open="${esc(s.id)}" data-path="${esc(m.path)}" aria-label="${esc(`${s.title}, ${st.label}: ${word}. Open`)}">${nm}${pic(m)}<span class="st ${c.state}">${esc(c.note || word)}${c.media.length > 1 ? `<span class="n">+${c.media.length - 1} more</span>` : ''}</span></button>`;
+  return `<button class="cell" data-open="${esc(s.id)}" data-path="${esc(m.path)}" aria-label="${esc(`${s.title}, ${st.label}: ${word}. Open`)}">${nm}${pic(m, s.id)}<span class="st ${c.state}">${esc(c.note || word)}${c.media.length > 1 ? `<span class="n">+${c.media.length - 1} more</span>` : ''}</span></button>`;
 }
 function mine(s) {
   const a = ans(s.id);
-  const where = inFilm(s) ? `<div class="fixed">In the film, ${mmss(s.span[0])} to ${mmss(s.span[1])}</div>`
+  const where = inFilm(s) ? `<div class="fixed">In the film, ${mmss(s.span[0])} to ${mmss(s.span[1])}${moveNote(s) ? `<br>${esc(moveNote(s))}` : ''}</div>`
     : `<label>Roughly where<select data-set="place" data-id="${esc(s.id)}"><option value="">Anywhere yet</option>${SEC.map(x => `<option value="${esc(x.id)}" ${a.place === x.id ? 'selected' : ''}>${esc(x.label)}${s.suggest === x.id ? ' (suggested)' : ''}</option>`).join('')}</select></label>`;
   return `<div class="mine"><label>Your call<select data-set="call" data-id="${esc(s.id)}">${Object.entries(CALLS).map(([k, v]) => `<option value="${k}" ${(a.call || '') === k ? 'selected' : ''}>${v}</option>`).join('')}</select></label>${where}</div>`;
 }
 const row = s => `<article class="row ${ans(s.id).call === 'rest' ? 'rest' : ''}">
   <div class="about"><h2>${esc(s.title)}${isNew(s) ? '<span class="new">updated</span>' : ''}</h2><p class="what">${esc(s.line)}</p>
-  <p class="now ${s.waiting}"><b>${WAIT[s.waiting]}.</b> ${esc(s.now)}</p><p class="when">${esc(fmtDay(s.updated))}${ans(s.id).note ? ', has your note' : ''}</p></div>
+  <p class="now ${s.waiting}"><b>${WAIT[s.waiting]}.</b> ${esc(s.now)}</p><p class="when">${esc(fmtDay(s.updated))}${ans(s.id).note ? ', has your note' : ''}</p>${lead(s) ? pinBtn(s.id, lead(s).path, `${s.title}, ${takeName(medias(s).find(m => m.path === lead(s).path))}`) : ''}<span class="also" data-also="${esc(s.id)}"></span></div>
   <div class="strip">${ST.map(st => cell(s, st)).join('')}</div>${mine(s)}</article>`;
-const card = s => { const m = lead(s); return `<button class="card ${inFilm(s) ? 'film' : ''}" data-open="${esc(s.id)}" data-path="${esc(m?.path)}" draggable="${!inFilm(s)}" data-id="${esc(s.id)}">${m ? pic(m) : '<span class="pic"></span>'}<span class="nm">${esc(s.title)}<small>${inFilm(s) ? 'In the film' : CALLS[ans(s.id).call || '']}</small></span></button>`; };
+const card = s => { const m = lead(s); return `<button class="card movable ${inFilm(s) ? 'film' : ''}" data-open="${esc(s.id)}" data-path="${esc(m?.path)}" data-id="${esc(s.id)}">${m ? pic(m, s.id) : '<span class="pic"></span>'}<span class="nm">${esc(s.title)}<small>${inFilm(s) ? movedTo(s) == null ? 'In the film' : esc(`In the film at ${secName(filmSec(s))}. Your move.`) : CALLS[ans(s.id).call || '']}</small></span></button>`; };
 
+const wallT = s => inFilm(s) && movedTo(s) == null ? s.span[0] : 1e9;
+/* card order inside one section, set by dragging: order = {in: section id, n}. It lapses when the scene changes section.
+   Scenes without one follow the ordered ones, in the usual order (film time, then newest). */
+const ordered = s => { const o = ans(s.id).order; return !!o && o.in === (place(s) || ''); };
+const inSec = (L, id) => { const M = L.filter(s => (place(s) || '') === id).sort((a, b) => (b.updated || '').localeCompare(a.updated || '')).sort((a, b) => id ? wallT(a) - wallT(b) : 0);
+  return [...M.filter(ordered).sort((a, b) => ans(a.id).order.n - ans(b.id).order.n), ...M.filter(s => !ordered(s))]; };
+const unorderBtn = id => S.some(s => (place(s) || '') === id && ordered(s)) ? `<button class="unorder" data-unorder="${esc(id)}">Clear my order</button>` : '';
 function draw() {
   const n = f => S.filter(f).length, you = n(s => s.waiting === 'you'), act = n(s => s.waiting === 'active'), work = n(s => s.waiting === 'work'), loose = n(s => !inFilm(s));
   $('#sum').textContent = `${S.length} scenes. ${you} waiting for you, ${act ? act + ' being worked on now, ' : ''}${work} with more work to do, ${loose} not in the film yet.`;
   $$('#views button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === view));
-  $('#views').hidden = !SEC.length;
+  $('[data-v=wall]').hidden = !SEC.length; $('#filters').hidden = view === 'pins';
   $('#filters').innerHTML = FILTERS.filter(([k, , f]) => n(f) || k === filter).map(([k, l, f]) => `<button data-f="${k}" aria-pressed="${k === filter}">${l} ${n(f)}</button>`).join('');
   const L = shown();
   document.documentElement.style.setProperty('--n', ST.length);
-  if (!L.length) $('#main').innerHTML = '<p class="none">No scenes here. Choose All to see the rest.</p>';
+  if (view === 'pins') $('#main').innerHTML = pinsView();
+  else if (!L.length) $('#main').innerHTML = '<p class="none">No scenes here. Choose All to see the rest.</p>';
   else if (view === 'list') $('#main').innerHTML = `<div class="heads"><span>Scene, newest first</span><div class="strip">${ST.map(s => `<span>${esc(s.label)}</span>`).join('')}</div><span></span></div>` + L.map(row).join('');
   else {
-    const loose = L.filter(s => !place(s));
-    $('#main').innerHTML = `<section class="tray" data-drop=""><h3>Anywhere yet</h3><div class="cards">${loose.map(card).join('') || '<span class="saved">Drag a scene here to unpin it.</span>'}</div></section><div class="secs">` +
-      SEC.map(x => `<section class="sec" data-drop="${esc(x.id)}"><h3>${esc(x.label)}</h3><p class="ly">${esc(x.words || '')}</p><div class="cards">${L.filter(s => place(s) === x.id).sort((a, b) => (a.span?.[0] ?? 1e9) - (b.span?.[0] ?? 1e9)).map(card).join('')}</div></section>`).join('') + '</div>';
+    const loose = inSec(L, '');
+    $('#main').innerHTML = `<section class="tray" data-drop=""><h3>Anywhere yet</h3>${unorderBtn('')}<div class="cards">${loose.map(card).join('') || '<span class="saved">Drag a scene here to take it out of its section.</span>'}</div></section><div class="secs">` +
+      SEC.map(x => `<section class="sec" data-drop="${esc(x.id)}"><h3>${esc(x.label)}</h3><p class="ly">${esc(x.words || '')}</p>${unorderBtn(x.id)}<div class="cards">${inSec(L, x.id).map(card).join('')}</div></section>`).join('') + '</div>';
   }
+  syncPins();
 }
 
 /* ---------- the big view */
-const dlg = $('#dlg'), song = $('#song'); let cur = null, take = null, trying = false;
+const dlg = $('#dlg'), song = $('#song'); let cur = null, take = null, from = null, trying = false;
 if (SONG) song.src = SONG.src;
 const medias = s => [...ST, {id: '_extra', label: 'Compare'}].flatMap(st => s.stages[st.id].media.map(m => ({...m, stage: st.label})));
 function openScene(id, path) {
-  cur = byId[id]; const M = medias(cur); take = M.find(m => m.path === (path || lead(cur)?.path));
+  cur = byId[id]; from = path; const M = medias(cur); take = M.find(m => m.path === (path || lead(cur)?.path));
   drawDlg(); if (!dlg.open) dlg.showModal();
 }
 function drawDlg() {
   stopTry(); const s = cur, a = ans(s.id), M = medias(s);
   const lines = SONG ? (s.span ? `<option value="${s.span[0]}">Its place in the film, ${mmss(s.span[0])}</option>` : '') + SEC.map(x => `<optgroup label="${esc(x.label)}"><option value="${x.t}">Start of ${esc(x.label)}</option>${(SONG.lines || []).filter(l => secAt(l.t)?.id === x.id).map(l => `<option value="${l.t}">${esc(l.text)}</option>`).join('')}</optgroup>`).join('') : '';
   dlg.innerHTML = `<button class="x" data-close>Close</button><div class="dl"><div class="left"><div class="big"></div>
-    <div class="cap"><span id="capt"></span><button id="prefer"></button></div>
-    <div class="takes">${M.map(m => `<button data-take="${esc(m.path)}">${pic(m)}<span class="t">${esc(m.stage)}<br>${esc(m.label || '')}</span></button>`).join('')}</div>
+    <div class="cap"><span id="capt"></span><button id="prefer"></button><button class="pin" id="pinhere"></button></div>
+    <div class="takes">${M.map(m => `<button data-take="${esc(m.path)}">${pic(m, s.id)}<span class="t">${esc(m.stage)}<br>${esc(m.label || '')}</span></button>`).join('')}</div>
     ${SONG ? `<div class="try"><button id="try">Play it with the song</button><label>from <select id="from">${lines}</select></label><span class="hint">Only a try-out. It does not place the scene.</span></div>` : ''}
     <p class="path" id="pth"></p></div>
     <div class="side"><h2 id="dt">${esc(s.title)}</h2><p>${esc(s.line)}</p><p class="now ${s.waiting}"><b>${WAIT[s.waiting]}.</b> ${esc(s.now)}</p>
@@ -211,9 +273,10 @@ function drawDlg() {
   showTake();
 }
 function showTake() {
-  stopTry(); const m = take, big = $('.big', dlg); if (!m) { big.innerHTML = '<span class="saved">Nothing rendered yet</span>'; $('#prefer').hidden = true; return; }
+  stopTry(); const m = take, big = $('.big', dlg); if (!m) { big.innerHTML = '<span class="saved">Nothing rendered yet</span>'; $('#prefer').hidden = $('#pinhere').hidden = true; return; }
   big.innerHTML = m.video ? `<video src="${esc(m.src)}" poster="${esc(m.thumb)}" controls loop playsinline></video>` : `<img src="${esc(m.src)}" alt="${esc(cur.title + ', ' + m.stage)}">`;
-  $('#capt').textContent = [m.stage, m.label].filter(Boolean).join(': ');
+  $('#capt').textContent = takeName(m);
+  Object.assign($('#pinhere').dataset, {id: cur.id, pin: m.path, what: `${cur.title}, ${takeName(m)}`}); syncPins();
   $('#pth').textContent = m.path;
   const p = $('#prefer'); p.hidden = m.stage === 'Compare'; const on = ans(cur.id).take === m.path; p.setAttribute('aria-pressed', on); p.textContent = on ? 'My preferred take' : 'Prefer this take';
   $$('[data-take]', dlg).forEach(b => b.setAttribute('aria-pressed', b.dataset.take === m.path));
@@ -230,7 +293,8 @@ async function startTry() {
 song.addEventListener('ended', stopTry);
 function closeDlg() {
   stopTry(); dlg.close(); const id = cur?.id; dlg.innerHTML = ''; draw();
-  $(`[data-open="${CSS.escape(id)}"]`)?.focus({preventScroll: true});
+  const o = $$('[data-open]').filter(b => b.dataset.open === id);
+  (o.find(b => b.dataset.path === from) || o[0] || $(`[data-v="${view}"]`)).focus({preventScroll: true});
 }
 dlg.addEventListener('cancel', e => { e.preventDefault(); closeDlg(); });
 dlg.addEventListener('close', () => { if (dlg.innerHTML) closeDlg(); });
@@ -238,7 +302,9 @@ dlg.addEventListener('close', () => { if (dlg.innerHTML) closeDlg(); });
 /* ---------- events */
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (e.target === dlg) return closeDlg(); if (!b) return;
-  if (b.dataset.v) { view = b.dataset.v; draw(); }
+  if (b.dataset.pin) togglePin(b.dataset.id, b.dataset.pin);
+  else if ('unorder' in b.dataset) { S.filter(s => (place(s) || '') === b.dataset.unorder && ans(s.id).order).forEach(s => save(s.id, {order: null})); draw(); }
+  else if (b.dataset.v) { view = b.dataset.v; draw(); }
   else if (b.dataset.f) { filter = b.dataset.f; draw(); $(`[data-f="${filter}"]`).focus(); }
   else if (b.dataset.open) openScene(b.dataset.open, b.dataset.path);
   else if ('close' in b.dataset) closeDlg();
@@ -249,27 +315,84 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('change', e => {
   const t = e.target; if (t.id === 'from' && trying) return startTry();
+  if (t.dataset.pinnote) return setPin(t.dataset.id, t.dataset.pinnote, {note: t.value});
   if (!t.dataset.set) return; save(t.dataset.id, {[t.dataset.set]: t.value});
   if (t.dataset.set === 'call') t.closest('.row')?.classList.toggle('rest', t.value === 'rest');
 });
-let typing; document.addEventListener('input', e => { const t = e.target; if (t.dataset.set !== 'note') return; const id = t.dataset.id, note = t.value; clearTimeout(typing); typing = setTimeout(() => save(id, {note}), 400); });
+let typing; document.addEventListener('input', e => { const t = e.target; if (t.dataset.pinnote) { clearTimeout(typing); typing = setTimeout(() => setPin(t.dataset.id, t.dataset.pinnote, {note: t.value}), 400); return; } if (t.dataset.set !== 'note') return; const id = t.dataset.id, note = t.value; clearTimeout(typing); typing = setTimeout(() => save(id, {note}), 400); });
 dlg.addEventListener('keydown', e => {
   if (!['ArrowLeft', 'ArrowRight'].includes(e.key) || /SELECT|TEXTAREA|VIDEO/.test(e.target.tagName) || !take) return;
   const M = medias(cur), i = M.findIndex(m => m.path === take.path) + (e.key === 'ArrowRight' ? 1 : -1); if (M[i]) { take = M[i]; showTake(); }
 });
-let drag = null;
-document.addEventListener('dragstart', e => { const c = e.target.closest?.('.card'); if (!c) return; drag = c.dataset.id; e.dataTransfer.setData('text/plain', drag); e.dataTransfer.effectAllowed = 'move'; });
-document.addEventListener('dragend', () => { drag = null; $$('.over').forEach(x => x.classList.remove('over')); });
-document.addEventListener('dragover', e => { const z = e.target.closest?.('[data-drop]'); if (!drag) return; $$('.over').forEach(x => x !== z && x.classList.remove('over')); if (z) { e.preventDefault(); z.classList.add('over'); } });
-document.addEventListener('drop', e => { const z = e.target.closest?.('[data-drop]'); if (!z || !drag) return; e.preventDefault(); save(drag, {place: z.dataset.drop}); drag = null; draw(); });
+/* Dragging on the wall. Pointer events, not HTML drag and drop: Firefox won't drag a <button>, and pictures start drags of their own. */
+let drag = null, dropped = false;
+const zoneAt = (x, y) => { let best = null, d = 60; $$('[data-drop]').forEach(z => { const r = z.getBoundingClientRect(),
+  n = Math.hypot(Math.max(r.left - x, 0, x - r.right), Math.max(r.top - y, 0, y - r.bottom)); if (n < d) { d = n; best = z; } }); return best; };
+/* the card the dragged one would land beside: {c, after}, or null in an empty section */
+function slotAt(z, x, y) {
+  const C = $$('.card', z).filter(c => c.dataset.id !== drag.id); if (!C.length) return null;
+  const across = z.classList.contains('tray');
+  for (const c of C) { const r = c.getBoundingClientRect(); if (y < r.top || (across ? y <= r.bottom && x < r.left + r.width / 2 : y < r.top + r.height / 2)) return {c, after: false}; }
+  return {c: C[C.length - 1], after: true};
+}
+function moveDrag() {
+  drag.ghost.style.transform = `translate(${drag.x - drag.dx}px,${drag.y - drag.dy}px)`;
+  drag.zone = zoneAt(drag.x, drag.y); $$('[data-drop]').forEach(z => z.classList.toggle('over', z === drag.zone));
+  drag.slot = drag.zone && slotAt(drag.zone, drag.x, drag.y);
+  $$('.insb,.insa').forEach(c => c.classList.remove('insb', 'insa')); drag.slot?.c.classList.add(drag.slot.after ? 'insa' : 'insb');
+}
+function edgeScroll() {
+  if (!drag?.ghost) return; const E = 70, y = drag.y, v = y < E ? y - E : y > innerHeight - E ? y - innerHeight + E : 0;
+  /* a card picked up near an edge must not scroll the page until it is carried towards that edge */
+  if (!v || (y - drag.y0) * v > 15 * Math.abs(v)) drag.armed = true;
+  if (v && drag.armed) scrollBy(0, Math.max(-E, Math.min(E, v)) / 4);
+  moveDrag(); requestAnimationFrame(edgeScroll);
+}
+function endDrag() { drag?.ghost?.remove(); drag = null; document.body.classList.remove('dragging'); $$('.over,.lifted,.insb,.insa').forEach(x => x.classList.remove('over', 'lifted', 'insb', 'insa')); }
+document.addEventListener('dragstart', e => { if (e.target.closest?.('.card')) e.preventDefault(); });
+document.addEventListener('pointerdown', e => {
+  dropped = false; const c = e.target.closest?.('.card'); if (!c || e.button || e.pointerType === 'touch') return;
+  const r = c.getBoundingClientRect(); drag = {id: c.dataset.id, c, x0: e.clientX, y0: e.clientY, dx: e.clientX - r.left, dy: e.clientY - r.top};
+});
+document.addEventListener('pointermove', e => {
+  if (!drag) return; if (!e.buttons) return endDrag();
+  drag.x = e.clientX; drag.y = e.clientY;
+  if (!drag.ghost) {
+    if (Math.hypot(drag.x - drag.x0, drag.y - drag.y0) < 6) return;
+    const c = drag.c, w = document.createElement('div'); w.className = c.closest('.sec') ? 'sec ghost' : 'ghost';
+    w.style.width = c.offsetWidth + 'px'; w.inert = true; w.append(c.cloneNode(true)); document.body.append(w); drag.ghost = w;
+    c.classList.add('lifted'); document.body.classList.add('dragging'); requestAnimationFrame(edgeScroll);
+  }
+  moveDrag();
+});
+document.addEventListener('pointerup', () => {
+  if (!drag?.ghost) { drag = null; return; }
+  moveDrag(); const {id, zone, slot} = drag, by = slot?.c.dataset.id; endDrag(); dropped = true;
+  if (!zone) return;
+  /* count from the whole section, so scenes hidden by a filter keep their places */
+  const to = zone.dataset.drop, s = byId[id], stays = to === (place(s) || ''), was = inSec(S, to).map(x => x.id), seq = was.filter(x => x !== id);
+  seq.splice(by ? seq.indexOf(by) + (slot.after ? 1 : 0) : seq.length, 0, id);
+  if (stays && seq.join() === was.join()) return;
+  if (!stays) save(id, inFilm(s) ? {move: to === filmSec(s) ? null : to} : {place: to});
+  seq.forEach((x, n) => { const o = ans(x).order; if (o?.in !== to || o.n !== n) save(x, {order: {in: to, n}}); }); draw();
+  const c = $$('.card').find(x => x.dataset.id === id); if (c) { c.classList.add('landed'); c.scrollIntoView({block: 'nearest'}); }
+});
+document.addEventListener('pointercancel', endDrag); addEventListener('blur', endDrag);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && drag?.ghost) { endDrag(); dropped = true; } });
+/* letting go over the same card is not a click on it */
+document.addEventListener('click', e => { if (dropped && e.detail) { e.stopPropagation(); e.preventDefault(); } dropped = false; }, true);
 
 function callsText() {
   const out = [];
   for (const s of S) { const a = ans(s.id), bits = [];
     if (a.call) bits.push(CALLS[a.call]); if (a.place && !inFilm(s)) bits.push('roughly: ' + (secById(a.place)?.label || a.place));
+    if (movedTo(s) != null) bits.push(`in the film at ${secName(filmSec(s))}, would move to: ${secName(movedTo(s))}`);
     if (a.take) bits.push('prefer ' + a.take); if (a.note?.trim()) bits.push('note: ' + a.note.trim());
     if (bits.length) out.push(`- ${s.title} [${s.id}]: ${bits.join('; ')}`); }
-  return out.length ? `${D.title}: my calls (${out.length} of ${S.length} scenes)\n${out.join('\n')}` : '';
+  const pins = allPins().sort((a, b) => !!pinPlace(a.s) - !!pinPlace(b.s)).map(p => `- ${p.s?.title || p.title || p.id} [${p.id}]${p.m || p.label ? ', ' + (p.m ? takeName(p.m) : p.label) : ''}: ${p.path} (${[pinPlace(p.s) || 'no place yet', !p.m && 'file no longer on the shelf'].filter(Boolean).join('; ')})${p.note?.trim() ? '; note: ' + p.note.trim() : ''}`);
+  const orders = [{id: '', label: 'Anywhere yet'}, ...SEC].filter(x => S.some(s => (place(s) || '') === x.id && ordered(s))).map(x => `- ${x.label}: ${inSec(S, x.id).map(s => `${s.title} [${s.id}]`).join(', ')}`);
+  if (!out.length && !pins.length && !orders.length) return '';
+  return `${D.title}: my calls (${out.length} of ${S.length} scenes)${out.length ? '\n' + out.join('\n') : ''}${orders.length ? `\n\nMy card order (the film is not changed):\n${orders.join('\n')}` : ''}${pins.length ? `\n\nPinned clips (${pins.length}), kept because I like them:\n${pins.join('\n')}` : ''}`;
 }
 async function copyCalls() {
   const t = callsText(), box = $('#copybox'); if (!t) { $('#saved').textContent = 'No calls to copy yet.'; return; }

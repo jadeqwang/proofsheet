@@ -1,5 +1,9 @@
 # scene-shelf: every scene and how far along it is, before anything is pinned to the song
 
+![Song wall view: scene cards grouped under song sections, with a tray of unplaced scenes above](screenshot-song-wall.jpg)
+
+*Song wall view: scene cards under song sections, with unplaced scenes in the tray at the top.*
+
 One row per scene, one column per production stage, and the real picture or clip in each cell. For the middle of a
 project, when there are many rendered scenes and the edit isn't decided. The keyframe player answers "what is on screen
 at 1:23"; this answers "what have we got, what needs me, and what could go where".
@@ -10,9 +14,19 @@ It keeps three things apart that a timeline forces together:
 - **Your call**: use it, maybe, rest it. Resting dims a scene; nothing is deleted. Set on the page.
 - **Roughly where**: anywhere yet, or a section of the song. Never a timecode. Set on the page.
 
+**Pin** keeps a single picture or clip you like before it has anywhere to go. Pin the take that is open in the large view, or a
+scene's lead take from its row; **Pinned** lists them all, those without a place first, with an optional note each. A pin changes
+nothing else. It is saved with the scene's calls (`pins[path]`), goes into **Copy my calls**, and stays listed by path if a later
+build drops the file.
+
 Clicking a picture opens it large with every take. There you can prefer a take, leave a note, and play a clip against any
 lyric line to see how it sits, which does not place it. **Song wall** shows the same scenes as cards under song sections, with a
 tray for the ones that could go anywhere: drag to move (or use the "Roughly where" menu on the list).
+Dragging a scene that is already in the film saves a suggested move (`move`), shown on its card and in **Copy my calls**; the film is
+not changed. Drop it back on its own section to undo.
+
+Drag a card up or down within a section to order it; a gold line shows where it will land. The order is saved with the calls
+(`order: {in, n}`) and goes into **Copy my calls**. **Clear my order** on a section puts it back to film time, then newest.
 
 ## Run
 
