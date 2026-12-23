@@ -157,7 +157,7 @@ const secById = id => SEC.find(x => x.id === id);
 const filmSec = s => inFilm(s) ? secAt(s.span[0])?.id ?? '' : null;
 /* where she would move a scene that is already in the film: a suggestion, kept apart from "place"; null means leave it */
 const movedTo = s => { const m = ans(s.id).move; return inFilm(s) && m != null && m !== filmSec(s) ? m : null; };
-const place = s => inFilm(s) ? movedTo(s) ?? filmSec(s) : (ans(s.id).place ?? '');
+const place = s => inFilm(s) ? movedTo(s) ?? filmSec(s) : (ans(s.id).place ?? s.section ?? '');
 const secName = id => id ? secById(id)?.label || id : 'Anywhere yet';
 const moveNote = s => movedTo(s) == null ? '' : `You'd move it: ${secName(filmSec(s))} to ${secName(movedTo(s))}`;
 const lead = s => { const m = ST.flatMap(st => s.stages[st.id].media); return m.find(x => x.path === ans(s.id).take) || [...ST].reverse().map(st => s.stages[st.id].media[0]).find(Boolean); };
@@ -175,7 +175,7 @@ const allPins = () => Object.keys(A).flatMap(pinsIn).map(p => ({...p, s: byId[p.
   .sort((a, b) => (b.at || '').localeCompare(a.at || ''));
 const setPin = (id, path, patch) => save(id, {pins: {...ans(id).pins, [path]: {...pinOf(id, path), ...patch}}});
 const takeName = m => [m.stage, m.label].filter(Boolean).join(': ');
-const pinPlace = s => !s ? '' : inFilm(s) ? `Scene is in the film, ${mmss(s.span[0])} to ${mmss(s.span[1])}` : ans(s.id).place ? 'Not in the film. Roughly: ' + (secById(ans(s.id).place)?.label || ans(s.id).place) : '';
+const pinPlace = s => !s ? '' : inFilm(s) ? `Scene is in the film, ${mmss(s.span[0])} to ${mmss(s.span[1])}` : place(s) ? 'Not in the film. Roughly: ' + (secById(place(s))?.label || place(s)) : '';
 const pinBtn = (id, path, what) => `<button class="pin" data-pin="${esc(path)}" data-id="${esc(id)}" data-what="${esc(what)}"></button>`;
 function togglePin(id, path) {
   const m = byId[id] && medias(byId[id]).find(m => m.path === path), on = !pinOf(id, path).on;
@@ -214,7 +214,7 @@ function cell(s, st) {
 function mine(s) {
   const a = ans(s.id);
   const where = inFilm(s) ? `<div class="fixed">In the film, ${mmss(s.span[0])} to ${mmss(s.span[1])}${moveNote(s) ? `<br>${esc(moveNote(s))}` : ''}</div>`
-    : `<label>Roughly where<select data-set="place" data-id="${esc(s.id)}"><option value="">Anywhere yet</option>${SEC.map(x => `<option value="${esc(x.id)}" ${a.place === x.id ? 'selected' : ''}>${esc(x.label)}${s.suggest === x.id ? ' (suggested)' : ''}</option>`).join('')}</select></label>`;
+    : `<label>Roughly where<select data-set="place" data-id="${esc(s.id)}"><option value="">Anywhere yet</option>${SEC.map(x => `<option value="${esc(x.id)}" ${place(s) === x.id ? 'selected' : ''}>${esc(x.label)}${s.suggest === x.id ? ' (suggested)' : ''}</option>`).join('')}</select></label>`;
   return `<div class="mine"><label>Your call<select data-set="call" data-id="${esc(s.id)}">${Object.entries(CALLS).map(([k, v]) => `<option value="${k}" ${(a.call || '') === k ? 'selected' : ''}>${v}</option>`).join('')}</select></label>${where}</div>`;
 }
 const row = s => `<article class="row ${ans(s.id).call === 'rest' ? 'rest' : ''}">

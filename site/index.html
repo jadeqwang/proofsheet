@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proofsheet: making music videos with AI models and coding agents</title>
+<meta name="description" content="Open-source tools for making music videos with AI image and video models and Claude Code agents: song timing, 3D guides, generation queues, hard-shot checks, and review and decision pages.">
+<meta property="og:title" content="Proofsheet">
+<meta property="og:description" content="Tools for making music videos with AI image and video models, from timing a song to checking the final cut.">
+<meta property="og:image" content="https://proofsheet.cc/img/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Proofsheet, an open-source toolkit for agentic video editing: a frame from Proof in a video editor, wiping from 3D guide to painted frame, above a timeline">
+<meta property="og:url" content="https://proofsheet.cc/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14110f">
+<link rel="icon" type="image/svg+xml" href="img/logo.svg">
+<link rel="apple-touch-icon" href="img/logo-180.png">
+<style>
+:root{
+  --bg:#14110f; --bg2:#1c1815; --card:#221d19; --line:#3a322b;
+  --ink:#f1e9df; --muted:#b5a898; --faint:#857a6e;
+  --accent:#e8643a; --accent2:#f0b35a; --paper:#efe6d6;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--accent2);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--accent)}
+img{display:block;max-width:100%;height:auto}
+code{font:0.86em var(--mono);background:#2b241f;border:1px solid var(--line);padding:1px 6px;border-radius:5px;color:#f3d9b8}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.eyebrow{font:600 12.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(30px,3.6vw,44px);line-height:1.12;margin:.35em 0 .45em}
+h3{font-size:22px;line-height:1.25;margin-bottom:.35em}
+p{margin:0 0 1em}
+.lede{font-size:19px;color:var(--muted);max-width:62ch}
+section{padding:88px 0;border-top:1px solid var(--line)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(20,17,15,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:26px;height:56px}
+nav .brand{font:600 15px var(--mono);color:var(--ink);text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:9px}
+nav a.l{color:var(--muted);text-decoration:none;font-size:14.5px}
+nav a.l:hover{color:var(--ink)}
+@media (max-width:760px){nav a.l{display:none} nav a.l.keep{display:inline}}
+
+/* hero */
+.hero{padding:72px 0 40px;border-top:0}
+.hero-grid{display:grid;grid-template-columns:1.02fr 1fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(44px,6vw,76px);line-height:1.02;margin:.25em 0 .3em}
+.hero h1 em{font-style:italic;color:var(--accent2)}
+.hero h1 .nw{white-space:nowrap}
+.hero .lede{font-size:20px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:12px 20px;border-radius:999px;font-weight:600;font-size:15.5px;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--card)}
+.btn:hover{border-color:var(--accent);color:var(--ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#1a0f0a}
+.btn.primary:hover{background:#f07a52;color:#1a0f0a}
+.hero-shot{position:relative}
+.hero-shot .cmp{border-radius:14px;box-shadow:0 30px 80px -30px rgba(0,0,0,.8)}
+.hero-shot figcaption{font-size:13.5px;color:var(--faint);margin-top:12px}
+.stats{display:flex;flex-wrap:wrap;gap:34px;margin-top:46px;padding-top:26px;border-top:1px solid var(--line)}
+.stat b{display:block;font:600 30px/1 var(--serif);color:var(--ink)}
+.stat span{font-size:13.5px;color:var(--faint)}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr;gap:36px}}
+
+/* videos */
+.videos{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px;margin-top:34px}
+.vid{text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:transform .15s,border-color .15s}
+.vid:hover{transform:translateY(-3px);border-color:var(--accent);color:var(--ink)}
+.vid .th{aspect-ratio:16/9;background:#000 center/cover no-repeat;position:relative}
+.vid .th:after{content:"";position:absolute;inset:auto auto 10px 10px;width:34px;height:24px;border-radius:7px;background:rgba(0,0,0,.65) url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'><path d='M3.5 2.5v5l4-2.5z' fill='white'/></svg>") center/14px no-repeat}
+.vid .t{padding:10px 12px 12px;font-weight:600;font-size:15px}
+.vid .t small{display:block;font-weight:400;color:var(--faint);font-size:13px;margin-top:2px}
+.vid.soon{opacity:.6;pointer-events:none}
+.vid.soon .th{background:linear-gradient(135deg,#2a221c,#3a2c22);display:grid;place-items:center;font:600 13px var(--mono);color:var(--faint)}
+.vid.soon .th:after{display:none}
+
+/* pipeline */
+.pipe{display:grid;grid-template-columns:repeat(7,1fr);gap:0;margin:44px 0 10px;counter-reset:s}
+.step{position:relative;padding:0 14px 0 0}
+.step .dot{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--accent);display:grid;place-items:center;font:600 14px var(--mono);color:var(--accent);background:var(--bg);position:relative;z-index:1}
+.step:not(:last-child):before{content:"";position:absolute;left:42px;right:0;top:21px;height:1.5px;background:linear-gradient(90deg,var(--accent),var(--line))}
+.step h4{font:600 16px/1.3 var(--sans);margin:14px 0 6px}
+.step p{font-size:14px;line-height:1.5;color:var(--muted);margin:0}
+.step code{font-size:11.5px;padding:0 4px}
+@media (max-width:980px){.pipe{grid-template-columns:1fr 1fr;gap:28px}.step:before{display:none}}
+@media (max-width:520px){.pipe{grid-template-columns:1fr}}
+
+/* feature rows */
+.feature{display:grid;grid-template-columns:5fr 7fr;gap:52px;align-items:start;margin-top:56px}
+.feature.flip{grid-template-columns:7fr 5fr}
+.feature.flip .txt{order:2}
+.feature .shot img{border-radius:12px;border:1px solid var(--line);box-shadow:0 24px 60px -30px rgba(0,0,0,.9)}
+.feature .shot figcaption{font-size:13.5px;color:var(--faint);margin-top:10px}
+.feature ul{padding-left:0;list-style:none;margin:18px 0 0}
+.feature li{padding:9px 0 9px 26px;border-top:1px solid var(--line);position:relative;color:var(--muted);font-size:15.5px}
+.feature li:before{content:"";position:absolute;left:4px;top:18px;width:8px;height:8px;border-radius:2px;background:var(--accent)}
+.feature li b{color:var(--ink);font-weight:600}
+@media (max-width:900px){.feature,.feature.flip{grid-template-columns:1fr;gap:26px}.feature.flip .txt{order:0}}
+.loop-note{margin-top:46px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:20px 24px;color:var(--muted)}
+.loop-note b{color:var(--ink)}
+
+/* hard shots */
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+.trio figure,.duo figure{margin:0}
+.trio img,.duo img,.wide img{border-radius:10px;border:1px solid var(--line)}
+.trio figcaption,.duo figcaption,.wide figcaption{font-size:13.5px;color:var(--faint);margin-top:8px}
+.trio figcaption b,.duo figcaption b{color:var(--ink);font-weight:600}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media (max-width:760px){.trio,.duo{grid-template-columns:1fr}}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:40px}
+.rule{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+.rule h3{font-size:19px}
+.rule p{color:var(--muted);font-size:15px;margin:0}
+blockquote{margin:40px 0 0;padding:0 0 0 22px;border-left:3px solid var(--accent2);font:italic 24px/1.4 var(--serif);color:var(--paper);max-width:40ch}
+blockquote cite{display:block;font:normal 13.5px var(--sans);color:var(--faint);margin-top:10px}
+
+/* map */
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:34px}
+.area{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+.area .p{font:600 13px var(--mono);color:var(--accent2)}
+.area h3{font:600 17.5px/1.3 var(--sans);margin:6px 0 6px}
+.area p{font-size:14.5px;color:var(--muted);margin:0}
+
+/* use */
+.use{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:34px}
+@media (max-width:860px){.use{grid-template-columns:1fr}}
+.term{background:#0d0b0a;border:1px solid var(--line);border-radius:12px;overflow:hidden;font:14px/1.65 var(--mono)}
+.term .bar{display:flex;gap:7px;padding:11px 14px;border-bottom:1px solid var(--line);background:#171310}
+.term .bar i{width:11px;height:11px;border-radius:50%;background:#3a322b}
+.term pre{margin:0;padding:18px 20px;white-space:pre-wrap;color:#e9dfd2}
+.term .c{color:var(--faint)}
+.term .y{color:var(--accent2)}
+.badges{display:flex;flex-direction:column;gap:12px;margin-top:20px}
+.badge{display:flex;gap:14px;align-items:baseline}
+.badge span{flex:none;font:600 12px var(--mono);padding:3px 9px;border-radius:999px;border:1px solid}
+.badge .r{color:#9fd39a;border-color:#4b6d47}
+.badge .g{color:var(--accent2);border-color:#7a5c2f}
+.badge .pp{color:#c9b6f0;border-color:#5b4c7c}
+.badge p{margin:0;color:var(--muted);font-size:15px}
+
+
+/* guide vs paint compare */
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:46px}
+@media (max-width:860px){.pairs{grid-template-columns:1fr}}
+.cmp{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid var(--line);cursor:ew-resize;user-select:none;touch-action:pan-y;background:#000}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.cmp .top{clip-path:inset(0 0 0 var(--x,50%))}
+.cmp .handle{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:var(--paper);box-shadow:0 0 0 1px rgba(0,0,0,.3);pointer-events:none}
+.cmp .handle:after{content:"‹ ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:var(--paper);color:#1a120c;display:grid;place-items:center;font:700 15px var(--sans);letter-spacing:2px}
+.cmp .tag{position:absolute;top:12px;font:600 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:6px;background:rgba(0,0,0,.6);color:#fff;pointer-events:none}
+.cmp .tag.l{left:12px}.cmp .tag.r{right:12px}
+.pairs figcaption{font-size:13.5px;color:var(--faint);margin-top:10px}
+
+footer{border-top:1px solid var(--line);padding:46px 0 60px;color:var(--faint);font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:flex-end}
+footer .big{font:600 26px var(--serif);color:var(--ink);margin-bottom:6px;display:flex;align-items:center;gap:12px}
+.qr{display:flex;gap:16px;align-items:center}
+.qr img{width:112px;height:112px;border-radius:8px;background:#fff;padding:6px}
+
+/* prompts */
+.prompts{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:34px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px 16px;display:flex;flex-direction:column}
+.pc-h{display:flex;flex-direction:column;gap:3px;margin-bottom:10px}
+.pc-h b{font:600 16px var(--sans);color:var(--ink)}
+.pc-h span{font:12px var(--mono);color:var(--accent2)}
+.pc p .u{white-space:nowrap;color:var(--accent2)}
+@media (max-width:520px){.prompts{grid-template-columns:1fr}.pc p .u{white-space:normal;word-break:break-all}}
+.pc p{margin:0 0 14px;font:14.5px/1.55 var(--mono);color:#e9dfd2;flex:1}
+.cp{align-self:flex-start;font:600 13px var(--sans);color:var(--ink);background:#2b241f;border:1px solid var(--line);border-radius:8px;padding:6px 14px;cursor:pointer}
+.cp:hover{border-color:var(--accent)}
+.cp.ok{color:#9fd39a;border-color:#4b6d47}
+
+/* dub */
+.dubsteps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+@media (max-width:860px){.dubsteps{grid-template-columns:1fr}}
+.ds{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+.ds .dot{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--accent);display:grid;place-items:center;font:600 13px var(--mono);color:var(--accent)}
+.ds h3{font:600 18px/1.3 var(--sans);margin:14px 0 8px}
+.ds p{margin:0;color:var(--muted);font-size:15px}
+.dubfig{margin-top:40px;display:grid;gap:30px}
+.dubfig>*{min-width:0}
+@media (max-width:520px){.scoregrid th.ln{min-width:120px;font-size:13.5px}.scoregrid table{min-width:560px}}
+.sg-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.scoregrid table{border-collapse:separate;border-spacing:6px;width:100%;min-width:640px;font-size:14px}
+.scoregrid th{font:600 12px var(--mono);color:var(--faint);text-align:center;padding:6px 4px;font-weight:600}
+.scoregrid th.ln{text-align:left;font:15px/1.35 var(--serif);font-style:italic;color:var(--paper);padding:6px 10px;min-width:190px}
+.scoregrid thead th.ln{font:600 12px var(--mono);font-style:normal;color:var(--faint)}
+.scoregrid td{text-align:center;padding:7px 4px;border-radius:8px;border:2px solid transparent}
+.scoregrid td b{display:block;font:600 17px var(--mono)}
+.scoregrid td i{display:block;font:normal 11px var(--sans);opacity:.8}
+.scoregrid td.good{background:#24361f;color:#b9e4b2}
+.scoregrid td.usable{background:#3a2f1c;color:#f0cf8f}
+.scoregrid td.weak{background:#3d211b;color:#f0a58f}
+.scoregrid td.pick{border-color:var(--paper);box-shadow:0 0 0 1px var(--paper)}
+.scoregrid .cap,.pitchfig figcaption{font-size:13.5px;color:var(--faint);margin:12px 0 0;max-width:80ch}
+.scoregrid .cap b{color:var(--muted);font-weight:600}
+.pitchfig{margin:0}
+.pitchfig img{width:100%;height:auto;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 6px 4px}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="#top"><svg class="mk" viewBox="0 0 64 64" width="18" height="18" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3" fill="#8f8172"/> <rect x="24" y="4" width="16" height="16" rx="3" fill="#e8643a"/> <rect x="44" y="4" width="16" height="16" rx="3" fill="#8f8172"/> <rect x="4" y="24" width="16" height="16" rx="3" fill="#8f8172"/> <rect x="24" y="24" width="16" height="16" rx="3" fill="#8f8172"/> <rect x="44" y="24" width="16" height="16" rx="3" fill="#e8643a"/> <rect x="4" y="44" width="16" height="16" rx="3" fill="#e8643a"/> <rect x="24" y="44" width="16" height="16" rx="3" fill="#8f8172"/> <rect x="44" y="44" width="16" height="16" rx="3" fill="#8f8172"/></svg>proofsheet</a>
+  <a class="l" href="#videos">Videos</a>
+  <a class="l" href="#how">How a shot is made</a>
+  <a class="l" href="#review">Review pages</a>
+  <a class="l" href="#hard">Hard shots</a>
+  <a class="l" href="#dub">Dubbing</a>
+  <a class="l" href="#inside">What's inside</a>
+  <a class="l" href="#prompts">Prompts</a>
+  <a class="l keep" href="https://github.com/jadeqwang/proofsheet">GitHub ↗</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap hero-grid">
+  <div>
+    <div class="eyebrow">Open source · MIT</div>
+    <h1>Music videos made with <em>AI models and <span class="nw">coding agents</span></em></h1>
+    <p class="lede">Tools for making music videos with AI image and video models, from timing a song to checking the final cut. They grew out of seven music videos made with Claude Code agents, and are collected here so the next video doesn't start from scratch.</p>
+    <div class="btns">
+      <a class="btn primary" href="https://github.com/jadeqwang/proofsheet">View on GitHub</a>
+      <a class="btn" href="#videos">Watch the videos</a>
+    </div>
+  </div>
+  <figure class="hero-shot" style="margin:0">
+    <div class="cmp" tabindex="0" aria-label="Drag to compare the 3D guide with the painted frame" style="--x:38%">
+      <img src="img/hero-guide.jpg" alt="3D guide render: a young woman in glasses and a black jacket with a NASA patch on a porch at night, people behind her at the rail" width="1600" height="900">
+      <img class="top" src="img/hero-paint.jpg" alt="The painted frame from Proof: the same woman, porch, patch and people, painted by an image model" width="1600" height="900">
+      <div class="handle"></div><span class="tag l">3D guide</span><span class="tag r">painted</span>
+    </div>
+    <figcaption>A frame from <i>Proof</i>: the 3D guide and the frame painted from it, down to the same NASA patch. Drag to compare.</figcaption>
+  </figure>
+</div>
+<div class="wrap"><div class="stats">
+  <div class="stat"><b>7</b><span>music videos released</span></div>
+  <div class="stat"><b>400+</b><span>scripts and pages</span></div>
+  <div class="stat"><b>10</b><span>kinds of review &amp; decision page</span></div>
+  <div class="stat"><b>1</b><span>playbook for the shots models get wrong</span></div>
+</div></div>
+</header>
+
+<section id="videos"><div class="wrap">
+  <div class="eyebrow">Where it comes from</div>
+  <h2>Seven music videos, one toolkit</h2>
+  <p class="lede">Independent music videos by the musician <a href="https://jadewang.me">Jade Q Wang</a>. Every tool here was built for one of them, then generalised. The album is still a work in progress (follow along at <a href="https://jadewang.me">jadewang.me</a>), and the toolkit will grow with it: new tools get built as the next videos need them.</p>
+  <div class="videos">
+    <a class="vid" href="https://www.youtube.com/watch?v=xk2WN7TQn88"><div class="th" style="background-image:url(https://i.ytimg.com/vi/xk2WN7TQn88/hqdefault.jpg)"></div><div class="t">Rare Earth<small>techno remix</small></div></a>
+    <a class="vid" href="https://www.youtube.com/watch?v=GKVOH-Tjd2U"><div class="th" style="background-image:url(https://i.ytimg.com/vi/GKVOH-Tjd2U/hqdefault.jpg)"></div><div class="t">Orbital Sunrise<small>&nbsp;</small></div></a>
+    <a class="vid" href="https://www.youtube.com/watch?v=_j_IVgA-pf8"><div class="th" style="background-image:url(https://i.ytimg.com/vi/_j_IVgA-pf8/hqdefault.jpg)"></div><div class="t">Moongazing<small>望明月</small></div></a>
+    <a class="vid" href="https://www.youtube.com/watch?v=BU4htU-Rrog"><div class="th" style="background-image:url(https://i.ytimg.com/vi/BU4htU-Rrog/hqdefault.jpg)"></div><div class="t">Rewind<small>&nbsp;</small></div></a>
+    <a class="vid" href="https://www.youtube.com/watch?v=pCrO5CFEGuk"><div class="th" style="background-image:url(https://i.ytimg.com/vi/pCrO5CFEGuk/hqdefault.jpg)"></div><div class="t">Hold Fire<small>&nbsp;</small></div></a>
+    <a class="vid" href="https://www.youtube.com/watch?v=y5LVLYV0izo"><div class="th" style="background-image:url(https://i.ytimg.com/vi/y5LVLYV0izo/hqdefault.jpg)"></div><div class="t">Chaos Monkey<small>&nbsp;</small></div></a>
+    <a class="vid" href="https://www.youtube.com/watch?v=OjC0zDVS0dk"><div class="th" style="background-image:url(https://i.ytimg.com/vi/OjC0zDVS0dk/hqdefault.jpg)"></div><div class="t">Proof<small>&nbsp;</small></div></a>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <div class="eyebrow">The loop</div>
+  <h2>How a shot gets made</h2>
+  <p class="lede">Most shots start as a 3D scene. A guide render is painted by an image model, animated by a video model, checked by script, and reviewed in a small web page. Agents run each step; the musician makes the calls.</p>
+  <div class="pipe">
+    <div class="step"><div class="dot">01</div><h4>Time the song</h4><p>Beats, sections and word-level lyric timing, in English and Mandarin. <code>audio/</code></p></div>
+    <div class="step"><div class="dot">02</div><h4>Build the set</h4><p>A three.js scene with rigged bodies and real, credited props. <code>render/layout/</code></p></div>
+    <div class="step"><div class="dot">03</div><h4>Render guides</h4><p>Form, contour and lit renders at the final framing. <code>render/</code></p></div>
+    <div class="step"><div class="dot">04</div><h4>Paint</h4><p>An image model paints the still from the guides. <code>gen/codex/</code></p></div>
+    <div class="step"><div class="dot">05</div><h4>Animate</h4><p>Queues for video models, with a spend cap and a model catalog. <code>gen/cloudflare/</code></p></div>
+    <div class="step"><div class="dot">06</div><h4>Check</h4><p>Placement, motion, stutter and lip-sync, measured by script. <code>qa/</code> <code>hard-shots/</code></p></div>
+    <div class="step"><div class="dot">07</div><h4>Review</h4><p>Small HTML pages for takes, cuts and decisions. <code>review-pages/</code></p></div>
+  </div>
+  <div class="pairs">
+    <figure style="margin:0">
+      <div class="cmp" tabindex="0" aria-label="Drag to compare the 3D guide with the painted frame">
+        <img src="img/pair-piano-guide.jpg" alt="3D guide: a grey clay child in costume colours kneeling at a paper piano keyboard on an attic floor" loading="lazy">
+        <img class="top" src="img/pair-piano-paint.jpg" alt="The painted frame: the same girl, pose and hands on the paper keys, in pencil and wash with sunlight on the floor" loading="lazy">
+        <div class="handle"></div><span class="tag l">3D guide</span><span class="tag r">painted</span>
+      </div>
+      <figcaption><i>Proof</i>: the hands land on the same paper keys as in the guide. Drag to compare.</figcaption>
+    </figure>
+    <figure style="margin:0">
+      <div class="cmp" tabindex="0" aria-label="Drag to compare the 3D guide with the painted frame">
+        <img src="img/pair-moon-guide.jpg" alt="3D guide: a clay arm reaching to touch the moon in a painting on a window" loading="lazy">
+        <img class="top" src="img/pair-moon-paint.jpg" alt="The painted frame: a woman in glasses touches the painted moon with one finger, drawn in gold line on deep blue" loading="lazy">
+        <div class="handle"></div><span class="tag l">3D guide</span><span class="tag r">painted</span>
+      </div>
+      <figcaption><i>Moongazing</i>: the arm from the 3D guide gives the painter the reach and the fingertip on the moon.</figcaption>
+    </figure>
+  </div>
+</div></section>
+
+<section id="review"><div class="wrap">
+  <div class="eyebrow">Review &amp; decision pages</div>
+  <h2>Decide in a page, not in a chat</h2>
+  <p class="lede">An agent can make a hundred takes overnight, but someone still has to watch them and choose. So instead of a wall of chat text, the agent builds a small page: the film, the open questions as cards, a recommended answer for each. You watch, tick and type notes at timestamps, then press one button to copy everything back.</p>
+
+  <div class="feature flip">
+    <figure class="shot" style="margin:0">
+      <img src="img/notes-decisions-chaosmonkey.jpg" alt="Chaos Monkey review page: the video on the left with timestamped notes below it, and decision cards on the right asking which monkey costume to use, with A/B costume sheets and radio options" loading="lazy" width="1600" height="1072">
+      <figcaption><i>Chaos Monkey</i>: timestamped notes on the left, the questions the agent needs answered on the right.</figcaption>
+    </figure>
+    <div class="txt">
+      <h3>Timestamped notes + decision cards</h3>
+      <p style="color:var(--muted)">Watch the cut and press <b>N</b> to drop a note at the current frame and shot. The side column holds the questions the agent can't answer alone, each with pictures of the options.</p>
+      <ul>
+        <li><b>Every note knows its shot</b>: time, frame number and shot id, so the agent knows what to redo.</li>
+        <li><b>Options, not open questions</b>: A or B, a "something between" and room to add a note.</li>
+        <li><b>One button back</b>: "Copy everything" pastes all answers into the agent's chat.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="feature">
+    <div class="txt">
+      <h3>Keyframe player</h3>
+      <p style="color:var(--muted)">Every shot of the film against the song's clock: what it is, where it came from, which version you picked. Scrub the timeline by section, or click any shot to jump there.</p>
+      <ul>
+        <li><b>Painted vs. footage</b> at a glance on the section timeline.</li>
+        <li><b>Each shot's history</b>: which round, which take and which of your answers it follows.</li>
+        <li><b>A/V sync measured</b>, not guessed: the page reports its own audio latency.</li>
+      </ul>
+    </div>
+    <figure class="shot" style="margin:0">
+      <img src="img/keyframe-player-proof.jpg" alt="The Proof keyframe player: a large painted frame, playback controls, a section timeline from Pad to Credits, and a grid of shot thumbnails with notes" loading="lazy" width="1400" height="1663">
+      <figcaption><i>Proof</i>, keyframes round 5: 117 shots, the cut played through.</figcaption>
+    </figure>
+  </div>
+
+  <div class="feature flip">
+    <figure class="shot" style="margin:0">
+      <img src="img/storyboard.jpg" alt="A storyboard contact sheet of sixteen keyframes, from a pixel-art 'RUN IT!' title and a character-select screen to sunlit ruins and an aerial view of giant calligraphy" loading="lazy" width="1085" height="697">
+      <figcaption>A storyboard sheet: each keyframe labelled with its shot id, time and beat.</figcaption>
+    </figure>
+    <div class="txt">
+      <h3>And the rest of the shelf</h3>
+      <ul>
+        <li><b>Scene shelf</b>: every scene by stage, sorted loosely by song section before anything has a timecode.</li>
+        <li><b>A/B sync player</b>: two takes of a sung shot, side by side, on the real mix.</li>
+        <li><b>Lip-sync picker</b>: slide a clip a few frames earlier or later until mouth and voice land together.</li>
+        <li><b>Take-verdict gallery</b>: usable / maybe / no for every take, next to what the agent measured.</li>
+        <li><b>Cut review</b>: new cut vs. old, in parts at shot boundaries.</li>
+        <li><b>Mark points</b>: click a frame to pin exactly what's wrong.</li>
+        <li><b>Contact sheets</b> and storyboards, straight from the shot list.</li>
+      </ul>
+    </div>
+  </div>
+
+
+  <div class="feature">
+    <div class="txt">
+      <h3>Tools for the song itself</h3>
+      <p style="color:var(--muted)">The same kind of page works on audio. The karaoke marker shows the lead, backing and instrumental stems as lanes under the lyrics. Drag to keep or cut the lead vocal line by line, snap to the beat, then render the karaoke video.</p>
+      <ul>
+        <li><b>Stems from Suno</b>, lyrics timed word by word by the <code>audio/timing</code> chain.</li>
+        <li><b>Edits save with the page</b> and render straight to a karaoke film.</li>
+      </ul>
+    </div>
+    <figure class="shot" style="margin:0">
+      <img src="img/karaoke-marker.jpg" alt="Karaoke marker tool: waveform lanes for lead vocal, backing vocals and instrumental, with green KEEP and red CUT regions, a lyric list on the right and keyboard shortcuts below" loading="lazy" width="1680" height="1000">
+      <figcaption>The karaoke marker, from the <code>karaoke/</code> folder.</figcaption>
+    </figure>
+  </div>
+
+  <div class="loop-note"><b>Why pages?</b> Answers save with the page and the agent reads them back, so a review round becomes a file both of you can see, not something buried in the scrollback.</div>
+</div></section>
+
+<section id="hard"><div class="wrap">
+  <div class="eyebrow">Hard shots</div>
+  <h2>Hands, contact, and the things models get wrong</h2>
+  <p class="lede">Hands holding things, bodies touching, feet, piano keys, a set that shouldn't move between takes. Filmmakers usually avoid these shots. The toolkit has a written method, <code>hard-shots/PLAYBOOK.md</code>, and automatic checks for them, built around one idea: give the image model a guide so clear it can't misread it.</p>
+
+  <div class="trio">
+    <figure><img src="img/guide_form.jpg" alt="Form guide: plain shaded 3D figures in costume colours, two hands meeting" loading="lazy" width="1000" height="563"><figcaption><b>Form</b>: plain shaded clay in costume colours, so the model sees the shape.</figcaption></figure>
+    <figure><img src="img/guide_contour.jpg" alt="Contour guide: black outlines on white of the same hands and bodies" loading="lazy" width="1000" height="563"><figcaption><b>Contour</b>: where surfaces turn and overlap, as black lines.</figcaption></figure>
+    <figure><img src="img/guide_lit.jpg" alt="Lit guide: the same scene rendered under real lighting" loading="lazy" width="1000" height="563"><figcaption><b>Lit</b>: true colours under the real light. Not a painting.</figcaption></figure>
+  </div>
+  <div class="duo">
+    <figure><img src="img/hold-zoom-pair.jpg" alt="Close-up of a hand resting on another, in form and contour" loading="lazy" width="1400" height="464"><figcaption><b>Close-ups</b> of the critical contact, rendered at double resolution and cropped.</figcaption></figure>
+    <figure><img src="img/cast-form.jpg" alt="A cast of rigged human body meshes of different ages and heights, in their costume colours" loading="lazy" width="1400" height="478"><figcaption><b>Rigged bodies</b> at the right age, height and build, in each character's clothes.</figcaption></figure>
+  </div>
+
+  <div class="rules">
+    <div class="rule"><h3>Fix the guide, not the prompt</h3><p>For stills, prompt wording almost never fixed anatomy. Changing the guide did.</p></div>
+    <div class="rule"><h3>Check the guide first</h3><p>A spike on a thumb was the painter faithfully copying an artefact in our own render.</p></div>
+    <div class="rule"><h3>Faces come from the face sheet</h3><p>Guides blank the face but keep the eyes, aimed at what the character looks at.</p></div>
+    <div class="rule"><h3>Measure, then trust</h3><p><code>placecheck</code>, <code>motioncheck</code> and <code>contourfit</code> give PASS / WARN / FAIL per take.</p></div>
+  </div>
+
+  <blockquote>“The guide's frame is the final frame: anything outside it gets invented, differently in each take.”<cite>From the hard-shots method</cite></blockquote>
+</div></section>
+
+<section id="dub"><div class="wrap">
+  <div class="eyebrow">Human-dub a Suno arrangement</div>
+  <h2>Sing it yourself, then let a robot friend pick the takes</h2>
+  <p class="lede">Keep the Suno arrangement and replace its voice with yours. You do the singing; the toolkit does the bookkeeping of which take is best for which line.</p>
+  <div class="dubsteps">
+    <div class="ds"><div class="dot">01</div><h3>Make a karaoke version</h3><p>Split the song into Suno stems and play the instrumental with the lyrics on screen, timed word by word. Keep the Suno voice in places as a guide if you like. Sing along in headphones. <code>karaoke/</code></p></div>
+    <div class="ds"><div class="dot">02</div><h3>Dump every take in a folder</h3><p>Phone voice memos are fine: whole run-throughs, a verse, one more go at the chorus. No renaming or trimming. The tool finds where each take sits in the song, even which chorus, from the words and the backing that leaks out of your headphones.</p></div>
+    <div class="ds"><div class="dot">03</div><h3>Let it score every line</h3><p>Each line of each take is scored against the Suno lead for lyrics, pitch, timing, breaks and held notes. It picks a take per line, lists lines that need a retake, renders audition clips and builds the comped vocal. A listening pass judges the feel. <code>audio/dub-comp/</code></p></div>
+  </div>
+  <div class="dubfig">
+    <div class="scoregrid">
+      <div class="sg-scroll"><table>
+        <thead><tr><th class="ln">Chorus 1, line by line</th><th>T10</th><th>T9most</th><th>T8v2pre</th><th>T6pre3</th><th>S1</th><th>R2</th></tr></thead>
+        <tbody>
+<tr><th class="ln">How do you feel? Inside?</th><td class="usable pick"><b>84</b><i>usable</i></td><td class="usable"><b>79</b><i>usable</i></td><td class="usable"><b>78</b><i>usable</i></td><td class="weak"><b>68</b><i>weak</i></td><td class="weak"><b>87</b><i>weak</i></td><td class="weak"><b>53</b><i>weak</i></td></tr>
+<tr><th class="ln">I honestly don't know</th><td class="good"><b>90</b><i>good</i></td><td class="good"><b>91</b><i>good</i></td><td class="good"><b>91</b><i>good</i></td><td class="good"><b>95</b><i>good</i></td><td class="good pick"><b>96</b><i>good</i></td><td class="usable"><b>89</b><i>usable</i></td></tr>
+<tr><th class="ln">I open my mouth, my voice goes blind</th><td class="usable"><b>87</b><i>usable</i></td><td class="usable"><b>89</b><i>usable</i></td><td class="usable"><b>86</b><i>usable</i></td><td class="usable"><b>88</b><i>usable</i></td><td class="usable pick"><b>87</b><i>usable</i></td><td class="usable"><b>88</b><i>usable</i></td></tr>
+<tr><th class="ln">The words have nowhere to go</th><td class="usable"><b>87</b><i>usable</i></td><td class="usable"><b>84</b><i>usable</i></td><td class="usable"><b>88</b><i>usable</i></td><td class="good pick"><b>83</b><i>good</i></td><td class="usable"><b>88</b><i>usable</i></td><td class="usable"><b>90</b><i>usable</i></td></tr>
+        </tbody>
+      </table></div>
+      <p class="cap">Real scores from <i>Proof</i>: 30 phone recordings, 51 lines, every line covered. Outlined cells are the picks. The pick isn't always the top number: a take rated <b>good</b> beats one rated <b>usable</b>, and near-ties stay with the take used for the line before, so there are fewer joins.</p>
+    </div>
+    <figure class="pitchfig"><img src="img/dub-pitch.svg" alt="Pitch over time for the line 'How do you feel? Inside?': a phone take in orange closely follows the Suno lead in grey" loading="lazy" width="1800" height="450">
+      <figcaption>Pitch of one take against the Suno lead on "feel? … Inside?". The numbers measure accuracy only; tone and feel are for the listening pass.</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="inside"><div class="wrap">
+  <div class="eyebrow">What's inside</div>
+  <h2>A shelf of working tools</h2>
+  <p class="lede">These are working scripts rather than a polished library. Each folder's README says what a tool depends on and what is still hardcoded for its first video.</p>
+  <div class="map">
+    <div class="area"><div class="p">audio/</div><h3>Audio &amp; timing</h3><p>Beat and section tracking, word-level lyric alignment (English and Mandarin), notes from Suno stem MIDI, dub comping.</p></div>
+    <div class="area"><div class="p">gen/</div><h3>Generation</h3><p>Queues for image and video models through Cloudflare AI Gateway or Codex CLI, with a spend cap and model catalog.</p></div>
+    <div class="area"><div class="p">render/</div><h3>3D guides</h3><p>three.js scene renderer with rigged human bodies, Rapier/Jolt physics checks and a library of credited props.</p></div>
+    <div class="area"><div class="p">hard-shots/</div><h3>Hard shots</h3><p>The playbook, plus placement, motion and contour-fit checks, registered paste and a hand-photo search.</p></div>
+    <div class="area"><div class="p">qa/</div><h3>QA</h3><p>Stutter and still-tail detection in generated video, lip-sync measurement, tracking.</p></div>
+    <div class="area"><div class="p">review-pages/</div><h3>Review &amp; decisions</h3><p>Decision cards, notes players, keyframe players, A/B and lip-sync pickers, cut review, mark points.</p></div>
+    <div class="area"><div class="p">edit/</div><h3>Edit &amp; grade</h3><p>Edit assembly from shot lists, grade and LUTs, contact sheets, title cards and credits.</p></div>
+    <div class="area"><div class="p">karaoke/ · subtitles/</div><h3>Lyrics on screen</h3><p>Karaoke films, .ass lyrics, YouTube caption builds and burned-in Chinese subtitles.</p></div>
+    <div class="area"><div class="p">shorts/</div><h3>Shorts</h3><p>YouTube Shorts and making-of builder from specs.</p></div>
+  </div>
+</div></section>
+
+<section id="use"><div class="wrap">
+  <div class="eyebrow">How to use it</div>
+  <h2>Hand it to your coding agent</h2>
+  <div class="use">
+    <div>
+      <p class="lede" style="font-size:18px">Give the repo link to Claude Code (or another coding agent) along with what you're making. It can read the READMEs, pick the tools that fit, copy them into your project and adapt them.</p>
+      <div class="badges">
+        <div class="badge"><span class="r">ready</span><p>reads as generic; copy it in and point it at your files.</p></div>
+        <div class="badge"><span class="g">needs generalising</span><p>works, but still has its first video's names and paths.</p></div>
+        <div class="badge"><span class="pp">pattern only</span><p>read it for the idea, then rebuild it for your project.</p></div>
+      </div>
+      <p style="color:var(--faint);font-size:14.5px;margin-top:22px">Assumes Linux, Python 3.12, Node, ffmpeg and Chrome (see <code>ENV.md</code>). A few tools want an NVIDIA GPU; the generation tools need your own accounts and API keys.</p>
+    </div>
+    <div class="term">
+      <div class="bar"><i></i><i></i><i></i></div>
+<pre><span class="c"># in your project folder</span>
+<span class="y">$</span> claude
+
+<span class="c">&gt;</span> I'm making a music video for my song in
+  ./song.wav, mostly painted shots of two
+  people in a kitchen. Read
+  https://github.com/jadeqwang/proofsheet
+  and set up what I need: timing, a 3D set
+  for guides, and a decision page for my
+  first storyboard.</pre>
+    </div>
+  </div>
+</div></section>
+
+<section id="prompts"><div class="wrap">
+  <div class="eyebrow">Prompts to copy</div>
+  <h2>Things to ask your agent</h2>
+  <p class="lede">Paste one into Claude Code (or another coding agent) in your own project folder. The repo link is enough: the agent reads the READMEs and finds the right tool.</p>
+  <div class="prompts">
+    <div class="pc"><div class="pc-h"><b>Decision page</b><span>review-pages/decisions-page</span></div><p>Can you put the open questions on a decision page for me? Show the options with pictures, mark the one you&#x27;d suggest, and let me click my answers and copy them back to you. See <span class="u">github.com/jadeqwang/proofsheet</span></p><button type="button" class="cp">Copy</button></div>
+    <div class="pc"><div class="pc-h"><b>Timestamped notes</b><span>review-pages/timestamp-notes-player</span></div><p>Make me a page where I can watch this cut and type notes at the current time, then copy all my notes back to you in one go. See <span class="u">github.com/jadeqwang/proofsheet</span></p><button type="button" class="cp">Copy</button></div>
+    <div class="pc"><div class="pc-h"><b>Pick the better take</b><span>review-pages/ab-sync-player</span></div><p>I have two takes of each sung shot. Make an A/B page with the song playing so I can pick the better lip-sync for each one. See <span class="u">github.com/jadeqwang/proofsheet</span></p><button type="button" class="cp">Copy</button></div>
+    <div class="pc"><div class="pc-h"><b>Song timing</b><span>audio/</span></div><p>Find the beats, the sections and the time of every sung word in song.wav, so we can cut shots on the music. See <span class="u">github.com/jadeqwang/proofsheet</span></p><button type="button" class="cp">Copy</button></div>
+    <div class="pc"><div class="pc-h"><b>3D set first</b><span>render/</span></div><p>Before we generate any shots, build a 3D model of the set and the people in my storyboard, then render form, contour and lit guides for each shot at its final framing. See <span class="u">github.com/jadeqwang/proofsheet</span></p><button type="button" class="cp">Copy</button></div>
+    <div class="pc"><div class="pc-h"><b>A hard shot</b><span>hard-shots/PLAYBOOK.md</span></div><p>In this shot a hand holds a cup and the models keep getting the fingers wrong. Follow the hard-shots playbook to plan, guide and paint it. See <span class="u">github.com/jadeqwang/proofsheet</span></p><button type="button" class="cp">Copy</button></div>
+    <div class="pc"><div class="pc-h"><b>Human dub</b><span>karaoke/ · audio/dub-comp/</span></div><p>I re-sang my Suno song and put all my takes in ./takes. Score every line of every take against the Suno lead, pick the best take for each line, and build me a comped vocal. See <span class="u">github.com/jadeqwang/proofsheet</span></p><button type="button" class="cp">Copy</button></div>
+    <div class="pc"><div class="pc-h"><b>Check the clips</b><span>qa/</span></div><p>Check these generated clips for stutters, frozen endings and lip-sync drift, and put the ones that fail on a page for me to look at. See <span class="u">github.com/jadeqwang/proofsheet</span></p><button type="button" class="cp">Copy</button></div>
+    <div class="pc"><div class="pc-h"><b>Animatic</b><span>review-pages/keyframe-player</span></div><p>Lay out my keyframes as an animatic that plays in time with the song, with the alternates for each shot so I can swap them. See <span class="u">github.com/jadeqwang/proofsheet</span></p><button type="button" class="cp">Copy</button></div>
+    <div class="pc"><div class="pc-h"><b>Lyrics on screen</b><span>karaoke/ · subtitles/</span></div><p>Make a karaoke version of my video and YouTube captions from my lyrics and song.wav. See <span class="u">github.com/jadeqwang/proofsheet</span></p><button type="button" class="cp">Copy</button></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div>
+    <div class="big"><svg class="mk" viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3" fill="#8f8172"/> <rect x="24" y="4" width="16" height="16" rx="3" fill="#e8643a"/> <rect x="44" y="4" width="16" height="16" rx="3" fill="#8f8172"/> <rect x="4" y="24" width="16" height="16" rx="3" fill="#8f8172"/> <rect x="24" y="24" width="16" height="16" rx="3" fill="#8f8172"/> <rect x="44" y="24" width="16" height="16" rx="3" fill="#e8643a"/> <rect x="4" y="44" width="16" height="16" rx="3" fill="#e8643a"/> <rect x="24" y="44" width="16" height="16" rx="3" fill="#8f8172"/> <rect x="44" y="44" width="16" height="16" rx="3" fill="#8f8172"/></svg>Proofsheet</div>
+    <div>By <a href="https://jadewang.me">Jade Q Wang</a>, made with Claude Code. Code MIT; third-party assets keep their own licences (<a href="https://github.com/jadeqwang/proofsheet/blob/main/CREDITS.md">CREDITS.md</a>).</div>
+    <div style="margin-top:6px"><a href="https://github.com/jadeqwang/proofsheet">github.com/jadeqwang/proofsheet</a></div>
+  </div>
+  <div class="qr" id="qr"><img src="img/qr.svg" alt="QR code linking to proofsheet.cc"><div style="font-size:13.5px">Scan to open this page<br><span style="color:var(--muted)">proofsheet.cc</span></div></div>
+</div></footer>
+
+<script>
+document.querySelectorAll('.cmp').forEach(c=>{
+  const set=x=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',Math.max(0,Math.min(100,(x-r.left)/r.width*100))+'%')};
+  let down=false;
+  c.addEventListener('pointerdown',e=>{down=true;c.setPointerCapture(e.pointerId);set(e.clientX)});
+  c.addEventListener('pointermove',e=>{if(down||e.pointerType==='mouse')set(e.clientX)});
+  c.addEventListener('pointerup',()=>down=false);
+  
+  c.addEventListener('keydown',e=>{const v=parseFloat(getComputedStyle(c).getPropertyValue('--x'))||50;
+    if(e.key==='ArrowLeft')c.style.setProperty('--x',Math.max(0,v-5)+'%');
+    if(e.key==='ArrowRight')c.style.setProperty('--x',Math.min(100,v+5)+'%');});
+});
+document.querySelectorAll('.pc .cp').forEach(b=>b.addEventListener('click',async()=>{
+  const t=b.parentElement.querySelector('p').textContent;
+  try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}
+  b.textContent='Copied';b.classList.add('ok');setTimeout(()=>{b.textContent='Copy';b.classList.remove('ok')},1600);
+}));
+</script>
+</body>
+</html>

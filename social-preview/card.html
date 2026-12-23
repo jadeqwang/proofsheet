@@ -1,0 +1,58 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Proofsheet social preview (1280x640)</title>
+<style>
+:root{--bg:#14110f;--bg2:#1c1815;--card:#221d19;--line:#3a322b;--ink:#f1e9df;--muted:#b5a898;--accent:#e8643a;--gold:#f0b35a;
+--serif:"Iowan Old Style","Palatino Linotype",P052,Palatino,serif;--sans:"Noto Sans","Liberation Sans",sans-serif;--mono:"Noto Sans Mono","DejaVu Sans Mono",monospace}
+*{box-sizing:border-box;margin:0}
+body{width:1280px;height:640px;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--sans);position:relative}
+.left{position:absolute;left:44px;top:30px;width:480px}
+.brand{display:flex;align-items:center;gap:14px;font:600 34px/1 var(--serif)}
+.brand i{font-weight:400;margin-left:1px}
+h1{font:600 53px/1.04 var(--serif);letter-spacing:-.015em;margin-top:20px}
+h1 em{color:var(--gold);font-style:italic}
+.agent{margin-top:18px;width:456px;background:#0d0b0a;border:1px solid var(--line);border-radius:12px;padding:11px 18px;font:16px/1.55 var(--mono);color:var(--muted);white-space:nowrap}
+.agent .u{color:var(--ink)}.agent .u b{color:var(--accent)}.agent .ok{color:#8fbf7a}
+.agent .cur{display:inline-block;width:9px;height:18px;background:var(--accent);vertical-align:-3px}
+.view{position:absolute;left:548px;top:0;width:732px;height:412px;overflow:hidden;border-left:1px solid var(--line);background:#000}
+.view img{position:absolute;inset:0;width:732px;height:412px}
+.view .g{clip-path:inset(0 calc(100% - 247px) 0 0);filter:brightness(1.5)}
+.wipe{position:absolute;left:246px;top:0;bottom:0;width:3px;background:var(--accent)}
+.wipe:after{content:"‹ ›";position:absolute;left:-17px;top:188px;width:37px;height:37px;border-radius:50%;background:var(--accent);color:#1a0f0a;font:700 19px/33px var(--sans);text-align:center}
+.tag{position:absolute;top:16px;font:600 16px/1 var(--mono);padding:8px 11px;border-radius:7px;background:rgba(13,11,10,.82);color:var(--ink)}
+.tl{position:absolute;left:0;right:0;top:412px;bottom:0;background:var(--bg2);border-top:1px solid var(--line)}
+.ruler{height:30px;border-bottom:1px solid var(--line);position:relative;font:13px/30px var(--mono);color:var(--muted)}
+.ruler span{position:absolute;padding-left:7px;border-left:1px solid #5a4e43}
+.lab{position:absolute;left:0;width:104px;padding-left:44px;font:600 14px/1 var(--mono);color:var(--muted)}
+.row{position:absolute;left:112px;right:0}
+.clip{position:absolute;top:0;height:78px;border-radius:6px;background:center/cover;border:1px solid #0008}
+.clip.sel{outline:3px solid var(--accent);outline-offset:0;z-index:2}
+.ly{position:absolute;top:0;height:32px;border-radius:6px;background:#5a4220;color:#ffdca4;font:italic 18px/31px var(--serif);padding:0 12px;white-space:nowrap}
+.ph{position:absolute;top:0;bottom:0;left:760px;width:2px;background:var(--ink);z-index:5}
+.ph:before{content:"";position:absolute;left:-8px;top:0;border:9px solid transparent;border-top:13px solid var(--ink);border-bottom:0}
+</style>
+<div class="left">
+ <div class="brand"><svg viewBox="4 4 56 56" width="38" height="38" id="mk"></svg><span>proof<i>sheet</i></span></div>
+ <h1>Open-source toolkit for <em>agentic<br>video editing</em></h1>
+ <div class="agent"><div class="u"><b>&gt;</b> paint this shot from the 3D guide</div>
+ <div><span class="ok">✓</span> guide rendered, frame painted</div>
+ <div><span class="ok">✓</span> hands, props and patch match</div>
+ <div><span class="ok">✓</span> cut to the lyric <span class="cur"></span></div></div>
+</div>
+<div class="view"><img src="../site/img/hero-paint.jpg"><img class="g" src="../site/img/hero-guide.jpg"><div class="wipe"></div>
+ <div class="tag" style="left:16px">3D guide</div><div class="tag" style="left:266px">painted</div></div>
+<div class="tl"><div class="ruler" id="r"></div>
+ <div class="lab" style="top:73px">shots</div><div class="row" id="shots" style="top:40px"></div>
+ <div class="lab" style="top:137px">lyrics</div><div class="row" style="top:127px" id="ly"></div>
+ <div class="lab" style="top:187px">song</div><svg class="row" id="wav" style="top:167px" width="1168" height="50"></svg>
+ <div class="ph"></div></div>
+<script>
+mk.innerHTML=[0,1,0,0,0,1,1,0,0].map((a,i)=>`<rect x="${4+i%3*20}" y="${4+(i/3|0)*20}" width="16" height="16" rx="3" fill="${a?'#e8643a':'#8f8172'}"/>`).join('');
+for(let i=0;i<8;i++)r.innerHTML+=`<span style="left:${112+i*160}px">2:${44+i*2}</span>`;
+let x=0;const I='../site/img/';
+for(const [s,w] of [['thumbs/2.jpg',118],['thumbs/4.jpg',138],[I+'pair-piano-paint.jpg',140],['thumbs/9.jpg',92],[I+'hero-paint.jpg',224],[I+'pair-moon-paint.jpg',140],['thumbs/8.jpg',138],['thumbs/10.jpg',100],['thumbs/6.jpg',120]]){
+ shots.innerHTML+=`<div class="clip" style="left:${x}px;width:${w-4}px;background-image:url(${s})"></div>`;x+=w}
+shots.children[4].classList.add('sel');
+ly.innerHTML='<div class="ly" style="left:488px;width:220px">And I can’t give you<span style="margin-left:14px">proof</span></div>';
+let p='',seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+for(let i=0;i<292;i++){const b=i%20/20,h=4+38*(.3+.7*Math.exp(-b*3.2))*(.45+.55*rnd());p+=`<rect x="${i*4}" y="${25-h/2}" width="2.4" height="${h}" rx="1.2" fill="${i*4<648?'#e8643a':'#8f8172'}"/>`}
+wav.innerHTML=p;
+</script>

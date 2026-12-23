@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 64" width="300" height="64">
+  <g>
+  <rect x="4" y="4" width="16" height="16" rx="3" fill="#8f8172"/>
+  <rect x="24" y="4" width="16" height="16" rx="3" fill="#e8643a"/>
+  <rect x="44" y="4" width="16" height="16" rx="3" fill="#8f8172"/>
+  <rect x="4" y="24" width="16" height="16" rx="3" fill="#8f8172"/>
+  <rect x="24" y="24" width="16" height="16" rx="3" fill="#8f8172"/>
+  <rect x="44" y="24" width="16" height="16" rx="3" fill="#e8643a"/>
+  <rect x="4" y="44" width="16" height="16" rx="3" fill="#e8643a"/>
+  <rect x="24" y="44" width="16" height="16" rx="3" fill="#8f8172"/>
+  <rect x="44" y="44" width="16" height="16" rx="3" fill="#8f8172"/></g>
+  <text x="84" y="46" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif" font-size="42" font-weight="600" letter-spacing="-.5" fill="#14110f">proof<tspan font-style="italic" font-weight="400" dx="1">sheet</tspan></text>
+</svg>

@@ -55,6 +55,7 @@ Optional: if an agent should read calls from disk instead, serve a folder holdin
 | `scenes[].extra` | Comparisons and contact sheets: `[{path, label}]`, shown only in the large view |
 | `scenes[].span` | `[start, end]` seconds if already in the film; leave out if not |
 | `scenes[].suggest` | Section id somebody proposed. Shown as "(suggested)", never applied |
+| `scenes[].section` | Section id the director asked for. The scene sits there until they move it on the page; their own choice always wins |
 | `scenes[].watch` | Globs of output folders. The builder names files newer than anything listed, so the shelf can't go stale quietly |
 
 Status: ready. First built for a film with about twenty 3D sets.
