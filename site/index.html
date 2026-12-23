@@ -96,6 +96,10 @@ nav a.l:hover{color:var(--ink)}
 .feature{display:grid;grid-template-columns:5fr 7fr;gap:52px;align-items:start;margin-top:56px}
 .feature.flip{grid-template-columns:7fr 5fr}
 .feature.flip .txt{order:2}
+.feature.stack{grid-template-columns:1fr;gap:26px}
+.feature.stack .txt{display:grid;grid-template-columns:1fr 1fr;gap:10px 52px;align-items:start}
+.feature.stack ul{margin-top:0}
+@media (max-width:900px){.feature.stack .txt{grid-template-columns:1fr}}
 .feature .shot img{border-radius:12px;border:1px solid var(--line);box-shadow:0 24px 60px -30px rgba(0,0,0,.9)}
 .feature .shot figcaption{font-size:13.5px;color:var(--faint);margin-top:10px}
 .feature ul{padding-left:0;list-style:none;margin:18px 0 0}
@@ -317,6 +321,24 @@ document.getElementById('nvid').textContent = document.querySelectorAll('.videos
     </div>
   </div>
 
+  <div class="feature stack">
+    <div class="txt">
+      <div>
+        <h3>Scene shelf</h3>
+        <p style="color:var(--muted)">For the middle of a project, when there are dozens of scenes and no edit yet. See every scene and how finished it is, then drag it to roughly where it belongs in the song. Nothing needs a timecode.</p>
+      </div>
+      <ul>
+        <li><b>Real pictures at every stage</b>, from 3D set to finished motion.</li>
+        <li><b>Try a clip against a lyric</b> to see how it sits, without placing it.</li>
+        <li><b>Pin what you like</b> before it has anywhere to go.</li>
+      </ul>
+    </div>
+    <figure class="shot" style="margin:0">
+      <img src="img/scene-shelf.jpg" alt="The scene shelf's song wall: a tray of unplaced scene cards marked Anywhere yet, above columns for the intro, verses and refrain with scene cards placed under them" loading="lazy" width="2000" height="1256">
+      <figcaption><i>Industrial Revolution</i>, in progress: scenes that could go anywhere at the top, the song's sections below.</figcaption>
+    </figure>
+  </div>
+
   <div class="feature">
     <div class="txt">
       <h3>Keyframe player</h3>
@@ -341,7 +363,6 @@ document.getElementById('nvid').textContent = document.querySelectorAll('.videos
     <div class="txt">
       <h3>And the rest of the shelf</h3>
       <ul>
-        <li><b>Scene shelf</b>: every scene by stage, sorted loosely by song section before anything has a timecode.</li>
         <li><b>A/B sync player</b>: two takes of a sung shot, side by side, on the real mix.</li>
         <li><b>Lip-sync picker</b>: slide a clip a few frames earlier or later until mouth and voice land together.</li>
         <li><b>Take-verdict gallery</b>: usable / maybe / no for every take, next to what the agent measured.</li>
@@ -482,6 +503,7 @@ document.getElementById('nvid').textContent = document.querySelectorAll('.videos
     <div class="pc"><div class="pc-h"><b>A hard shot</b><span>hard-shots/PLAYBOOK.md</span></div><p>In this shot a hand holds a cup and the models keep getting the fingers wrong. Follow the hard-shots playbook to plan, guide and paint it. See <span class="u">github.com/jadeqwang/proofsheet</span></p><button type="button" class="cp">Copy</button></div>
     <div class="pc"><div class="pc-h"><b>Human dub</b><span>karaoke/ · audio/dub-comp/</span></div><p>I re-sang my Suno song and put all my takes in ./takes. Score every line of every take against the Suno lead, pick the best take for each line, and build me a comped vocal. See <span class="u">github.com/jadeqwang/proofsheet</span></p><button type="button" class="cp">Copy</button></div>
     <div class="pc"><div class="pc-h"><b>Check the clips</b><span>qa/</span></div><p>Check these generated clips for stutters, frozen endings and lip-sync drift, and put the ones that fail on a page for me to look at. See <span class="u">github.com/jadeqwang/proofsheet</span></p><button type="button" class="cp">Copy</button></div>
+    <div class="pc"><div class="pc-h"><b>Scene shelf</b><span>review-pages/scene-shelf</span></div><p>Put every scene we have on one page, with the latest picture or clip at each stage, and let me drag them to roughly where they belong in the song. Mark the ones waiting for me. See <span class="u">github.com/jadeqwang/proofsheet</span></p><button type="button" class="cp">Copy</button></div>
     <div class="pc"><div class="pc-h"><b>Animatic</b><span>review-pages/keyframe-player</span></div><p>Lay out my keyframes as an animatic that plays in time with the song, with the alternates for each shot so I can swap them. See <span class="u">github.com/jadeqwang/proofsheet</span></p><button type="button" class="cp">Copy</button></div>
     <div class="pc"><div class="pc-h"><b>Lyrics on screen</b><span>karaoke/ · subtitles/</span></div><p>Make a karaoke version of my video and YouTube captions from my lyrics and song.wav. See <span class="u">github.com/jadeqwang/proofsheet</span></p><button type="button" class="cp">Copy</button></div>
   </div>
