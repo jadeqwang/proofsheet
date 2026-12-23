@@ -223,7 +223,7 @@ footer .big{font:600 26px var(--serif);color:var(--ink);margin-bottom:6px;displa
   <div>
     <div class="eyebrow">Open source · MIT</div>
     <h1>Open-source toolkit for <em>agentic <span class="nw">video editing</span></em></h1>
-    <p class="lede">Tools for making music videos with AI image and video models, from timing a song to checking the final cut. They grew out of seven music videos made with Claude Code agents, and are collected here so the next video doesn't start from scratch.</p>
+    <p class="lede">Tools for making music videos with AI image and video models, from timing a song to checking the final cut. They come out of an ongoing series of music videos made with Claude Code agents, and are collected here so the next video doesn't start from scratch.</p>
     <div class="btns">
       <a class="btn primary" href="https://github.com/jadeqwang/proofsheet">View on GitHub</a>
       <a class="btn" href="#videos">Watch the videos</a>
@@ -239,7 +239,7 @@ footer .big{font:600 26px var(--serif);color:var(--ink);margin-bottom:6px;displa
   </figure>
 </div>
 <div class="wrap"><div class="stats">
-  <div class="stat"><b>7</b><span>music videos released</span></div>
+  <div class="stat"><b id="nvid">7</b><span>music videos released</span></div>
   <div class="stat"><b>400+</b><span>scripts and pages</span></div>
   <div class="stat"><b>10</b><span>kinds of review &amp; decision page</span></div>
   <div class="stat"><b>1</b><span>playbook for the shots models get wrong</span></div>
@@ -248,8 +248,8 @@ footer .big{font:600 26px var(--serif);color:var(--ink);margin-bottom:6px;displa
 
 <section id="videos"><div class="wrap">
   <div class="eyebrow">Where it comes from</div>
-  <h2>Seven music videos, one toolkit</h2>
-  <p class="lede">Independent music videos by the musician <a href="https://jadewang.me">Jade Q Wang</a>. Every tool here was built for one of them, then generalised. The album is still a work in progress (follow along at <a href="https://jadewang.me">jadewang.me</a>), and the toolkit will grow with it: new tools get built as the next videos need them.</p>
+  <h2>A toolkit that grows with every new project</h2>
+  <p class="lede">Independent music videos by the musician <a href="https://jadewang.me">Jade Q Wang</a>. Every tool here was built for one of them, then generalised. The album is still a work in progress (follow along at <a href="https://jadewang.me">jadewang.me</a>), and new tools get built as the next videos need them.</p>
   <div class="videos">
     <a class="vid" href="https://www.youtube.com/watch?v=xk2WN7TQn88"><div class="th" style="background-image:url(https://i.ytimg.com/vi/xk2WN7TQn88/hqdefault.jpg)"></div><div class="t">Rare Earth<small>techno remix</small></div></a>
     <a class="vid" href="https://www.youtube.com/watch?v=GKVOH-Tjd2U"><div class="th" style="background-image:url(https://i.ytimg.com/vi/GKVOH-Tjd2U/hqdefault.jpg)"></div><div class="t">Orbital Sunrise<small>&nbsp;</small></div></a>
@@ -260,6 +260,8 @@ footer .big{font:600 26px var(--serif);color:var(--ink);margin-bottom:6px;displa
     <a class="vid" href="https://www.youtube.com/watch?v=OjC0zDVS0dk"><div class="th" style="background-image:url(https://i.ytimg.com/vi/OjC0zDVS0dk/hqdefault.jpg)"></div><div class="t">Proof<small>&nbsp;</small></div></a>
   </div>
 </div></section>
+<script>/* the "music videos released" stat counts the cards above, so adding a card updates it */
+document.getElementById('nvid').textContent = document.querySelectorAll('.videos .vid:not(.soon)').length;</script>
 
 <section id="how"><div class="wrap">
   <div class="eyebrow">The loop</div>
