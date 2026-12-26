@@ -88,6 +88,22 @@ def wall(D, A):
 def media(s, path): return next((m for m in s['media'] if m['path'] == path), None)
 
 
+HOLD = .3      # seconds a scene stays on screen after its hit, at least
+
+
+def hits(D, A):
+    """[(scene id, on screen from, hit, what)]: moments that must land on the music, e.g. a door that slams on the drum. `hits` in
+    scenes.json: song second, `lead` = seconds of run-up that must be seen first. Only for a chosen take timed by its own music."""
+    out = []
+    for x, L in wall(D, A):
+        for s in L if x['id'] else []:
+            m = media(s, A.get(s['id'], {}).get('take')) or (s['media'] or [{}])[0]
+            for h in s.get('hits') or []:
+                if m.get('video') and m.get('at') is not None and m['at'] <= h['song'] + .02 and h['song'] + HOLD <= m['at'] + m['dur']:
+                    out.append((s['id'], round(max(m['at'], h['song'] - h.get('lead', 0)), 3), h['song'], h['what']))
+    return out
+
+
 def slots(D, A):
     """{id: (start, end)} for the pinned scenes on the wall. The film time, but when the chosen take is longer and matches the
     song beyond it, the slot grows with the take as far as the wall leaves that stretch free. Without this a longer take was
@@ -105,6 +121,10 @@ def slots(D, A):
             lo = max([0] + [min(q, a) for i, p, q in held if i != s['id'] and p < a]); hi = min([D['duration']] + [max(p, b) for i, p, q in held if i != s['id'] and q > b])
             a, b = max(lo, min(a, m['at'])), min(hi, max(b, m['at'] + m['dur']))
         out[s['id']] = (round(a, 3), round(b, 3))
+    for i, on, t, _ in hits(D, A):      # the run-up to a hit belongs to the scene that hits
+        for k, (a, b) in out.items():
+            if k == i and on < a <= t + .05: out[k] = (on, b)
+            elif k != i and a < on < b <= t + HOLD: out[k] = (a, on)
     return out
 
 
@@ -131,7 +151,7 @@ Rules, most important first:
 1. The song wall wins: each scene goes in its section, in the wall's order. Where the wall disagrees with an older film time, follow the wall and say what gives way.
 2. Follow the director's notes literally (a clip that "begins at" a lyric starts when that lyric starts; if they ask about varying speed, choose a sensible speed and say what it does to the length).
 3. Scenes whose section has not changed keep their film time and film clip unless a neighbour needs the room. Scenes marked FIXED keep their time, and fill all of it; only trim one when the wall itself puts another scene in the same stretch, then trim by whole beats and add a question. A FIXED scene moved to the next section because most of it plays there stays at its film time.
-4. A clip marked LIP-SYNC must run at exactly its given song time, at speed 1, whole. Other shots give way.
+4. A clip marked LIP-SYNC must run at exactly its given song time, at speed 1, whole. Other shots give way. The same goes for a scene marked MUST LAND: it is on screen, at its own song time and speed 1, for the whole stretch given there. The shot before it ends where that stretch starts, even if that shortens a film time or the end of a sung word.
 5. Use the take marked PREFERRED. Otherwise prefer a pinned moving clip, then the first take. Never use a take labelled rejected, do not use, compare, or reference for something else. A clip marked "machine/beat clip" (it has a song time) should keep its phase: shift it by whole beats, keep speed 1. Clips without that may run at speed 0.5 to 2.
 6. Cut on beats, best on downbeats, or on the start of a sung word. Do not cut within 0.3 s after a sung line starts.
 7. No shot under 0.7 s; aim for 1.5 s or more. If a section holds more than it can show, shorten stills first, then trim clips; only leave a scene out (not_placed) if it cannot get 0.7 s. A video never runs past its own end; a still can be any length, but do not stretch one past about 5 s to hide a gap.
@@ -142,7 +162,7 @@ Write for the director in plain words, times as m:ss. Shots must not overlap."""
 
 
 def prompt(run):
-    D, c = load(run); A = c['calls']; W = wall(D, A); SL = slots(D, A); L = [RULES, '', '# The song', 'Length on screen %.1f s; singing and music end at %.2f s.' % (D['duration'], D['song_end']), '', 'Sung lines (start, end):']
+    D, c = load(run); A = c['calls']; W = wall(D, A); SL = slots(D, A); HT = hits(D, A); L = [RULES, '', '# The song', 'Length on screen %.1f s; singing and music end at %.2f s.' % (D['duration'], D['song_end']), '', 'Sung lines (start, end):']
     L += ['- %.2f to %.2f  %s' % (l['t'], l['end'], l['text']) for l in D['lines']]
     beats, bar = D['beats'], D['bar']
     if beats: L += ['', 'Beats; each line is one bar, downbeat first:'] + ['bar %d: %s' % (i // bar + 1, ', '.join('%.2f' % b for b in beats[i:i + bar])) for i in range(0, len(beats), bar)]
@@ -156,6 +176,7 @@ def prompt(run):
         for n, s in enumerate(S, 1):
             a = A.get(s['id'], {}); f = '%.2f to %.2f' % SL.get(s['id'], tuple(s['span'])) if s['span'] else 'not in the film'
             L.append('%d. %s, id "%s". Goes with: %s. Film time: %s%s.%s' % (n, s['title'], s['id'], s['line'], f, ', MOVED here by the director' if s['span'] and a.get('move') is not None and a['move'] != film_sec(D, s) else '', ' FIXED.' if s.get('pin') else ''))
+            L += ['   MUST LAND: %s at %.2f. On screen from %.2f to at least %.2f.' % (w, t, on, t + HOLD) for i, on, t, w in HT if i == s['id']]
             if a.get('note'): L.append('   DIRECTOR\'S NOTE: ' + a['note'])
             if s.get('now'): L.append('   Status: ' + s['now'])
             pins = {p for p, v in (a.get('pins') or {}).items() if v.get('on')}
@@ -221,6 +242,10 @@ def check(run, D, c):
         for x, y in ((a, mine[0]['t']), (mine[-1]['end'], b)):
             free = y - x - sum(max(0, min(y, q['end']) - max(x, q['t'])) for q in shots if q['id'] != i)
             if y - x > .15 and free > .15: bad.append('%s is cut short: it is fixed to %.2f to %.2f, and %.2f to %.2f is left empty' % (i, a, b, x, y))
+    for i, on, t, w in hits(D, A):
+        at = lambda q: (media(S[i], q['path']) or {}).get('at') if q.get('path') else None
+        if any(q['id'] == i for q in shots) and not any(q['id'] == i and at(q) is not None and q['t'] <= on + .02 and q['end'] >= t + HOLD - .02 and q['speed'] == 1 and abs(q['t'] - q['from'] - at(q)) <= .03 for q in shots):
+            bad.append('%s: "%s" must land at %.2f, so it has to be on screen from %.2f to at least %.2f at its own song time; end the shot before it at %.2f' % (i, w, t, on, t + HOLD, on))
     first = {}
     for q in shots:
         if q['id'] in sec and q['id'] not in putd: first.setdefault(q['id'], q['t'])

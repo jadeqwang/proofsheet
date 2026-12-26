@@ -78,7 +78,7 @@ def build(shelf, film_path=None):
         cell = sc['stages'][best['stage']] if best else {}
         e = dict(id=sc['id'], title=sc['title'], line=sc.get('line', ''), now=sc.get('now', ''), updated=sc.get('updated', ''), span=sc.get('span'), suggest=sc.get('suggest'), media=media,
                  tag=best['tag'] if best else 'wgrey', finished=bool(best and best['stage'] == order[-1]), approved=bool(cell.get('approved')), doing=cell.get('state') == 'doing')
-        for k in ('section', 'pin', 'at'):
+        for k in ('section', 'pin', 'at', 'hits'):
             if sc.get(k) is not None:
                 e[k] = sc[k]
         if e.get('pin') and not e['span']:

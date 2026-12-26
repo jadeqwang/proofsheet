@@ -29,6 +29,7 @@ both from the same local server: the wall order is shared through the browser's 
 |---|---|
 | `scenes[].pin` | `true`: the director fixed this scene's place in the song. Needs a `span`. The wall and the arranger may not move it |
 | `scenes[].at` | Song second where the clip must start, for lip-sync. It then plays at exactly that time, over whatever is there |
+| `scenes[].hits` | `[{song, lead, what}]`: a moment that must land on the music, such as a door that slams on the drum. `song` = the second it lands, `lead` = seconds of run-up to show first. The arranger may not cover it; the shot before gives way. Shown as a white diamond on the time bar. Needs a take whose own music matches the song |
 | `scenes[].play` | `{path, instead_of: [paths]}`: the take to play for this scene, and older takes to leave out here |
 | `song.lines[].end` | When the line stops being sung. Default: the next line, at most 6 s |
 | `song.beats`, `song.bar` | Beat times in seconds from the first downbeat, and beats per bar (default 4). The arranger cuts on them |
@@ -60,6 +61,8 @@ The default agent is Claude Code (`claude -p`); set `ARRANGE_AGENT` to use anoth
 - **A fixed place is not a fixed length.** A pinned scene used to be held to its old film slot even after the director chose a longer take, so
   the take was silently cut and a gap left beside it. A slot now grows with the chosen take, as far as the wall leaves that stretch free, and
   `check()` refuses a pinned scene that is cut short next to an empty stretch (`slots()` in arrange.py).
+- **A cut can hide a hit that is timed right.** A slam landed exactly on the music inside its clip, but the shot before was held past it. Nothing
+  in the brief said the moment mattered. Mark it with `hits`, with its run-up: a strike seen without its swing reads as a jump.
 - **Check an agent's timing with code, not by reading it.** The same wall gave a right answer on one run and a cut clip on the next.
 - **Ask for the rule that was broken, with numbers.** Sending back "fixed to 20.00 to 30.00, and 25.00 to 30.00 is left empty" gets a fix.
 - **Never invent a time.** A scene with no measured or given time is listed by section only.

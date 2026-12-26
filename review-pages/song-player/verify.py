@@ -71,7 +71,14 @@ def main():
         ok(sl['ride'][0] == 20 and abs(sl['ride'][1] - 30) < .1, 'and forward to its end, but not over its neighbour: %s' % (sl['ride'],))
         ok(A.slots(D, {k: v for k, v in CALLS.items() if k != 'room'})['ride'] == (20, 25), 'it does not grow over a scene that is on the wall')
         ok(A.slots(D, dict(CALLS, spare=dict(place='c')))['ride'][1] == 25, 'nor into a section where an untimed scene needs room')
+        # a moment that must land on the music: seen, with its run-up, whatever stood there before
+        H = json.loads(json.dumps(D)); next(s for s in H['wall']['scenes'] if s['id'] == 'ride')['hits'] = [dict(song=20, lead=.5, what='the door slams')]; hs = A.slots(H, CALLS)
+        ok(hs['ride'][0] == 19.5 and hs['bridge'][1] == 19.5, 'the run-up to a hit is taken from the scene before it')
         run = os.path.join(d, 'arrange', 'unit'); os.makedirs(run)
+        for late in (True, False):
+            z = shots(False); br, ri = z['shots'][2:4]
+            if not late: br['end'] = ri['t'] = 19.5; ri['from'] = 1.5
+            json.dump(z, open(os.path.join(run, 'arrangement.json'), 'w')); e, _ = A.check(run, H, dict(calls=CALLS)); ok(bool(e) == late and all('must land' in x for x in e), 'check %s' % ('catches a hit with its run-up cut' if late else 'accepts a hit that lands'))
         for short in (True, False):
             json.dump(shots(short), open(os.path.join(run, 'arrangement.json'), 'w')); e, _ = A.check(run, D, dict(calls=CALLS))
             ok(sum('cut short' in x for x in e) == (2 if short else 0) and len(e) == (2 if short else 0), 'check %s' % ('catches both cuts' if short else 'accepts the whole takes') + (': %s' % e if e else ''))

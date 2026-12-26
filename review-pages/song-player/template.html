@@ -42,6 +42,7 @@ a { color:#d9b56a; }
 #scrub .gap { position:absolute; top:26px; height:5px; background:#e0533a; opacity:.9; }
 #scrub .ln { position:absolute; top:31px; height:5px; background:#d9b56a; opacity:.55; }
 #scrub .sec { position:absolute; top:37px; height:15px; font-size:10px; color:#aaa; white-space:nowrap; overflow:hidden; border-left:1px solid #666; padding-left:3px; }
+#scrub .hit { position:absolute; top:22px; width:8px; height:8px; margin-left:-4px; background:#fff; transform:rotate(45deg); z-index:1; }
 #ph { position:absolute; top:0; bottom:0; width:2px; background:#fff; pointer-events:none; z-index:2; }
 .c-film { background:#6e6a66; }
 #now { padding:4px 0 10px; min-height:60px; }
@@ -167,13 +168,14 @@ const drawLegend = (T) => $('legend').innerHTML = Object.keys(T).map(k => `<span
 // ---- scrub bar (film time)
 const scrub = $('scrub');
 function buildScrub() {
-  scrub.querySelectorAll('.seg,.gap,.ln,.sec').forEach(x => x.remove());
+  scrub.querySelectorAll('.seg,.gap,.ln,.sec,.hit').forEach(x => x.remove());
   E.forEach((e) => {
     const s = document.createElement('div'); s.className = 'seg c-' + tagOf(e);
     s.style.left = (100 * e.t / dur) + '%'; s.style.width = (100 * (e.end - e.t) / dur) + '%';
     s.title = `${fmt(e.t)} ${e.id}: ${e.label}`; scrub.appendChild(s);
   });
   D.lines.forEach(l => { const s = document.createElement('div'); s.className = 'ln'; s.style.left = (100 * l.t / dur) + '%'; s.style.width = (100 * (l.end - l.t) / dur) + '%'; s.title = l.text; scrub.appendChild(s); });
+  D.wall.scenes.forEach(x => (x.hits || []).forEach(h => { const s = document.createElement('div'); s.className = 'hit'; s.style.left = (100 * h.song / dur) + '%'; s.title = `${fmt(h.song)} must land: ${h.what}`; scrub.appendChild(s); }));
   D.sections.forEach(([t, n], k) => { const s = document.createElement('div'); s.className = 'sec'; const t1 = k + 1 < D.sections.length ? D.sections[k + 1][0] : dur; s.style.left = (100 * t / dur) + '%'; s.style.width = (100 * (t1 - t) / dur) + '%'; s.textContent = n; s.title = n + ' ' + fmt(t); scrub.appendChild(s); });
 }
 function seekFromX(x) { const r = scrub.getBoundingClientRect(); seek(Math.min(dur - 0.05, Math.max(0, (x - r.left) / r.width * dur))); }
