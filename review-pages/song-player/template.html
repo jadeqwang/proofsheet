@@ -1,0 +1,666 @@
+<!-- Template for the song player, filled by build.py. Edit this file and rebuild; do not edit the built page. -->
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Song player</title>
+<style>
+:root { --gold:#b8892b; }
+* { box-sizing: border-box; }
+body { margin:0; font:14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; background:#1b1a19; color:#eee; }
+header { padding:12px 22px 6px; }
+header h1 { font-size:18px; margin:0 0 4px; font-weight:600; }
+header .sub { color:#aaa; font-size:12.5px; }
+a { color:#d9b56a; }
+#wrap { max-width:1320px; margin:0 auto; padding:0 18px; }
+#stage { position:relative; width:min(100%, calc((100vh - 290px) * 16 / 9)); min-width:480px; margin:0 auto; aspect-ratio:16/9; background:#000; overflow:hidden; border-radius:4px; }
+#stage img.fr { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; opacity:0; }
+#stage.xf img.fr { transition:opacity .45s ease; }
+#stage img.fr.on { opacity:1; }
+#stage video.main { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; display:none; background:#000; }
+#stage video.main.on { display:block; }
+#inset { position:absolute; right:2%; bottom:4%; width:28%; aspect-ratio:16/9; border:2px solid var(--gold); display:none; background:#000; }
+#inset video { width:100%; height:100%; object-fit:contain; }
+#inset span { position:absolute; left:4px; top:2px; font-size:11px; background:rgba(0,0,0,.6); padding:0 4px; }
+#ovl { position:absolute; left:0; top:0; right:0; padding:8px 12px; display:flex; justify-content:space-between; align-items:flex-start; pointer-events:none;
+       background:linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,0)); font-size:13px; }
+#ovl .id { font-weight:600; font-size:15px; }
+.badge { display:inline-block; font-size:11px; padding:1px 7px; border-radius:9px; margin-left:6px; vertical-align:1px; font-weight:600; color:#111; }
+.b-film { background:#bbb; }
+#cap { position:absolute; left:0; right:0; bottom:6%; text-align:center; pointer-events:none; }
+#cap span { display:inline-block; padding:4px 14px; background:rgba(244,239,230,.88); color:#3a342e; font:italic 20px Georgia, serif; }
+#lyric { text-align:center; min-height:38px; padding:8px 0 2px; font:italic 24px Georgia, serif; color:#f1e4c4; }
+#lyric.off { color:#666; font-size:15px; font-style:normal; font-family:system-ui, sans-serif; padding-top:14px; }
+#bar { display:flex; gap:10px; align-items:center; padding:6px 0 6px; flex-wrap:wrap; }
+#bar button, #bar select { background:#333; color:#eee; border:1px solid #555; border-radius:4px; padding:5px 12px; font-size:14px; cursor:pointer; }
+#bar select { padding:4px 6px; font-size:13px; }
+#bar button:hover { background:#444; }
+#play { min-width:76px; }
+#tm { font-variant-numeric:tabular-nums; min-width:150px; }
+#bar label { font-size:12.5px; color:#bbb; }
+#scrub { position:relative; height:52px; background:#2a2826; border-radius:3px; cursor:pointer; user-select:none; margin-bottom:4px; }
+#scrub .seg { position:absolute; top:0; height:26px; border-right:1px solid #1b1a19; opacity:.8; }
+#scrub .seg:hover { opacity:1; }
+#scrub .gap { position:absolute; top:26px; height:5px; background:#e0533a; opacity:.9; }
+#scrub .ln { position:absolute; top:31px; height:5px; background:#d9b56a; opacity:.55; }
+#scrub .sec { position:absolute; top:37px; height:15px; font-size:10px; color:#aaa; white-space:nowrap; overflow:hidden; border-left:1px solid #666; padding-left:3px; }
+#ph { position:absolute; top:0; bottom:0; width:2px; background:#fff; pointer-events:none; z-index:2; }
+.c-film { background:#6e6a66; }
+#now { padding:4px 0 10px; min-height:60px; }
+#now .lab { font-size:15px; }
+#now .fl { color:#e8a35a; font-size:12.5px; margin-top:2px; }
+#now .pk { color:#999; font-size:12px; }
+.legend span { margin-right:12px; font-size:12px; color:#bbb; }
+.legend i { display:inline-block; width:10px; height:10px; margin-right:4px; vertical-align:-1px; }
+h2 { font-size:15px; margin:22px 0 8px; font-weight:600; }
+#grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:8px; }
+.card { background:#262422; border:1px solid #333; border-radius:4px; padding:5px; cursor:pointer; font-size:12px; }
+.card.cur { outline:2px solid #fff; background:#34302c; }
+
+.card img, .card .vt { width:100%; aspect-ratio:16/9; object-fit:contain; background:#000; display:block; }
+.card .vt { display:flex; align-items:center; justify-content:center; color:#c7a2ea; font-size:13px; }
+.card .t { color:#aaa; font-variant-numeric:tabular-nums; }
+.card .id { font-weight:600; }
+.card .l { color:#ddd; margin-top:2px; }
+.card .rp { color:#999; font-size:11px; }
+/* song wall track */
+.c-wmove { background:#5c9a56; } .c-wstill { background:#c79a3c; } .c-wgrey { background:#8a5fb5; } .c-wfixed { background:#6e6a66; }
+.c-orig { background:repeating-linear-gradient(45deg,#4d86a8 0 5px,#2b4a5c 5px 10px); } .b-orig { background:#8fc3e0; } .wb.orig { border-top-color:#4d86a8; } .wb.fill { border:2px dashed #e0533a; } .alt.orig { border-left-color:#4d86a8; }
+.c-gap { background:repeating-linear-gradient(45deg,#e0533a 0 5px,#5a2118 5px 10px); }
+.b-wmove { background:#9fd49a; } .b-wstill { background:#ecc467; } .b-wgrey { background:#c7a2ea; } .b-wfixed { background:#bbb; } .b-gap { background:#f3816b; }
+.card.gap { border:1px dashed #e0533a; } .card.gap img { opacity:.25; }
+#stage.gapon img.fr.on { opacity:.22; }
+#gapTag { position:absolute; inset:0; display:none; place-content:center; text-align:center; pointer-events:none; font-size:30px; font-weight:700; color:#ff9a85; }
+#gapTag small { display:block; font-size:14px; font-weight:400; color:#ddd; }
+#wall[hidden] { display:none; }
+#wall .sum { font-size:16px; margin:0 0 4px; } #wall .sum b { color:#ff9a85; }
+#wall .how { color:#aaa; font-size:12.5px; margin:0 0 10px; max-width:90ch; }
+.wsec { display:grid; grid-template-columns:190px minmax(0,1fr); gap:14px; padding:10px 0; border-top:1px solid #3a3734; }
+.wsec h3 { margin:0; font-size:14px; } .wsec .ly { font:italic 13px/1.35 Georgia,serif; color:#d9cba4; margin:2px 0; } .wsec .tt { color:#aaa; font-size:12px; font-variant-numeric:tabular-nums; }
+.wsec .open { color:#ff9a85; font-size:12.5px; font-weight:600; } .wsec .full { color:#8c8; font-size:12.5px; }
+.wrow { display:flex; gap:5px; flex-wrap:wrap; }
+.wb { flex:1 1 118px; min-width:118px; max-width:420px; padding:0; border:1px solid #444; border-top-width:5px; border-radius:3px; background:#262422; color:#eee; font:inherit; font-size:12px; text-align:left; cursor:pointer; overflow:hidden; }
+.wb:hover { background:#34302c; } .wb.cur { outline:2px solid #fff; }
+.wb.wmove { border-top-color:#5c9a56; } .wb.wstill { border-top-color:#c79a3c; } .wb.wgrey { border-top-color:#8a5fb5; } .wb.wfixed { border-top-color:#6e6a66; }
+.wb img { display:block; width:100%; height:76px; object-fit:cover; background:#000; }
+.wb .x { display:block; padding:4px 7px 6px; } .wb b { display:block; line-height:1.25; } .wb .d { color:#aaa; font-variant-numeric:tabular-nums; } .wb .warn { display:block; color:#f0b06a; }
+.wb.gap { border:2px dashed #e0533a; background:#35201c; color:#ffb3a3; } .wb.gap b { font-size:17px; padding-top:10px; } .wb.gap .d { color:#d9a095; }
+.line { display:grid; grid-template-columns:270px minmax(0,1fr); gap:16px; padding:12px 0; border-top:1px solid #3a3734; }
+.line h3 { margin:0; font:italic 19px/1.3 Georgia,serif; color:#f1e4c4; font-weight:400; } .line.inst h3 { font:14px/1.4 system-ui,sans-serif; color:#aaa; }
+.line .tt { color:#aaa; font-size:12px; font-variant-numeric:tabular-nums; margin-top:3px; } .line .open { color:#ff9a85; font-size:12.5px; font-weight:600; }
+.also { margin-top:9px; font-size:12.5px; color:#bbb; } .also > span { display:block; margin-bottom:4px; }
+.alt { width:210px; border:1px solid #444; border-left:4px solid #6e6a66; border-radius:3px; background:#211f1d; overflow:hidden; font-size:12px; color:#ddd; }
+.alt.wmove { border-left-color:#5c9a56; } .alt.wstill { border-left-color:#c79a3c; } .alt.wgrey { border-left-color:#8a5fb5; }
+.alt img { display:block; width:100%; height:62px; object-fit:cover; } .alt div { padding:5px 7px 7px; } .alt .d { color:#aaa; display:block; } .alt button { margin-top:5px; }
+@media (max-width:760px) { .line { grid-template-columns:1fr; gap:6px; } }
+#wall [data-row].drop, .wb.drop { outline:2px solid #ffd27a; outline-offset:2px; }
+.alt[draggable=true] { cursor:grab; } .alt select { width:100%; margin-top:5px; background:#333; color:#eee; border:1px solid #555; border-radius:4px; padding:4px; font-size:12px; }
+.ctl { display:flex; flex-wrap:wrap; gap:4px; padding:5px 7px 7px; align-items:center; font-size:12px; } .ctl button { background:#333; color:#eee; border:1px solid #555; border-radius:4px; padding:3px 8px; cursor:pointer; }
+.wcell { flex:1 1 210px; min-width:210px; max-width:420px; display:flex; flex-direction:column; background:#262422; border-radius:3px; } .wcell .wb { max-width:none; flex:1 1 auto; }
+#wall .strip { display:flex; gap:6px; overflow-x:auto; padding-bottom:8px; } #wall .strip .alt { flex:0 0 200px; }
+.wloose { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:8px; }
+.wloose .wb { max-width:none; cursor:default; }
+#wall textarea { width:100%; height:90px; background:#262422; color:#eee; border:1px solid #555; border-radius:4px; font:12px/1.4 ui-monospace,monospace; padding:6px; }
+#arrange { margin:14px 0 4px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; font-size:14px; color:#ddd; } #arrgo { background:#c79a3c; color:#1a1816; border:0; border-radius:4px; padding:9px 16px; font-weight:600; font-size:14px; cursor:pointer; } #arrgo:disabled { opacity:.5; cursor:default; } #arrhelp { flex-basis:100%; color:#f0b06a; } #arrhelp code { user-select:all; overflow-wrap:anywhere; } #wall .qs { max-width:90ch; line-height:1.5; padding-left:20px; } #wall .qs li { margin:4px 0; }
+#arrange button.act, #wall button.act { background:#333; color:#eee; border:1px solid #555; border-radius:4px; padding:5px 12px; cursor:pointer; }
+@media (max-width:760px) { .wsec { grid-template-columns:1fr; gap:6px; } #stage { min-width:0; } }
+footer { color:#777; font-size:12px; padding:24px 0 40px; }
+kbd { background:#333; border:1px solid #555; border-radius:3px; padding:0 4px; font-size:11px; }
+</style></head>
+<body>
+<header><div style="max-width:1320px;margin:0 auto">
+<h1 id="h1"></h1>
+<div class="sub" id="sub"></div>
+</div></header>
+<div id="wrap">
+<div id="stage" class="xf">
+  <img id="imgA" class="fr" alt=""><img id="imgB" class="fr" alt="">
+  <div id="inset"><video muted playsinline preload="auto"></video><span></span></div>
+  <div id="gapTag"></div>
+  <div id="cap"></div>
+  <div id="ovl"><div><span class="id" id="oid"></span><span id="obadge"></span><div id="olab" style="font-size:12.5px;opacity:.92"></div></div><div id="otm" style="font-variant-numeric:tabular-nums;text-align:right"></div></div>
+</div>
+<div id="lyric" class="off"></div>
+<div id="bar">
+  <button id="prev" title="previous keyframe (Left arrow)">&#9664;&#9664;</button>
+  <button id="play" title="play / pause (Space)">Play</button>
+  <button id="next" title="next keyframe (Right arrow)">&#9654;&#9654;</button>
+  <span id="tm"></span>
+  <label>track <select id="track"></select></label>
+  <label><input type="checkbox" id="xfade" checked> crossfade</label>
+  <label><input type="checkbox" id="labels" checked> labels</label>
+  <label><input type="checkbox" id="follow"> grid follows</label>
+  <label>speed <select id="rate"><option>0.5</option><option>0.75</option><option selected>1</option></select></label>
+  <span title="A/V offset: + delays the picture against the sound. Keys [ and ] step 10 ms.">A/V
+    <button id="avm">&minus;</button><span id="avv">0 ms</span><button id="avp">+</button></span>
+  <span style="flex:1"></span>
+  <span style="color:#888;font-size:12px"><kbd>Space</kbd> play/pause &nbsp;<kbd>&larr;</kbd><kbd>&rarr;</kbd> keyframe &nbsp;<kbd>Shift</kbd>+<kbd>&larr;</kbd><kbd>&rarr;</kbd> 5 s</span>
+</div>
+<div id="scrub"><div id="ph"></div></div>
+<div class="legend" id="legend"></div>
+<div id="now"></div>
+<audio id="au" preload="auto"></audio>
+<section id="wall" hidden></section>
+<h2>Everything playing, in order <span style="color:#888;font-weight:400;font-size:12.5px">(click one to jump there)</span></h2>
+<div id="grid"></div>
+<footer>Built <span id="built"></span> by <code>song-player/build.py</code>. The film is never changed from this page.</footer>
+</div>
+<script>
+const D = /*__DATA__*/null;
+const $ = (id) => document.getElementById(id);
+const esc = (x) => String(x == null ? '' : x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fmt = (s) => { s = Math.round(Math.max(0, s || 0) * 10) / 10; const m = Math.floor(s / 60), x = s - m * 60; return m + ':' + (x < 10 ? '0' : '') + x.toFixed(1); };
+const TAG = { film: 'in the film', gap: 'gap' };
+const WTAG = { wmove: 'moving', wstill: 'still picture only', wgrey: 'early draft only', wfixed: 'not on the wall', orig: 'extra clip', gap: 'gap' };
+const tagOf = (e) => e.tag;
+const badge = (e) => `<span class="badge b-${tagOf(e)}">${esc(TAG[tagOf(e)] || WTAG[e.tag])}</span>`;
+const au = $('au'), dur = D.duration, KEY = (k) => 'song-player-' + D.key + '-' + k;
+au.src = D.audio; document.title = D.title + ' · song player'; $('h1').textContent = D.title + ' · every scene, played with the song';
+
+let E = D.plan, N = E.length;
+const W0 = D.wall.scenes;
+let cur = -1, showA = true, vids = {}, curVid = null, dragging = false;
+
+$('sub').innerHTML = `Built ${esc(D.built)} &middot; ${W0.length} scenes, ${W0.filter(s => s.span).length} in the film &middot; ${fmt(dur)} &middot; <a href="${esc(D.shelf)}">scene shelf</a>`;
+$('built').textContent = D.built;
+const drawLegend = (T) => $('legend').innerHTML = Object.keys(T).map(k => `<span><i class="c-${k}"></i>${esc(T[k])}</span>`).join('') +
+  '<span><i style="background:#d9b56a"></i>sung line</span>';
+
+// ---- scrub bar (film time)
+const scrub = $('scrub');
+function buildScrub() {
+  scrub.querySelectorAll('.seg,.gap,.ln,.sec').forEach(x => x.remove());
+  E.forEach((e) => {
+    const s = document.createElement('div'); s.className = 'seg c-' + tagOf(e);
+    s.style.left = (100 * e.t / dur) + '%'; s.style.width = (100 * (e.end - e.t) / dur) + '%';
+    s.title = `${fmt(e.t)} ${e.id}: ${e.label}`; scrub.appendChild(s);
+  });
+  D.lines.forEach(l => { const s = document.createElement('div'); s.className = 'ln'; s.style.left = (100 * l.t / dur) + '%'; s.style.width = (100 * (l.end - l.t) / dur) + '%'; s.title = l.text; scrub.appendChild(s); });
+  D.sections.forEach(([t, n], k) => { const s = document.createElement('div'); s.className = 'sec'; const t1 = k + 1 < D.sections.length ? D.sections[k + 1][0] : dur; s.style.left = (100 * t / dur) + '%'; s.style.width = (100 * (t1 - t) / dur) + '%'; s.textContent = n; s.title = n + ' ' + fmt(t); scrub.appendChild(s); });
+}
+function seekFromX(x) { const r = scrub.getBoundingClientRect(); seek(Math.min(dur - 0.05, Math.max(0, (x - r.left) / r.width * dur))); }
+scrub.addEventListener('mousedown', (ev) => { dragging = true; seekFromX(ev.clientX); });
+window.addEventListener('mousemove', (ev) => { if (dragging) seekFromX(ev.clientX); });
+window.addEventListener('mouseup', () => { dragging = false; });
+
+// ---- grid
+let cards = [];
+function buildGrid() {
+  const grid = $('grid'); grid.innerHTML = ''; cards = [];
+  E.forEach((e, i) => {
+    const c = document.createElement('div'); c.className = 'card ' + tagOf(e); c.id = 'k-' + i;
+    c.innerHTML = (e.kind === 'still' && !e.img ? '<div class="vt">no picture</div>' : e.kind === 'still' ? `<img loading="lazy" src="${esc(e.img)}" alt="">` : `<div class="vt">&#9654; ${esc(e.id)}</div>`) +
+      `<div><span class="t">${fmt(e.t)}–${fmt(e.end)}</span>${badge(e)}</div><div class="id">${esc(e.id)}</div>` +
+      `<div class="l">${esc(e.label)}</div>`;
+    c.addEventListener('click', () => seek(e.t + 0.001));
+    grid.appendChild(c); cards.push(c);
+  });
+}
+// ---- playback (picture follows the song clock)
+function idxAt(t) { let lo = 0, hi = N - 1, r = 0; while (lo <= hi) { const m = (lo + hi) >> 1; if (E[m].t <= t + 1e-6) { r = m; lo = m + 1; } else hi = m - 1; } return r; }
+function getVid(src, main) {
+  const k = (main ? 'm:' : 'i:') + src;
+  if (!vids[k]) {
+    const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = src;
+    if (main) { v.className = 'main'; $('stage').insertBefore(v, $('inset')); }
+    vids[k] = v;
+  }
+  return vids[k];
+}
+function target(e, off) {
+  for (const [a, b, c0, c1] of e.segs) {
+    if (off < b || b >= 900) { const rate = b >= 900 ? (e.rate || 1) : (c1 - c0) / (b - a); return [c0 + Math.max(0, off - a) * rate, rate]; }
+  }
+  const s = e.segs[e.segs.length - 1]; return [s[3], 0];
+}
+function syncVideo(v, want, rate, playing) {
+  if (!v || !isFinite(want)) return;
+  if (v.duration && want > v.duration - 0.04) { want = v.duration - 0.04; rate = 0; }
+  const r = rate * au.playbackRate;
+  if (playing && rate > 0) {
+    // toolkit soft lock: small drift pulled in by nudging the rate (+-15 %), big drift hard-seeks
+    const err = want - v.currentTime;
+    const nudge = Math.abs(err) > 0.02 ? Math.max(-0.15, Math.min(0.15, err * 3)) : 0;
+    const pr = Math.min(16, Math.max(0.0625, r * (1 + nudge)));
+    if (Math.abs(v.playbackRate - pr) > 1e-3) v.playbackRate = pr;
+    if (v.paused) v.play().catch(() => {});
+    if (Math.abs(err) > Math.max(0.3, rate * 0.12)) v.currentTime = want;
+  } else {
+    if (!v.paused) v.pause();
+    if (Math.abs(v.currentTime - want) > 0.03) v.currentTime = want;
+  }
+}
+function show(i) {
+  const e = E[i]; cur = i;
+  const A = $('imgA'), B = $('imgB');
+  if (curVid && (e.kind !== 'video' || curVid !== getVid(e.vsrc, true))) { curVid.pause(); curVid.classList.remove('on'); curVid = null; }
+  if (e.kind === 'still') {
+    const nxt = showA ? A : B, old = showA ? B : A;
+    if (!e.img) nxt.removeAttribute('src'); else if (nxt.getAttribute('src') !== e.img) nxt.src = e.img;
+    nxt.classList.add('on'); old.classList.remove('on'); showA = !showA;
+  } else {
+    A.classList.remove('on'); B.classList.remove('on');
+    curVid = getVid(e.vsrc, true); curVid.classList.add('on');
+  }
+  $('stage').classList.toggle('gapon', e.tag === 'gap');
+  $('gapTag').style.display = e.tag === 'gap' ? 'grid' : 'none';
+  $('gapTag').innerHTML = e.tag === 'gap' ? `GAP, ${(e.gapEnd - e.gapT).toFixed(1)} s<small>${esc(e.label)}</small>` : '';
+  document.querySelectorAll('#wall .wb[data-t]').forEach(b => b.classList.toggle('cur', e.t >= +b.dataset.t - 0.01 && e.t < +b.dataset.e - 0.01));
+  $('cap').innerHTML = e.card ? `<span>${esc(e.card)}</span>` : '';
+  $('oid').textContent = e.id; $('obadge').innerHTML = badge(e); $('olab').textContent = e.label;
+  $('now').innerHTML = `<div class="lab"><b>${fmt(e.t)}–${fmt(e.end)}</b> &nbsp;${esc(e.id)}${badge(e)} &nbsp;${esc(e.label)}</div>` +
+    (e.pick ? `<div class="pk">${esc(e.pick)}</div>` : '') + (e.note ? `<div class="fl">${esc(e.note)}</div>` : '');
+  cards.forEach((c, j) => c.classList.toggle('cur', j === i));
+  if ($('follow').checked && isPlaying() && cards[i]) { const r = cards[i].getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) cards[i].scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+  for (let j = i + 1; j < Math.min(N, i + 4); j++) {   // preload / pre-seek the next few
+    if (E[j].kind === 'still') { if (!E[j].img) continue; const im = new Image(); im.src = E[j].img; }
+    else { const v = getVid(E[j].vsrc, true), w = target(E[j], 0)[0]; if (v !== curVid && Math.abs(v.currentTime - w) > 0.02) { v.pause(); v.currentTime = w; } }
+  }
+}
+// silent tail clock past the song's end (a film can run longer than its song)
+let tail = null;
+let avMs = +(localStorage.getItem(KEY('av')) || 0);
+const avDelay = () => avMs / 1000;
+function avShow() { $('avv').textContent = (avMs > 0 ? '+' : '') + avMs + ' ms'; }
+function avNudge(d) { avMs = Math.max(-500, Math.min(1000, avMs + d)); localStorage.setItem(KEY('av'), avMs); avShow(); }
+$('avm').onclick = () => avNudge(-10); $('avp').onclick = () => avNudge(10); avShow();
+au.addEventListener('ended', () => { if (au.duration < dur - 0.05) tail = { t0: au.duration, w: performance.now(), paused: false }; });
+function clock() {
+  if (!tail) return au.currentTime || 0;
+  if (tail.paused) return tail.t0;
+  const t = tail.t0 + (performance.now() - tail.w) / 1000 * au.playbackRate;
+  if (t >= dur - 0.01) { tail = { t0: dur - 0.01, w: performance.now(), paused: true }; return tail.t0; }
+  return t;
+}
+const isPlaying = () => tail ? !tail.paused : !au.paused;
+function lineAt(t) { let r = null; for (const l of D.lines) if (t >= l.t - 0.15 && t < l.end + 0.5) r = l; return r; }   // latest-started line wins where a hold overlaps the next entry
+function secAt(t) { let n = ''; for (const [s, x] of D.sections) if (t >= s) n = x; return n; }
+function tick() {
+  const ta = clock(), tf = Math.max(0, ta - avDelay()), playing = isPlaying();
+  const i = idxAt(tf);
+  if (i !== cur) show(i);
+  const e = E[i];
+  if (e.kind === 'video' && curVid) { const [w, r] = target(e, tf - e.t); syncVideo(curVid, w, r, playing); }
+  const box = $('inset');
+  if (e.inset && tf >= e.inset.t0 && tf < e.inset.t1) {
+    const v = box.querySelector('video'); if (v.getAttribute('src') !== e.inset.vsrc) v.src = e.inset.vsrc;
+    box.style.display = 'block'; box.querySelector('span').textContent = e.inset.id;
+    syncVideo(v, e.inset.c0 + (tf - e.inset.t0) * e.inset.rate, e.inset.rate, playing);
+  } else if (box.style.display !== 'none') { box.style.display = 'none'; box.querySelector('video').pause(); }
+  const l = lineAt(tf), ly = $('lyric');
+  const lh = l ? esc(l.text) : (tf >= D.song_end - 0.05 ? 'after the song' : 'instrumental · ' + esc(secAt(tf)));
+  if (ly.innerHTML !== lh) { ly.innerHTML = lh; ly.className = l ? '' : 'off'; }
+  $('ovl').style.display = $('labels').checked ? 'flex' : 'none';
+  $('otm').textContent = fmt(tf);
+  $('tm').textContent = fmt(tf) + ' / ' + fmt(dur);
+  $('ph').style.left = (100 * tf / dur) + '%';
+  $('play').textContent = playing ? 'Pause' : 'Play';
+}
+function loop() { tick(); requestAnimationFrame(loop); }
+function seek(tf) {   // tf in film seconds
+  tf = Math.max(0, Math.min(dur - 0.05, tf));
+  const t = tf;
+  if (au.duration && t >= au.duration - 0.02) { const was = isPlaying(); au.pause(); tail = { t0: t, w: performance.now(), paused: !was }; }
+  else { const was = tail && !tail.paused; tail = null; au.currentTime = t; if (was) au.play().catch(() => {}); }
+  tick();
+}
+function toggle() {
+  if (tail) { if (tail.paused) { if (tail.t0 >= dur - 0.05) return seek(0); tail = { t0: tail.t0, w: performance.now(), paused: false }; } else tail = { t0: clock(), w: performance.now(), paused: true }; return; }
+  if (au.paused) au.play().catch(err => { $('now').innerHTML = '<div class="fl">Could not play the audio: ' + esc(err.message) + ' (expected at ' + esc(au.src) + ')</div>'; }); else au.pause();
+}
+const filmNow = () => clock();
+function step(d) {
+  const t = filmNow(), i = idxAt(t);
+  if (d < 0 && t - E[i].t > 0.8) return seek(E[i].t + 0.001);
+  seek(E[Math.max(0, Math.min(N - 1, i + d))].t + 0.001);
+}
+// ---- song wall track: the shelf page saves its calls in this browser; same rules as its Song wall view
+const W = D.wall, WS = Object.fromEntries(W.scenes.map(s => [s.id, s])), PASTE = KEY('pasted');
+const readJson = (k) => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+const hasOrder = (A) => !!A && Object.values(A).some(a => a && (a.order || a.place || a.move != null));
+function parseCalls(txt) {   // the text from "Copy my calls"
+  const A = {}, secId = (l) => l === 'Anywhere yet' ? '' : (W.sections.find(x => x.label === l) || {}).id, put = (id, p) => { if (WS[id]) A[id] = Object.assign(A[id] || {}, p); };
+  let part = '';
+  for (const ln of txt.split(/\r?\n/)) {
+    if (/^My card order/.test(ln)) part = 'order'; else if (/^Pinned clips/.test(ln)) part = 'pins';
+    if (!ln.startsWith('- ')) continue;
+    if (part === 'order') {
+      const c = ln.indexOf(':'), sec = secId(ln.slice(2, c).trim()); if (sec === undefined) continue;
+      [...ln.slice(c).matchAll(/\[([a-z0-9_-]+)\]/g)].forEach((m, n) => { const s = WS[m[1]]; if (!s) return;
+        put(m[1], { order: { in: sec, n } }); if (!s.span) put(m[1], { place: sec }); });
+    } else if (!part) {
+      const m = ln.match(/^- .*? \[([a-z0-9_-]+)\]: (.*)$/); if (!m) continue;
+      const bits = m[2].split('; ');
+      for (const b of bits) {
+        if (b === 'Rest it') put(m[1], { call: 'rest' });
+        else if (b.startsWith('note: ')) break;
+        else if (b.startsWith('prefer ')) put(m[1], { take: b.slice(7) });
+        else if (b.startsWith('roughly: ')) put(m[1], { place: secId(b.slice(9)) });
+        else { const v = b.match(/would move to: (.*)$/); if (v) put(m[1], { move: secId(v[1]) }); }
+      }
+    }
+  }
+  return A;
+}
+function wallCalls() {
+  const live = readJson(W.key), pasted = readJson(PASTE);
+  return hasOrder(live) ? { A: live, from: 'read live from the Song wall in this browser' } : hasOrder(pasted) ? { A: pasted, from: 'from the calls you pasted' } : { A: {}, from: '' };
+}
+const secT = (id) => (W.sections.find(x => x.id === id) || { t: 0 }).t;
+const gapEntry = (t, end) => { const L = D.lines.filter(l => l.t < end - 0.1 && l.end > t + 0.1).map(l => l.text); return { kind: 'still', tag: 'gap', id: 'GAP', label: L.length ? `“${L.join(' / ')}”` : 'instrumental', gapT: t, gapEnd: end, t, end, img: '', segs: [[0, 999, 0, 999]], note: '', pick: '' }; };
+function planTrack() { const es = []; let t = 0; D.plan.forEach(e => { if (e.t > t + 0.05) es.push(gapEntry(t, e.t)); es.push(e); t = Math.max(t, e.end); }); if (t < dur - 0.05) es.push(gapEntry(t, dur)); return es; }
+const STILL_S = 3;   // guess for a scene with no clip yet
+// playable entries from laid-out blocks (adds the gap blocks to the list)
+function emit(blocks) {
+  // playable entries; what is left over is a gap
+  const es = [], gaps = [];
+  const slice = (src, x, y, shift, extra) => src.filter(e => e.end > x + 0.02 && e.t < y - 0.02).forEach(e => {
+    const t = Math.max(x, e.t), c = { ...e, ...extra(e), t: t + shift, end: Math.min(y, e.end) + shift };
+    if (e.kind === 'video') c.segs = [[0, 999, target(e, t - e.t)[0], 999]];
+    if (e.inset) c.inset = { ...e.inset, t0: e.inset.t0 + shift, t1: e.inset.t1 + shift };
+    es.push(c);
+  });
+  const hole = (t, end) => { const g = { gap: true, t, end }; gaps.push(g); blocks.push(g); es.push(gapEntry(t, end)); };
+  let t = 0;
+  blocks.slice().forEach(b => {
+    if (b.t > t + 0.1) hole(t, b.t); t = Math.max(t, b.end);
+    if (b.film != null) { b.tag = b.s ? b.s.tag : 'wfixed'; const x = { tag: b.tag, note: b.notes.join('; '), ...(b.s ? { id: b.s.title } : {}) }; return slice(D.plan, b.film, b.film + b.end - b.t, b.t - b.film, () => x); }
+    if (b.entry) { b.tag = 'wfixed'; return slice([b.entry], b.entry.t + (b.off || 0), b.end, 0, () => ({ tag: 'wfixed' })); }
+    if (b.o) { b.tag = 'orig'; return es.push({ tag: 'orig', id: b.o.title, label: b.o.line || 'Extra clip', note: b.fill ? 'Extra clip, filling an empty stretch' : b.mine ? 'Placed by you' : 'In the film', kind: 'video', vsrc: b.o.src, t: b.t, end: b.end, segs: [[0, 999, b.off || 0, 999]], rate: 1 }); }
+    const s = b.s; b.tag = b.m && (!s.span || b.placed) ? b.m.tag : s.tag;
+    const x = { tag: b.tag, id: s.title, note: [b.notes.join('; '), s.now].filter(Boolean).join('. ') };
+    if (s.span && !b.placed) { const from = b.lock ? b.t : s.span[0] + (b.off || 0); slice(D.plan, from, from + b.end - b.t, b.t - from, () => x); }
+    else es.push({ ...x, t: b.t, end: b.end, label: s.line, pick: b.m.path, kind: b.m.video ? 'video' : 'still', img: b.m.video ? undefined : b.m.src, vsrc: b.m.video ? b.m.src : undefined, segs: [[0, 999, b.off || 0, 999]], rate: b.rate || 1, inset: b.inset });
+  });
+  if (t < dur - 0.1) hole(t, dur);
+  es.sort((a, b) => a.t - b.t); blocks.sort((a, b) => a.t - b.t);
+  return { es, gaps };
+}
+function wallTrack(A) {
+  const an = (id) => A[id] || {}, filmSec = (s) => { let k = ''; W.sections.forEach(x => { if (s.span[0] >= x.t) k = x.id; }); return k; };
+  const moved = (s) => !!s.span && !s.pin && an(s.id).move != null && an(s.id).move !== filmSec(s);
+  const place = (s) => s.span ? (moved(s) ? an(s.id).move : filmSec(s)) : (an(s.id).place ?? an(s.id).move ?? s.section ?? '');
+  const ordered = (s) => { const o = an(s.id).order; return !!o && o.in === place(s); };
+  const wt = (s) => s.span && !moved(s) ? s.span[0] : 1e9;
+  const inSec = (id) => { const M = W.scenes.filter(s => place(s) === id).sort((a, b) => b.updated.localeCompare(a.updated)).sort((a, b) => id ? wt(a) - wt(b) : 0);
+    return [...M.filter(ordered).sort((a, b) => an(a.id).order.n - an(b.id).order.n), ...M.filter(s => !ordered(s))]; };
+  const rest = W.scenes.filter(s => an(s.id).call === 'rest'), live = (s) => !rest.includes(s) && s.media.length;
+  const items = [], pinned = W.scenes.filter(s => s.pin && s.span && live(s));   // pinned: fixed song time, whatever the wall order says
+  // a film scene whose time is held by a pinned scene has no place of its own: listed as not placed, never played over it
+  const under = W.scenes.filter(s => live(s) && s.span && !moved(s) && !pinned.includes(s) && pinned.some(p => overlap({ t: s.span[0], end: s.span[1] }, { t: p.span[0], end: p.span[1] }) > 0.05));
+  W.sections.forEach(x => inSec(x.id).filter(s => live(s) && !pinned.includes(s) && !under.includes(s)).forEach(s => {
+    const m = s.media.find(q => q.path === an(s.id).take) || s.media[0];
+    items.push({ s, sec: x.id, m, want: s.span ? s.span[1] - s.span[0] : m.dur || STILL_S, guess: !s.span && !m.dur, moved: moved(s), notes: [] });
+  }));
+  // film shots keep their song time, unless you moved them or put them out of film order (longest run of film time stays)
+  const can = items.filter(i => i.s.span && !i.moved), best = [];
+  can.forEach((c, k) => { best[k] = { w: c.want, p: -1 }; for (let j = 0; j < k; j++) if (can[j].s.span[1] <= c.s.span[0] + 0.05 && best[j].w + c.want > best[k].w) best[k] = { w: best[j].w + c.want, p: j }; });
+  let k = best.reduce((b, x, i) => b < 0 || x.w > best[b].w ? i : b, -1);
+  for (; k >= 0; k = best[k].p) Object.assign(can[k], { lock: true, t: can[k].s.span[0], end: can[k].s.span[1] });
+  // frames in the film that no wall scene owns (titles, cards)
+  const fixed = D.plan.filter(e => !W.scenes.some(s => s.span && s.span[0] < e.end - 0.05 && s.span[1] > e.t + 0.05)).map(e => ({ entry: e, t: e.t, end: e.end, want: e.end - e.t, lock: true, notes: [], sec: '' }))
+    .concat(pinned.map(s => ({ s, sec: filmSec(s), m: s.media.find(q => q.path === an(s.id).take) || s.media[0], t: s.span[0], end: s.span[1], want: s.span[1] - s.span[0], lock: true, moved: false, notes: ['fixed to this place in the song'] })));
+  const seq = items.filter(i => !(i.s.at != null && !i.s.span));
+  fixed.sort((a, b) => a.t - b.t).forEach(f => { let i = seq.findIndex(x => x.lock ? x.t >= f.t : secT(x.sec) > f.t); if (f.t < 0.05) i = 0; seq.splice(i < 0 ? seq.length : i, 0, f); });
+  const nameOf = (i) => i.s ? i.s.title : i.entry.id;
+  // lay each run of unlocked scenes between its two locked neighbours, in your order
+  for (let a = 0; a < seq.length; a++) {
+    if (seq[a].lock) continue;
+    let b = a; while (b < seq.length && !seq[b].lock) b++;
+    const run = seq.slice(a, b), prev = seq[a - 1], next = seq[b]; let lo = prev ? prev.end : 0, hi = next ? next.t : dur;
+    const need = run.reduce((n, i) => n + i.want, 0); let short = need - (hi - lo);
+    if (short > 0.01) {   // no room: take time from the film shot next door, never more than half of it
+      for (const [n, side] of [[next, 't'], [prev, 'end']]) {
+        if (!n || !n.s || n.s.pin || short <= 0.01) continue;
+        const cut = Math.min(short, Math.max(0, (n.end - n.t) - n.want / 2)); if (cut < 0.05) continue;
+        if (side === 't') { n.t += cut; hi = n.t; } else { n.end -= cut; lo = n.end; }
+        short -= cut; n.notes.push(`${cut.toFixed(1)} s given to ${run.map(nameOf).join(', ')}`); run.forEach(i => i.notes.push(`takes time from ${nameOf(n)}`));
+      }
+      const f = Math.min(1, (hi - lo) / need); let t = lo;
+      run.forEach(i => { i.t = t; t += i.want * f; i.end = t; if (f < 0.99) i.notes.push(`no room: needs ${i.want.toFixed(1)} s, has ${(i.want * f).toFixed(1)} s`); });
+    } else {
+      let t = lo; run.forEach(i => { i.t = Math.max(t, secT(i.sec)); t = i.end = i.t + i.want; });
+      let lim = hi; run.slice().reverse().forEach(i => { if (i.end > lim) { i.end = lim; i.t = lim - i.want; } lim = i.t; });
+    }
+    a = b - 1;
+  }
+  let blocks = seq.slice();
+  // clips cut to one exact song time go there, over whatever is under them
+  items.filter(i => i.s.at != null && !i.s.span).forEach(i => {
+    i.t = i.s.at; i.end = i.t + i.want; i.notes.push('at its lip-sync time'); const out = [];
+    blocks.forEach(b => {
+      if (b.end <= i.t || b.t >= i.end) return out.push(b);
+      i.notes.push(`covers part of ${nameOf(b)}`); const tail = { ...b, t: i.end, off: (b.off || 0) + i.end - b.t, notes: b.notes.slice() };
+      if (i.t - b.t > 0.05) out.push(Object.assign(b, { end: i.t })); if (tail.end - tail.t > 0.05) out.push(tail);
+    });
+    blocks = [...out, i];
+  });
+  const squeezed = blocks.filter(b => b.s && b.end - b.t <= 0.02).map(b => b.s);   // no room at all: listed as not placed
+  blocks = blocks.filter(b => b.end - b.t > 0.02).sort((x, y) => x.t - y.t);
+  const { es, gaps } = emit(blocks);
+  return { es, blocks, gaps, loose: squeezed.concat(under, inSec('').filter(s => live(s) && !pinned.includes(s))), rest };
+}
+const secs = (n) => n.toFixed(1) + ' s';
+function drawWall(R, from) {
+  const by = (tag) => R.blocks.filter(b => b.tag === tag).reduce((n, b) => n + b.end - b.t, 0), open = R.gaps.reduce((n, g) => n + g.end - g.t, 0);
+  const thumb = (m) => `<img loading="lazy" src="${esc(m.thumb)}" data-alt="${m.video ? '' : esc(m.src)}" alt="">`;
+  const pasteBox = `<details${from ? '' : ' open'}><summary>${from ? 'Use pasted calls instead' : 'Paste your wall order'}</summary><p class="how">On the <a href="${esc(D.shelf)}">scene shelf</a>, choose <b>Copy my calls</b>, then paste here.${readJson(PASTE) ? ' Pasted calls are used only when this browser has no wall order of its own.' : ''}</p><textarea id="wpaste" aria-label="Pasted calls"></textarea><button class="act" id="wuse">Use this order</button> <span id="wmsg" role="status"></span></details>`;
+  const block = (b) => {
+    const t = `${fmt(b.t)} to ${fmt(b.end)}`;
+    if (b.gap) return `<button class="wb gap" data-t="${b.t}" data-e="${b.end}" style="flex-grow:${b.end - b.t}"><span class="x"><b>Gap, ${secs(b.end - b.t)}</b><span class="d">${t}</span></span></button>`;
+    const warn = b.notes.map(n => `<span class="warn">${esc(n)}</span>`).join('') + (b.guess ? `<span class="warn">length is a guess</span>` : '');
+    return `<button class="wb ${b.tag}" data-t="${b.t}" data-e="${b.end}" style="flex-grow:${b.end - b.t}">${b.m ? thumb(b.m) : b.entry.img ? `<img src="${esc(b.entry.img)}" alt="">` : ''}<span class="x"><b>${esc(b.s ? b.s.title : b.entry.id)}</b><span class="d">${t}, ${secs(b.end - b.t)}</span><span class="d"><br>${WTAG[b.tag]}${b.s && b.s.doing ? ', in progress' : ''}</span>${warn}</span></button>`;
+  };
+  $('wall').innerHTML = `<h2>Your song wall, and what is missing</h2>` + (from ?
+    `<p class="sum"><b>${R.gaps.length ? `${R.gaps.length} gap${R.gaps.length > 1 ? 's' : ''}, ${secs(open)} in all.` : 'No gaps.'}</b> ${secs(by('wstill'))} is a still picture only, ${secs(by('wgrey'))} is an early draft only, ${secs(by('wmove'))} is moving.</p>
+     <p class="how">Order ${esc(from)}. Times are provisional: shots already in the film keep their place in the song, and your other scenes fit around them in your order. A scene with no clip yet is given ${STILL_S} s. The film track is not changed.</p>` :
+    `<p class="sum">No wall order found in this browser.</p><p class="how">Below is the film as it stands, with empty stretches shown as gaps. Open this page in the browser where you arranged the wall, or paste your calls.</p>`) + pasteBox +
+    W.sections.map((x, i) => { const end = i + 1 < W.sections.length ? W.sections[i + 1].t : dur, B = R.blocks.filter(b => b.t < end - 0.05 && b.end > x.t + 0.05), o = R.gaps.reduce((n, g) => n + Math.max(0, Math.min(end, g.end) - Math.max(x.t, g.t)), 0);
+      return `<div class="wsec"><div><h3>${esc(x.label)}</h3><div class="ly">${esc(x.words)}</div><div class="tt">${fmt(x.t)} to ${fmt(end)}</div>${o > 0.05 ? `<div class="open">${secs(o)} open</div>` : '<div class="full">filled</div>'}</div><div class="wrow">${B.map(b => b.t < x.t - 0.05 && !b.gap ? `<button class="wb ${b.tag}" data-t="${b.t}" data-e="${b.end}" style="flex:0 1 150px"><span class="x"><span class="d">continues:</span><b>${esc(b.s ? b.s.title : b.entry.id)}</b></span></button>` : block(b.gap ? { ...b, t: Math.max(b.t, x.t), end: Math.min(b.end, end) } : b)).join('')}</div></div>`; }).join('') +
+    [['Not placed yet: could fill a gap', R.loose], ['Resting', R.rest]].map(([h, L]) => L.length ? `<h2>${h}</h2><div class="wloose">${L.map(s => { const m = s.media[0], tag = s.tag; return `<div class="wb ${tag}">${m ? thumb(m) : ''}<span class="x"><b>${esc(s.title)}</b><span class="d">${WTAG[tag]}${m && m.dur ? ', ' + secs(m.dur) : ''}</span></span></div>`; }).join('')}</div>` : '').join('');
+  $('wall').querySelectorAll('img[data-alt]').forEach(im => { im.onerror = () => { im.onerror = null; if (im.dataset.alt) im.src = im.dataset.alt; else im.style.visibility = 'hidden'; }; });
+  $('wall').querySelectorAll('.wb[data-t]').forEach(b => b.addEventListener('click', () => { seek(+b.dataset.t + 0.001); $('stage').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }));
+  $('wuse').onclick = () => { const A = parseCalls($('wpaste').value); if (!hasOrder(A)) { $('wmsg').textContent = 'No order found in that text.'; return; }
+    localStorage.setItem(PASTE, JSON.stringify(A)); if (hasOrder(readJson(W.key))) $('wmsg').textContent = 'Saved, but this browser’s own wall order is still the one shown.'; else setTrack('wall'); };
+}
+// ---- scenes on their song lines each scene at its own song time
+const PICKS = KEY('picks'), readPicks = () => { const p = readJson(PICKS); return Array.isArray(p) ? p : []; };
+const nm = (b) => b.s ? b.s.title : b.o ? b.o.title : b.entry.id;
+const stageTag = (s) => s.tag;
+const PLACED = KEY('placed'), readPlaced = () => readJson(PLACED) || {}, OR = D.clips || [];
+const anyOf = (id) => WS[id] || OR.find(o => o.id === id);
+const placeOf = (id, P) => id in P ? P[id] : (OR.find(o => o.id === id) || {}).placed || null;   // null = taken off
+function shelfTrack(A, picks, P) {
+  const items = [], rough = [], loose = [], rest = [];
+  OR.forEach(o => { const p = placeOf(o.id, P); if (p) items.push({ o, t: p.t, end: p.t + p.len, rank: 200, placed: true, mine: o.id in P }); });
+  W.scenes.forEach(s => {
+    const a = A[s.id] || {}; if (a.call === 'rest') return rest.push(s);
+    const put = placeOf(s.id, P);
+    if (put) return items.push({ s, m: s.media[0], t: put.t, end: put.t + put.len, rank: 200, placed: true });
+    if (!s.time) { const sec = a.place || s.suggest; return sec ? rough.push({ s, sec, mine: !!a.place }) : loose.push(s); }
+    const m = s.media.find(q => q.path === a.take && (q.at != null || !q.video)) || s.media[0], it = { s, m, t: s.time.t, end: s.time.end };
+    if (m && m.at != null && s.time.how === 'music') { it.t = m.at; it.end = m.at + m.dur; }
+    if (m && !m.video && s.time.src) it.inset = { vsrc: s.time.src, t0: s.time.t, t1: s.time.end, c0: 0, rate: 1, id: 'grey animation' };
+    // who plays when two scenes want the same moment: your pick, then a finished clip you approved, then the film, then the rest
+    const k = picks.indexOf(s.id); it.rank = k >= 0 ? 100 - k : s.pin ? 4 : s.finished && s.approved ? 3 : s.span ? 2 : 1; items.push(it);
+  });
+  D.plan.filter(e => !W.scenes.some(s => s.span && s.span[0] < e.end - 0.05 && s.span[1] > e.t + 0.05)).forEach(e => items.push({ entry: e, t: e.t, end: e.end, rank: 2 }));
+  // empty stretches: an extra clip, at its own place (`home`)
+  OR.forEach(o => { if (!placeOf(o.id, P) && !(o.id in P)) items.push({ o, t: o.home[0], end: Math.min(o.home[1], o.home[0] + o.dur), rank: 0 }); });
+  const blocks = [];
+  items.sort((x, y) => y.rank - x.rank || x.t - y.t).forEach(it => {
+    let free = [[Math.max(0, it.t), Math.min(dur, it.end)]];
+    blocks.forEach(b => { free = free.flatMap(([x, y]) => b.end <= x || b.t >= y ? [[x, y]] : [[x, b.t], [b.end, y]].filter(([p, q]) => q > p)); });
+    free = free.filter(([x, y]) => y - x >= 0.25); it.shown = free.reduce((n, [x, y]) => n + y - x, 0);
+    const over = [...new Set(blocks.filter(b => b.t < it.end - 0.05 && b.end > it.t + 0.05).map(nm))], hid = it.end - it.t - it.shown;
+    it.over = over;
+    if (it.o && !it.placed) { free.forEach(([x, y]) => blocks.push({ o: it.o, fill: true, t: x, end: y, off: x - it.t, lock: true, notes: [] })); return; }
+    const own = !it.s || it.placed || it.s.time.how === 'film' ? [] : it.s.time.own ? ['timed by its own music'] : [`timed from: ${it.s.time.label}`];
+    free.forEach(([x, y]) => blocks.push({ s: it.s, o: it.o, placed: it.placed, mine: it.mine, m: it.m, entry: it.entry, t: x, end: y, off: x - it.t, lock: true, inset: it.inset, notes: own.concat(hid > 0.1 && over.length ? [`${hid.toFixed(1)} s of it is under ${over.join(', ')}`] : []) }));
+  });
+  blocks.sort((x, y) => x.t - y.t);
+  const R = emit(blocks);
+  return { ...R, blocks, alts: items.filter(i => i.s && !i.placed && i.shown < 0.25), rough, loose, rest };
+}
+function lineRows() {   // one row per sung line, and one per instrumental stretch over 1.5 s
+  const rows = []; let p = 0;
+  D.lines.forEach((l, i) => {
+    if (l.t - p > 1.5) rows.push({ t: p, end: l.t, inst: true }); else if (rows.length) rows[rows.length - 1].end = l.t;
+    p = Math.min(l.end, i + 1 < D.lines.length ? D.lines[i + 1].t : dur); rows.push({ t: l.t, end: p, text: l.text });
+  });
+  rows.push({ t: p, end: dur, inst: true }); return rows;
+}
+const overlap = (a, b) => Math.max(0, Math.min(a.end, b.end) - Math.max(a.t, b.t));
+function homeRow(rows, b) {   // the row a scene belongs to: the first it fills or mostly sits in, else the one it overlaps most
+  const k = rows.findIndex(r => { const o = overlap(r, b); return o > 0.4 * (r.end - r.t) || o > 0.4 * (b.end - b.t); });
+  return k >= 0 ? k : rows.reduce((m, r, i) => overlap(r, b) > overlap(rows[m], b) ? i : m, 0);
+}
+// ---- "my arrangement": exact times a fresh agent made from the Song wall (arrange.py), in arrange/current.json
+const ARR = D.arrangement, callSig = (A, P) => JSON.stringify([Object.keys(A).sort().map(k => { const a = A[k] || {}; return [k, a.call || 0, a.place ?? 0, a.move ?? 0, a.take || 0, (a.note || '').trim(), a.order ? [a.order.in, a.order.n] : 0, Object.keys(a.pins || {}).filter(p => a.pins[p] && a.pins[p].on).sort()]; }), Object.keys(P).sort().map(k => [k, P[k] ? [P[k].t, P[k].len] : 0])]);
+function arrTrack() {
+  const blocks = ARR.shots.map(q => {
+    const s = WS[q.id], o = OR.find(x => x.id === q.id), b = { t: q.t, end: q.end, lock: true, notes: q.why ? [q.why] : [], s, o, mine: !!o };
+    if (q.film != null) return { ...b, film: q.film, m: s && s.media[0], entry: s ? null : D.plan.find(e => e.end > q.film + 0.05) };
+    if (o) return { ...b, off: q.from };
+    const m = s && s.media.find(x => x.path === q.path);
+    return m ? { ...b, placed: true, m, off: q.from, rate: q.speed } : null;
+  }).filter(Boolean).sort((x, y) => x.t - y.t);
+  const lost = ARR.shots.filter(q => q.film == null && !(OR.some(o => o.id === q.id) || (WS[q.id] && WS[q.id].media.some(m => m.path === q.path))));   // a take that has left the shelf since
+  // gaps: an extra clip, at its own place (`home`), still counted as empty
+  let t = 0; const free = []; blocks.forEach(b => { if (b.t > t + 0.1) free.push([t, b.t]); t = Math.max(t, b.end); }); if (t < dur - 0.1) free.push([t, dur]);
+  const used = new Set(blocks.filter(b => b.o).map(b => b.o.id)); 
+  free.forEach(([x, y]) => OR.forEach(o => { const a = Math.max(x, o.home[0]), e = Math.min(y, o.home[1], o.home[0] + o.dur); if (e - a >= 0.25 && !used.has(o.id)) blocks.push({ o, fill: true, t: a, end: e, off: a - o.home[0], lock: true, notes: [] }); }));
+  blocks.sort((x, y) => x.t - y.t);
+  blocks.forEach((b, i) => { const n = blocks[i + 1], d = n ? n.t - b.end : 0; if (d <= 0.02 || d >= 0.3) return; if (b.fill) b.end = n.t; else if (n.fill) { n.off = Math.max(0, n.off - d); n.t = b.end; } });   // no slivers between fillers
+  return { ...emit(blocks), blocks, lost };
+}
+function drawArr(R) {
+  const rows = lineRows(), holes = R.blocks.filter(b => b.gap || b.fill).reduce((L, b) => { const q = L[L.length - 1]; if (q && b.t - q.end < 0.1) q.end = b.end; else L.push({ t: b.t, end: b.end }); return L; }, []), sum = (L) => L.reduce((n, b) => n + b.end - b.t, 0);
+  R.blocks.forEach(b => { b.home = homeRow(rows, b); });
+  const cell = (b, i) => {
+    const at = `data-t="${b.t}" data-e="${b.end}"`, len = `<span class="d">${fmt(b.t)} to ${fmt(b.end)}, ${secs(b.end - b.t)}</span>`;
+    if (b.gap) return `<button class="wb gap" ${at} style="flex-grow:${b.end - b.t}"><span class="x"><b>Gap, ${secs(b.end - b.t)}</b>${len}</span></button>`;
+    const name = esc(b.s || b.o ? nm(b) : b.entry.id);
+    if (i !== b.home) return `<button class="wb ${b.tag}" ${at} style="flex:0 1 150px"><span class="x"><span class="d">${i < b.home ? 'begins' : 'continues'}:</span><b>${name}</b></span></button>`;
+    const th = b.m ? b.m.thumb : b.o ? b.o.thumb : b.entry.img || '';
+    return `<button class="wb ${b.tag}${b.fill ? ' fill' : ''}" ${at} style="flex-grow:${b.end - b.t}">${th ? `<img loading="lazy" src="${esc(th)}" alt="">` : ''}<span class="x"><b>${name}</b>${len}${b.fill ? '<span class="warn">empty stretch, filled with an extra clip</span>' : ''}${b.rate && b.rate !== 1 ? `<span class="d"><br>plays at ${b.rate.toFixed(2)}× speed</span>` : ''}${b.notes.map(n => `<span class="warn">${esc(n)}</span>`).join('')}</span></button>`;
+  };
+  $('wall').innerHTML = `<h2>My arrangement</h2><p class="how">Made ${esc(ARR.made)} from ${ARR.pasted ? 'the calls you pasted' : 'your song wall'}. The film itself is not changed.</p><p>${esc(ARR.summary)}</p>
+    <p class="sum"><b>${holes.length} empty stretch${holes.length === 1 ? '' : 'es'}, ${secs(sum(holes))} in all.</b></p>` +
+    (R.lost.length ? `<p class="open">These takes have left the scene shelf since, so they leave a gap: ${esc(R.lost.map(q => WS[q.id] ? WS[q.id].title : q.id).join(', '))}.</p>` : '') +
+    (ARR.questions.length ? `<h2>For you to decide</h2><ul class="qs">${ARR.questions.map(q => `<li>${esc(q)}</li>`).join('')}</ul>` : '') +
+    rows.map((r, i) => { const B = R.blocks.filter(b => b.home === i || overlap(r, b) > 0.3), open = holes.reduce((n, g) => n + overlap(g, r), 0);
+      return `<div class="line${r.inst ? ' inst' : ''}"><div><h3>${r.inst ? 'Instrumental, ' + esc(W.sections.filter(x => x.t <= r.t + 0.5).pop().label.toLowerCase()) : esc(r.text)}</h3><div class="tt">${fmt(r.t)} to ${fmt(r.end)}</div>${open > 0.3 ? `<div class="open">${secs(open)} empty</div>` : ''}</div><div class="wrow">${B.map(b => cell(b, i)).join('')}</div></div>`; }).join('') +
+    (ARR.not_placed.length ? `<h2>No room this time</h2><ul class="qs">${ARR.not_placed.map(q => `<li><b>${esc(anyOf(q.id).title)}</b>: ${esc(q.why)}</li>`).join('')}</ul>` : '');
+  $('wall').querySelectorAll('.wb[data-t]').forEach(b => b.addEventListener('click', () => { seek(+b.dataset.t + 0.001); $('stage').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }));
+}
+// the button: hands the saved calls to the helper on this computer, which starts a fresh agent and rebuilds this page
+function arrangeButton() {
+  const H = D.helper; if (!H) return;
+  const box = document.createElement('div'); box.id = 'arrange';
+  box.innerHTML = '<button id="arrgo">Arrange from my song wall</button><span id="arrmsg" role="status"></span><div id="arrhelp" hidden></div>'; $('wall').before(box);
+  const go = $('arrgo'), msg = (t) => { $('arrmsg').textContent = t; }; let mine = null, timer = 0;
+  const call = (path, body) => fetch(H.url + path, { method: body ? 'POST' : 'GET', headers: { 'X-Arrange-Token': H.token, ...(body ? { 'Content-Type': 'application/json' } : {}) }, body: body && JSON.stringify(body) });
+  const idle = () => { const A = wallCalls().A; msg(!Object.keys(A).length ? 'No song wall found in this browser yet.' : !ARR ? 'A fresh agent will time your scenes to the song.' : !ARR.sig ? '' : ARR.sig === callSig(A, readPlaced()) ? 'Up to date with your song wall.' : 'Your song wall has changed since this arrangement.'); };
+  const off = () => { go.disabled = false; clearTimeout(timer); msg('The helper on this computer is not running.'); $('arrhelp').hidden = false; $('arrhelp').innerHTML = `Start it by running this in a terminal, then click again:<br><code>${esc(H.start)}</code>`; };
+  const ready = () => { go.disabled = false; msg('Your new arrangement is ready.'); const b = document.createElement('button'); b.className = 'act'; b.textContent = 'Show it'; b.onclick = () => { try { sessionStorage.setItem(KEY('show'), 'arr'); } catch (e) {} location.reload(); }; $('arrmsg').append(' ', b); };
+  const poll = async (first) => {
+    let s; try { const r = await call('/status'); if (!r.ok) throw 0; s = await r.json(); } catch (e) { return first ? idle() : off(); }
+    if (s.state === 'working') { mine = s.id; go.disabled = true; msg(`${s.step}… ${Math.max(0, Math.round((Date.now() / 1000 - s.started) / 60))} min so far. You can keep using the page.`); timer = setTimeout(poll, 3000); }
+    else if (s.state === 'done' && s.id !== (ARR && ARR.run) && (mine === s.id || !ARR || s.id > ARR.run)) ready();
+    else if (s.state === 'failed' && mine === s.id) { go.disabled = false; msg(`It did not work: ${s.step}. Your last arrangement is unchanged.`); }
+    else { go.disabled = false; idle(); }
+  };
+  go.onclick = async () => {
+    const A = wallCalls().A, placed = readPlaced(); $('arrhelp').hidden = true; if (!Object.keys(A).length) return idle();
+    go.disabled = true; msg('Starting…');
+    try { const r = await call('/arrange', { calls: A, placed, sig: callSig(A, placed) }), s = await r.json(); if (!r.ok && r.status !== 409) throw 0; mine = s.id; poll(); } catch (e) { off(); }
+  };
+  addEventListener('storage', (ev) => { if (!go.disabled && ev.key === W.key) idle(); });
+  poll(true);
+}
+let dragId = null;
+function drawShelf(R, picks, P) {
+  const rows = lineRows(), sum = (L) => L.reduce((n, b) => n + b.end - b.t, 0), by = (t) => secs(sum(R.blocks.filter(b => b.tag === t)));
+  const img = (m) => m ? `<img loading="lazy" src="${esc(m.thumb)}" data-alt="${m.video ? '' : esc(m.src)}" alt="">` : '';
+  const goes = (b) => b.gap ? [] : D.lines.filter(l => overlap(l, b) > 0.5).map(l => l.text);
+  const holes = R.blocks.filter(b => b.gap || b.fill).reduce((L, b) => { const q = L[L.length - 1]; if (q && b.t - q.end < 0.1) q.end = b.end; else L.push({ t: b.t, end: b.end }); return L; }, []);
+  R.blocks.concat(R.alts).forEach(b => { b.home = homeRow(rows, b); });
+  R.rough.forEach(x => { const i = W.sections.findIndex(q => q.id === x.sec), t = W.sections[i].t, sec = { t, end: i + 1 < W.sections.length ? W.sections[i + 1].t : dur }, g = holes.find(g => overlap(g, sec) > 0.3); x.home = homeRow(rows, g || sec); x.label = W.sections[i].label; });
+  const where = (sel) => `<select data-put="${esc(sel)}" aria-label="Place ${esc(anyOf(sel).title)}"><option value="">Place at…</option>${holes.length ? `<optgroup label="Empty stretches">${holes.map(h => `<option value="${h.t}">${fmt(h.t)}, ${secs(h.end - h.t)} empty</option>`).join('')}</optgroup>` : ''}<optgroup label="Song lines">${rows.map(r => `<option value="${r.t}">${fmt(r.t)} ${r.inst ? 'instrumental, ' + esc(secAt(r.t + 0.3).toLowerCase()) : esc(r.text)}</option>`).join('')}</optgroup></select>`;
+  const ctl = (id) => { const n = esc(anyOf(id).title); return `<div class="ctl" draggable="true" data-drag="${esc(id)}"><button data-nudge="${esc(id)}" data-dt="-0.5" aria-label="Move ${n} earlier">◀</button><button data-nudge="${esc(id)}" data-dt="0.5" aria-label="Move ${n} later">▶</button><button data-nudge="${esc(id)}" data-dl="-0.5" aria-label="Make ${n} shorter">Shorter</button><button data-nudge="${esc(id)}" data-dl="0.5" aria-label="Make ${n} longer">Longer</button><button data-off="${esc(id)}" aria-label="Take ${n} off">Take off</button></div>`; };
+  const block = (b, r, i) => { const h = blockIn(b, r, i); return b.placed && i === b.home && b.first ? `<div class="wcell" style="flex-grow:${b.end - b.t}">${h}${ctl((b.s || b.o).id)}</div>` : h; };
+  const seen = new Set(); R.blocks.forEach(b => { if (b.placed) { const id = (b.s || b.o).id; b.first = !seen.has(id); seen.add(id); } });
+  const blockIn = (b, r, i) => {
+    const at = `data-t="${b.t}" data-e="${b.end}"`, cut = { t: Math.max(b.t, r.t), end: Math.min(b.end, r.end) };
+    if (b.gap) return `<button class="wb gap" data-t="${cut.t}" data-e="${cut.end}" style="flex-grow:${cut.end - cut.t}"><span class="x"><b>Gap, ${secs(cut.end - cut.t)}</b><span class="d">${fmt(cut.t)} to ${fmt(cut.end)}</span></span></button>`;
+    const name = esc(nm(b));
+    if (b.o && i === b.home) return `<button class="wb orig${b.fill ? ' fill' : ''}" ${at} style="flex-grow:${b.end - b.t}"><img loading="lazy" src="${esc(b.o.thumb)}" alt=""><span class="x"><b>${name}</b><span class="d">${fmt(b.t)} to ${fmt(b.end)}, ${secs(b.end - b.t)}</span>${b.fill ? '<span class="warn">empty stretch, filled with an extra clip</span>' : `<span class="d"><br>${b.mine ? 'placed by you' : 'in the film'}</span>`}${b.notes.map(n => `<span class="warn">${esc(n)}</span>`).join('')}</span></button>`;
+    if (i !== b.home) return `<button class="wb ${b.tag}" ${at} style="flex:0 1 150px"><span class="x"><span class="d">${i < b.home ? 'begins' : 'continues'}:</span><b>${name}</b></span></button>`;
+    return `<button class="wb ${b.tag}" ${at} style="flex-grow:${b.end - b.t}">${b.m ? img(b.m) : b.entry && b.entry.img ? `<img src="${esc(b.entry.img)}" alt="">` : ''}<span class="x"><b>${name}</b><span class="d">${fmt(b.t)} to ${fmt(b.end)}, ${secs(b.end - b.t)}</span><span class="d"><br>${WTAG[b.tag]}${b.s && b.s.doing ? ', in progress' : ''}${b.s ? b.s.span ? ', in the film' : ', not in the film yet' : ''}</span>${b.notes.map(n => `<span class="warn">${esc(n)}</span>`).join('')}</span></button>`;
+  };
+  const alt = (s, txt, btn, put) => `<div class="alt ${stageTag(s)}"${put ? ` draggable="true" data-drag="${esc(s.id)}"` : ''}>${img(s.media[0])}<div><b>${esc(s.title)}</b><span class="d">${s.media.length ? WTAG[stageTag(s)] : 'idea only, no picture'}</span>${txt.map(t => `<span class="d">${esc(t)}</span>`).join('')}${btn ? `<button class="act" data-pick="${esc(s.id)}">Play this here</button>` : ''}${put ? where(s.id) : ''}</div></div>`;
+  const orig = (o) => { const p = placeOf(o.id, P), fill = R.blocks.find(b => b.fill && b.o === o); return `<div class="alt orig" draggable="true" data-drag="${esc(o.id)}"><img loading="lazy" src="${esc(o.thumb)}" alt=""><div><b>${esc(o.title)}</b>${o.line ? `<span class="d">${esc(o.line)}</span>` : ''}<span class="d">${secs(o.dur)}. ${p ? 'Placed at ' + fmt(p.t) : fill ? 'Filling ' + fmt(fill.t) : 'Not used'}</span>${where(o.id)}</div></div>`; };
+  const list = (h, L) => L.length ? `<h2>${h}</h2><div class="wrow">${L.map(s => alt(s, [], false, s.media.length > 0)).join('')}</div>` : '';
+  $('wall').innerHTML = `<h2>Each scene on its song line</h2><p class="sum"><b>${holes.length} empty stretch${holes.length === 1 ? '' : 'es'}, ${secs(sum(holes))} in all.</b> ${sum(R.blocks.filter(b => b.fill)) > 0.1 ? `Extra clips fill ${secs(sum(R.blocks.filter(b => b.fill)))} of that for now.` : ''} ${by('wstill')} is a still picture only, ${by('wgrey')} is an early draft only, ${by('wmove')} is moving.</p>
+    <p class="how">Times come from the scene shelf: a scene in the film keeps its film time, and any other clip sits where its own music matches the song. When two scenes were made for the same moment, a finished clip you approved plays first, then the film. The film itself is not changed.</p>${OR.length ? `<h2>Quotes and cards</h2><p class="how">Drag one onto any song line or picture below, or use its menu. It plays on top of what is there, and nothing else shifts.</p><div class="strip">${OR.filter(o => o.card).map(orig).join('')}</div>` : ''}<details id="origs"${OR.some(o => !o.card) ? '' : ' hidden'}><summary>Other extra clips (${OR.filter(o => !o.card).length})</summary><div class="strip" style="margin-top:8px">${OR.filter(o => !o.card).map(orig).join('')}</div></details><p>${Object.keys(P).length ? '<button class="act" id="copyput">Copy my placements</button> <button class="act" id="unput">Undo all my placements</button> <span id="putmsg" role="status"></span>' : ''}</p>${picks.length ? '<button class="act" id="unpick">Clear my picks</button>' : ''}` +
+    rows.map((r, i) => {
+      const B = R.blocks.filter(b => b.home === i && !b.gap || overlap(r, b) > 0.3), open = holes.reduce((n, g) => n + overlap(g, r), 0), alts = R.alts.filter(x => x.home === i), rough = R.rough.filter(x => x.home === i);
+      return `<div class="line${r.inst ? ' inst' : ''}" data-row="${r.t}"><div><h3>${r.inst ? 'Instrumental, ' + esc(secAt(r.t + 0.3).toLowerCase()) : esc(r.text)}</h3><div class="tt">${fmt(r.t)} to ${fmt(r.end)}</div>${open > 0.3 ? `<div class="open">${secs(open)} empty</div>` : ''}</div><div><div class="wrow">${B.map(b => block(b, r, i)).join('')}</div>` +
+        (alts.length ? `<div class="also"><span>Also made for this moment</span><div class="wrow">${alts.map(x => alt(x.s, [`${fmt(x.t)} to ${fmt(x.end)}`, ...goes(x).map(t => `“${t}”`)], true)).join('')}</div></div>` : '') +
+        (rough.length ? `<div class="also"><span>Rough ideas for around here, no exact time yet</span><div class="wrow">${rough.map(x => alt(x.s, [`${x.mine ? 'your wall' : 'suggested'}: ${x.label}`], false, x.s.media.length > 0)).join('')}</div></div>` : '') + '</div></div>';
+    }).join('') + list('No song line yet', R.loose) + list('Resting', R.rest);
+  $('wall').querySelectorAll('img[data-alt]').forEach(im => { im.onerror = () => { im.onerror = null; if (im.dataset.alt) im.src = im.dataset.alt; else im.style.visibility = 'hidden'; }; });
+  $('wall').querySelectorAll('.wb[data-t]').forEach(b => b.addEventListener('click', () => { seek(+b.dataset.t + 0.001); $('stage').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }));
+  const setPicks = (p, t) => { try { localStorage.setItem(PICKS, JSON.stringify(p)); } catch (e) {} setTrack('shelf', p); if (t != null) seek(t + 0.001); };
+  $('wall').querySelectorAll('[data-pick]').forEach(b => { b.onclick = () => setPicks([b.dataset.pick, ...picks.filter(x => x !== b.dataset.pick)], WS[b.dataset.pick].time.t); });
+  const setPut = (id, v, t) => { const Q = { ...P }; if (id == null) Object.keys(Q).forEach(k => delete Q[k]); else Q[id] = v; const open = $('origs').open; try { localStorage.setItem(PLACED, JSON.stringify(Q)); } catch (e) {} setTrack('shelf'); $('origs').open = open; if (t != null) seek(t + 0.001); };
+  const lenOf = (id, t) => { const x = anyOf(id), p = placeOf(id, P); if (p) return p.len; const full = x.dur || (x.media[0].video ? x.media[0].dur : STILL_S), h = holes.find(h => t >= h.t - 0.05 && t < h.end - 0.25); return +(h ? Math.min(full, h.end - t) : full).toFixed(3); };
+  const putAt = (id, t) => { t = Math.max(0, Math.min(dur - 0.5, t)); setPut(id, { t: +t.toFixed(3), len: lenOf(id, t) }, t); };
+  $('wall').querySelectorAll('[data-put]').forEach(x => { x.onchange = () => { if (x.value !== '') putAt(x.dataset.put, +x.value); }; });
+  $('wall').querySelectorAll('[data-nudge]').forEach(x => { x.onclick = () => { const id = x.dataset.nudge, p = placeOf(id, P), len = Math.max(0.5, p.len + (+x.dataset.dl || 0)), t = Math.max(0, Math.min(dur - len, p.t + (+x.dataset.dt || 0))); setPut(id, { t: +t.toFixed(3), len: +len.toFixed(3) }, t); const q = [...$('wall').querySelectorAll('[data-nudge]')].find(y => y.dataset.nudge === id && y.dataset.dt === x.dataset.dt && y.dataset.dl === x.dataset.dl); if (q) q.focus(); }; });
+  $('wall').querySelectorAll('[data-off]').forEach(x => { x.onclick = () => setPut(x.dataset.off, null); });
+  if ($('unput')) $('unput').onclick = () => setPut(null);
+  if ($('copyput')) $('copyput').onclick = async () => {
+    const txt = 'My placements on the song lines page (the film is not changed):\n' + Object.entries(P).filter(([id]) => anyOf(id)).map(([id, p]) => `- ${anyOf(id).title} [${id}]: ${p ? `${p.t.toFixed(2)} s for ${p.len.toFixed(2)} s (${fmt(p.t)})` : 'taken off'}`).join('\n');
+    try { await navigator.clipboard.writeText(txt); $('putmsg').textContent = 'Copied'; } catch (e) { $('putmsg').innerHTML = `<textarea readonly aria-label="My placements">${esc(txt)}</textarea>`; $('putmsg').firstChild.select(); } };
+  // drag a card: onto a picture or gap = its start (left half) or its end (right half); elsewhere on a row = where that line starts
+  const clear = () => $('wall').querySelectorAll('.drop').forEach(x => x.classList.remove('drop'));
+  $('wall').querySelectorAll('[data-drag]').forEach(x => { x.ondragstart = (ev) => { ev.dataTransfer.setData('text/plain', x.dataset.drag); ev.dataTransfer.effectAllowed = 'move'; dragId = x.dataset.drag; }; x.ondragend = () => { dragId = null; clear(); }; });
+  $('wall').querySelectorAll('[data-row]').forEach(row => {
+    row.ondragover = (ev) => { if (!dragId) return; ev.preventDefault(); clear(); (ev.target.closest('.wb[data-t]') || row).classList.add('drop'); };
+    row.ondrop = (ev) => { if (!dragId) return; ev.preventDefault(); const id = dragId, b = ev.target.closest('.wb[data-t]'); dragId = null; let t = +row.dataset.row;
+      if (b) { const q = b.getBoundingClientRect(); t = b.matches('.gap,.fill') || ev.clientX < q.left + q.width / 2 ? +b.dataset.t : +b.dataset.e; } putAt(id, t); };
+  });
+  if ($('unpick')) $('unpick').onclick = () => setPicks([]);
+}
+$('track').innerHTML = (ARR ? '<option value="arr">my arrangement</option>' : '') + '<option value="shelf">scenes on their song lines</option><option value="wall">my song wall order</option><option value="plan">the film as it stands</option>';
+let trackNow = 'plan';
+function setTrack(k, picks) {
+  trackNow = k; const wall = k === 'wall' || k === 'shelf' || k === 'arr';
+  if (k === 'arr') { const R = arrTrack(); E = R.es; drawArr(R); window.arrstate = R; } else
+  if (k === 'shelf') { const p = picks || readPicks(), Q = readPlaced(), R = shelfTrack(wallCalls().A, p, Q); E = R.es; drawShelf(R, p, Q); window.shelfstate = R; } else if (wall) { const c = wallCalls(), R = wallTrack(c.A); E = R.es; drawWall(R, c.from); window.wallstate = R; } else E = planTrack();
+  $('track').value = k; $('wall').hidden = !wall; drawLegend(wall ? WTAG : TAG);
+  N = E.length; cur = -1; buildScrub(); buildGrid(); tick();
+}
+// the shelf open in another tab: follow it as cards are dragged
+addEventListener('storage', (ev) => { if ((ev.key === W.key || ev.key === PLACED) && trackNow !== 'plan' && trackNow !== 'arr') setTrack(trackNow); });
+$('track').onchange = () => setTrack($('track').value);
+$('xfade').onchange = () => $('stage').classList.toggle('xf', $('xfade').checked);
+$('play').onclick = toggle; $('prev').onclick = () => step(-1); $('next').onclick = () => step(1);
+$('rate').onchange = () => { au.playbackRate = +$('rate').value; };
+au.addEventListener('error', () => { $('now').innerHTML = '<div class="fl">Audio not found: ' + esc(au.src) + '</div>'; });
+document.addEventListener('keydown', (ev) => {
+  if (ev.target.tagName === 'INPUT' || ev.target.tagName === 'SELECT') { if (ev.code !== 'Space') return; ev.target.blur(); }
+  if (ev.code === 'Space') { ev.preventDefault(); toggle(); }
+  else if (ev.code === 'ArrowRight') { ev.preventDefault(); ev.shiftKey ? seek(filmNow() + 5) : step(1); }
+  else if (ev.code === 'ArrowLeft') { ev.preventDefault(); ev.shiftKey ? seek(filmNow() - 5) : step(-1); }
+  else if (ev.code === 'BracketLeft') avNudge(-10);
+  else if (ev.code === 'BracketRight') avNudge(10);
+});
+let showArr = false; try { showArr = sessionStorage.getItem(KEY('show')) === 'arr'; sessionStorage.removeItem(KEY('show')); } catch (e) {}
+arrangeButton();
+setTrack(ARR && (showArr || location.hash !== '#lines') ? 'arr' : 'shelf');
+const h = location.hash.match(/t=([\d.]+)/); if (h) au.addEventListener('loadedmetadata', () => seek(+h[1]), { once: true });
+window.kfstate = () => ({ ta: clock(), tf: filmNow(), cur: E[cur] && E[cur].id, tag: E[cur] && tagOf(E[cur]), lyric: $('lyric').textContent, paused: !isPlaying(), vid: curVid ? [curVid.currentTime, curVid.readyState] : null, ready: au.readyState });
+loop();
+</script>
+</body></html>

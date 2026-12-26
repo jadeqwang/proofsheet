@@ -71,9 +71,13 @@ dialog::backdrop{background:rgba(0,0,0,.76)}
 .side .mine{margin-top:16px}.side textarea{width:100%;min-height:80px;margin-top:3px;resize:vertical}
 .x{position:absolute;right:12px;top:12px;z-index:2}
 .cap{padding:10px 14px 0;display:flex;gap:12px;align-items:center;flex-wrap:wrap}.cap span{flex:1;min-width:200px}
-.takes{display:flex;gap:8px;overflow-x:auto;padding:12px 14px}
+.takes{display:flex;align-items:flex-start;gap:8px;overflow-x:auto;padding:12px 14px}
 .takes button{flex:0 0 132px;padding:4px;font-size:13px;text-align:left}.takes button[aria-pressed=true]{background:var(--bg2);color:var(--ink);border-color:var(--gold)}
 .takes .t{display:block;margin-top:3px;overflow-wrap:anywhere}
+.takes .when{display:block;color:var(--mute);font-size:12px;margin-top:3px}.takes .tags{display:block;font-size:12px;font-weight:600;line-height:19px}
+.takes .tags span+span::before{content:" · ";color:var(--mute)}.takes .tags .newest{color:var(--gold)}.takes .tags .film{color:var(--ok)}
+.takes .sep{flex:0 0 auto;align-self:stretch;border-left:1px solid var(--line);padding-left:8px;color:var(--mute);font-size:12px;max-width:92px}
+.order{color:var(--mute);font-size:13px;padding:10px 14px 0}
 .try{border-top:1px solid var(--line);padding:12px 14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .try select{max-width:330px;min-width:0}.try .hint{color:var(--mute);font-size:13px;flex-basis:100%}
 .path{font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--mute);overflow-wrap:anywhere;padding:0 14px 12px}
@@ -101,7 +105,7 @@ footer{color:var(--mute);font-size:13px;margin-top:26px;border-top:1px solid var
 <div class="bar">
   <div role="group" aria-label="View" id="views"><button data-v="list">Scenes</button><button data-v="wall">Song wall</button><button data-v="pins">★ Pinned <span id="pinn"></span></button></div>
   <div role="group" aria-label="Show" id="filters"></div>
-  <div class="push"><span class="saved" id="saved" role="status"></span><button id="copy">Copy my calls</button></div>
+  <div class="push"><span class="saved" id="saved" role="status"></span><button id="copy">Copy my calls</button><a id="viewer" hidden></a></div>
 </div>
 <main id="main"></main>
 <textarea id="copybox" aria-label="Your calls as text" readonly hidden style="width:100%;height:180px;margin-top:12px"></textarea>
@@ -157,7 +161,7 @@ const secById = id => SEC.find(x => x.id === id);
 const filmSec = s => inFilm(s) ? secAt(s.span[0])?.id ?? '' : null;
 /* where she would move a scene that is already in the film: a suggestion, kept apart from "place"; null means leave it */
 const movedTo = s => { const m = ans(s.id).move; return inFilm(s) && m != null && m !== filmSec(s) ? m : null; };
-const place = s => inFilm(s) ? movedTo(s) ?? filmSec(s) : (ans(s.id).place ?? s.section ?? '');
+const place = s => inFilm(s) ? movedTo(s) ?? filmSec(s) : (ans(s.id).place ?? ans(s.id).move ?? s.section ?? '');
 const secName = id => id ? secById(id)?.label || id : 'Anywhere yet';
 const moveNote = s => movedTo(s) == null ? '' : `You'd move it: ${secName(filmSec(s))} to ${secName(movedTo(s))}`;
 const lead = s => { const m = ST.flatMap(st => s.stages[st.id].media); return m.find(x => x.path === ans(s.id).take) || [...ST].reverse().map(st => s.stages[st.id].media[0]).find(Boolean); };
@@ -205,11 +209,11 @@ function pinsView() {
 /* ---------- pieces */
 const pic = (m, sid) => `<span class="pic"><img src="${esc(m.thumb)}" alt="" loading="lazy">${m.video ? `<span class="play">▶ ${m.dur.toFixed(1)} s</span>` : ''}${sid ? `<span class="star" data-star="${esc(m.path)}" data-sid="${esc(sid)}" role="img" aria-label="Pinned" hidden>★</span>` : ''}</span>`;
 function cell(s, st) {
-  const c = s.stages[st.id], m = c.media[0];
+  const c = s.stages[st.id], m = c.media[0], newer = m && c.media.some(x => !x.compare && x.made.slice(0, 16) > m.made.slice(0, 16));
   const word = {done: c.approved ? 'Approved' : 'Done', doing: 'In progress', todo: 'Not yet', skip: 'Not needed'}[c.state];
   const nm = `<span class="colname">${esc(st.label)}</span>`;
   if (!m) return `<div>${nm}<div class="hole ${c.state}">${esc(c.note || word)}</div></div>`;
-  return `<button class="cell" data-open="${esc(s.id)}" data-path="${esc(m.path)}" aria-label="${esc(`${s.title}, ${st.label}: ${word}. Open`)}">${nm}${pic(m, s.id)}<span class="st ${c.state}">${esc(c.note || word)}${c.media.length > 1 ? `<span class="n">+${c.media.length - 1} more</span>` : ''}</span></button>`;
+  return `<button class="cell" data-open="${esc(s.id)}" data-path="${esc(m.path)}" aria-label="${esc(`${s.title}, ${st.label}: ${word}. Open`)}">${nm}${pic(m, s.id)}<span class="st ${c.state}">${esc(c.note || word)}${c.media.length > 1 ? `<span class="n">+${c.media.length - 1} more${newer ? ', newer inside' : ''}</span>` : ''}</span></button>`;
 }
 function mine(s) {
   const a = ans(s.id);
@@ -252,7 +256,19 @@ function draw() {
 /* ---------- the big view */
 const dlg = $('#dlg'), song = $('#song'); let cur = null, take = null, from = null, trying = false;
 if (SONG) song.src = SONG.src;
-const medias = s => [...ST, {id: '_extra', label: 'Compare'}].flatMap(st => s.stages[st.id].media.map(m => ({...m, stage: st.label})));
+/* every take of a scene, all stages together, newest first by when it was made; comparisons after them, also newest first.
+   Made in the same minute (one batch): the later stage first, then as listed. Only the order in this view: media[0] of a stage stays the lead, as listed in scenes.json. */
+const medias = s => [...ST, {id: '_extra', label: 'Compare'}].flatMap((st, n) => s.stages[st.id].media.map(m => ({...m, stage: st.label, n})))
+  .sort((a, b) => !!a.compare - !!b.compare || b.made.slice(0, 16).localeCompare(a.made.slice(0, 16)) || b.n - a.n);
+const filedLead = s => s.play?.path || [...ST].reverse().map(st => s.stages[st.id].media[0]).find(Boolean)?.path;
+function takeTags(s, m, newest) {
+  const L = [[m.path === newest, 'Newest', 'newest'], [m.film, 'In the film', 'film'], [m.path === filedLead(s), 'Lead', 'lead'], [ans(s.id).take === m.path, 'Your pick', 'mine']];
+  return `<span class="tags">${L.filter(x => x[0]).map(([, t, c]) => `<span class="${c}">${t}</span>`).join('')}</span>`;
+}
+function takeStrip(s, M) {
+  const newest = M.find(m => !m.compare)?.path, firstCmp = M.findIndex(m => m.compare);
+  return M.map((m, i) => `${i && i === firstCmp ? '<span class="sep">Comparisons</span>' : ''}<button data-take="${esc(m.path)}">${pic(m, s.id)}<span class="when">${esc(fmtDay(m.made))}</span>${takeTags(s, m, newest)}<span class="t">${esc(m.stage)}<br>${esc(m.label || '')}</span></button>`).join('');
+}
 function openScene(id, path) {
   cur = byId[id]; from = path; const M = medias(cur); take = M.find(m => m.path === (path || lead(cur)?.path));
   drawDlg(); if (!dlg.open) dlg.showModal();
@@ -262,7 +278,7 @@ function drawDlg() {
   const lines = SONG ? (s.span ? `<option value="${s.span[0]}">Its place in the film, ${mmss(s.span[0])}</option>` : '') + SEC.map(x => `<optgroup label="${esc(x.label)}"><option value="${x.t}">Start of ${esc(x.label)}</option>${(SONG.lines || []).filter(l => secAt(l.t)?.id === x.id).map(l => `<option value="${l.t}">${esc(l.text)}</option>`).join('')}</optgroup>`).join('') : '';
   dlg.innerHTML = `<button class="x" data-close>Close</button><div class="dl"><div class="left"><div class="big"></div>
     <div class="cap"><span id="capt"></span><button id="prefer"></button><button class="pin" id="pinhere"></button></div>
-    <div class="takes">${M.map(m => `<button data-take="${esc(m.path)}">${pic(m, s.id)}<span class="t">${esc(m.stage)}<br>${esc(m.label || '')}</span></button>`).join('')}</div>
+    ${M.length > 1 ? '<p class="order">Newest first. “Lead” is the take the shelf shows for this scene.</p>' : ''}<div class="takes">${takeStrip(s, M)}</div>
     ${SONG ? `<div class="try"><button id="try">Play it with the song</button><label>from <select id="from">${lines}</select></label><span class="hint">Only a try-out. It does not place the scene.</span></div>` : ''}
     <p class="path" id="pth"></p></div>
     <div class="side"><h2 id="dt">${esc(s.title)}</h2><p>${esc(s.line)}</p><p class="now ${s.waiting}"><b>${WAIT[s.waiting]}.</b> ${esc(s.now)}</p>
@@ -275,7 +291,7 @@ function drawDlg() {
 function showTake() {
   stopTry(); const m = take, big = $('.big', dlg); if (!m) { big.innerHTML = '<span class="saved">Nothing rendered yet</span>'; $('#prefer').hidden = $('#pinhere').hidden = true; return; }
   big.innerHTML = m.video ? `<video src="${esc(m.src)}" poster="${esc(m.thumb)}" controls loop playsinline></video>` : `<img src="${esc(m.src)}" alt="${esc(cur.title + ', ' + m.stage)}">`;
-  $('#capt').textContent = takeName(m);
+  $('#capt').textContent = `${takeName(m)}. ${fmtDay(m.made)}`;
   Object.assign($('#pinhere').dataset, {id: cur.id, pin: m.path, what: `${cur.title}, ${takeName(m)}`}); syncPins();
   $('#pth').textContent = m.path;
   const p = $('#prefer'); p.hidden = m.stage === 'Compare'; const on = ans(cur.id).take === m.path; p.setAttribute('aria-pressed', on); p.textContent = on ? 'My preferred take' : 'Prefer this take';
@@ -309,7 +325,7 @@ document.addEventListener('click', e => {
   else if (b.dataset.open) openScene(b.dataset.open, b.dataset.path);
   else if ('close' in b.dataset) closeDlg();
   else if (b.dataset.take) { take = medias(cur).find(m => m.path === b.dataset.take); showTake(); }
-  else if (b.id === 'prefer') { save(cur.id, {take: ans(cur.id).take === take.path ? '' : take.path}); showTake(); }
+  else if (b.id === 'prefer') { save(cur.id, {take: ans(cur.id).take === take.path ? '' : take.path}); const box = $('.takes', dlg), x = box.scrollLeft; box.innerHTML = takeStrip(cur, medias(cur)); box.scrollLeft = x; showTake(); }
   else if (b.id === 'try') trying ? stopTry() : startTry();
   else if (b.id === 'copy') copyCalls();
 });
@@ -322,7 +338,7 @@ document.addEventListener('change', e => {
 let typing; document.addEventListener('input', e => { const t = e.target; if (t.dataset.pinnote) { clearTimeout(typing); typing = setTimeout(() => setPin(t.dataset.id, t.dataset.pinnote, {note: t.value}), 400); return; } if (t.dataset.set !== 'note') return; const id = t.dataset.id, note = t.value; clearTimeout(typing); typing = setTimeout(() => save(id, {note}), 400); });
 dlg.addEventListener('keydown', e => {
   if (!['ArrowLeft', 'ArrowRight'].includes(e.key) || /SELECT|TEXTAREA|VIDEO/.test(e.target.tagName) || !take) return;
-  const M = medias(cur), i = M.findIndex(m => m.path === take.path) + (e.key === 'ArrowRight' ? 1 : -1); if (M[i]) { take = M[i]; showTake(); }
+  const M = medias(cur), i = M.findIndex(m => m.path === take.path) + (e.key === 'ArrowRight' ? 1 : -1); if (M[i]) { take = M[i]; showTake(); $$('[data-take]', dlg)[i].scrollIntoView({block: 'nearest', inline: 'nearest'}); }
 });
 /* Dragging on the wall. Pointer events, not HTML drag and drop: Firefox won't drag a <button>, and pictures start drags of their own. */
 let drag = null, dropped = false;
@@ -400,5 +416,6 @@ async function copyCalls() {
   catch (e) { box.hidden = false; box.value = t; box.focus(); box.select(); $('#saved').textContent = 'Press Ctrl+C to copy the text below.'; }
 }
 $('#foot').textContent = `Built ${D.built}. ${D.foot || ''}`;
+if (D.viewer) Object.assign($('#viewer'), {href: D.viewer.href, textContent: D.viewer.label, hidden: false});
 draw(); connect();
 </script></body></html>

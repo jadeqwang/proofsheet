@@ -6,19 +6,42 @@
 Writes DIR/index.html and DIR/thumbs/ (DIR defaults to the folder of scenes.json). Source media is never copied or
 changed: the page links to it by relative path. The data format is described in README.md.
 """
-import argparse, glob, hashlib, json, os, subprocess, sys, threading, time
+import argparse, glob, hashlib, json, os, re, subprocess, sys, threading, time
 from concurrent.futures import ThreadPoolExecutor
-from urllib.parse import quote
+from urllib.parse import quote, unquote
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 VIDEO = ('.mp4', '.webm', '.mov', '.m4v')
 IMAGE = ('.png', '.jpg', '.jpeg', '.webp')
 STATES = ('done', 'doing', 'todo', 'skip')
 WAITING = ('you', 'active', 'work', 'nobody')
+# files that set takes beside each other: listed after the takes, so they never look like the newest one
+COMPARE_FILE = re.compile(r'compar|side_by_side|before_after|_vs_', re.I)
+COMPARE_LABEL = re.compile(r'side by side|before and after', re.I)
 
 
 def die(msg):
     sys.exit('scene-shelf: ' + msg)
+
+
+def made(m, path, where):
+    """When this take was rendered or painted: `made` in scenes.json if given, else the file's own time."""
+    if 'made' not in m:
+        return time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(os.path.getmtime(path)))
+    try:
+        return time.strftime('%Y-%m-%d %H:%M:%S', time.strptime(m['made'], '%Y-%m-%d %H:%M'))
+    except (TypeError, ValueError):
+        die('%s: made must look like "2026-12-20 02:38", not %r' % (where, m['made']))
+
+
+def film_files(page):
+    """Files on the film track of a built keyframe player (its D.plan), as real paths."""
+    s = open(page, encoding='utf-8').read()
+    mark = 'const D = '
+    if mark not in s:
+        die('film_page has no keyframe-player data: ' + page)
+    plan = json.JSONDecoder().raw_decode(s[s.index(mark) + len(mark):])[0].get('plan', [])
+    return {os.path.realpath(os.path.join(os.path.dirname(page), unquote(e[k]))) for e in plan for k in ('vsrc', 'img') if e.get(k)}
 
 
 def probe(path):
@@ -50,6 +73,11 @@ def build(cfg_path, out):
     url = lambda p: quote(os.path.relpath(p, out).replace(os.sep, '/'))
     stage_ids = [s['id'] for s in cfg['stages']]
     seen, jobs = set(), []
+    film = cfg.pop('film_page', None)
+    if film and not os.path.isfile(os.path.join(root, film)):
+        print('  no film_page %s yet: takes in the film are not marked' % film)
+        film = None
+    in_film = film_files(os.path.join(root, film)) if film else set()
     for sc in cfg['scenes']:
         sid = sc['id']
         if sid in seen:
@@ -72,6 +100,11 @@ def build(cfg_path, out):
                     die('%s: not an image or video: %s' % (sid, m['path']))
                 m['video'] = ext in VIDEO
                 m['src'] = url(p)
+                m['made'] = made(m, p, '%s: %s' % (sid, m['path']))
+                m['compare'] = bool(m.get('compare', st == '_extra' or COMPARE_FILE.search(os.path.basename(p))
+                                          or COMPARE_LABEL.search(m.get('label', ''))))
+                if os.path.realpath(p) in in_film:
+                    m['film'] = True
                 jobs.append((m, p))
                 listed.add(os.path.realpath(p))
                 newest = max(newest, os.path.getmtime(p))
